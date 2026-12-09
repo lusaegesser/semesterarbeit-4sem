@@ -50,3 +50,18 @@ Ein manueller Hauptbranch-Lauf kann einen temporären pytest-Fehler einschalten.
 Der Publish-Pfad bleibt grundsätzlich derselbe; ausschliesslich die fehlgeschlagene
 Testabhängigkeit verhindert Publish. Dadurch muss für den negativen Nachweis
 kein absichtlich defekter App-Commit in den Hauptbranch integriert werden.
+
+## 09.12.2026 – Eigener kind Cluster für die lokale Zielumgebung
+
+Ein benannter kind-Cluster nutzt das vorhandene Linux-Docker unter WSL 2.
+Er ist per Konfiguration wiederaufbaubar, ohne den globalen Desktop-Cluster
+umzustellen. Kubernetes 1.36.4 ist per Node-Digest festgelegt und passt zur
+kubectl-Minorversion 1.36. API an Loopback, eigene Kubeconfig und Namespace
+setflow-p08 trennen die Umgebung vom Compose-Betrieb. Die verfügbaren rund
+7,4 GiB Docker-RAM reichen für den gemessenen einzelnen Testknoten aus.
+
+Helm verwendet ein geprüftes P07-Image per Digest, einen eigenen ReadWriteOnce-
+Claim und eine App-Instanz mit Recreate-Strategie für SQLite. Die App läuft
+unprivilegiert ohne ServiceAccount-Token. Lokaler Claim und keep-Policy
+ersetzen keine Sicherung bei Cluster-/Laptop-Verlust. Ablauf und Grenzen:
+`Fachlich/Betrieb/kubernetes-helm.md`.

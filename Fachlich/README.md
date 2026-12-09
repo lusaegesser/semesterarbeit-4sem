@@ -76,6 +76,12 @@ und die negative Publish-Sperre auf `main` sind mit Tags/Digests nachgewiesen.
 
 ## Betrieb und Rückfall
 
+[P08-Prüfung vom 09.12.2026](Nachweise/2026-12-09-P08-kubernetes-helm.md):
+eigener kind-Cluster und Namespace, parametrisiertes Helm-Chart, eigener PVC
+und geprüftes P07-Image per Digest. Installation, Health und Helm-Test bestanden.
+[Betriebsanleitung und Wiederaufbau](Betrieb/kubernetes-helm.md).
+Chart und Nachweise werden gemeinsam versioniert; der Compose-Betrieb bleibt erhalten.
+
 Die übernommenen Anleitungen beziehen sich auf den bisherigen Compose-Betrieb.
 Installation, Update und Rückfall der neuen Zielumgebung werden mit der Umsetzung
 dokumentiert. Der bisherige produktive Checkout bleibt unverändert.

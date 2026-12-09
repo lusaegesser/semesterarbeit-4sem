@@ -119,10 +119,10 @@ Als Betreiber möchte ich eine begründete lokale Zielumgebung, damit SetFlow re
 
 Akzeptanzkriterien:
 
-- [ ] Cluster-Variante und Ressourcen sind begründet; Architektur und Wiederaufbau sind dokumentiert.
-- [ ] Helm-Chart parametrisiert Image, Konfiguration und persistente Daten; keine Secrets im Git.
-- [ ] Separater Projekt-Namespace und Kollisionsprüfung schützen den bestehenden Compose-Betrieb.
-- [ ] Isolierte Helm-Installation und Health-Prüfung sind protokolliert; Kubernetes-API bleibt privat.
+- [x] Cluster-Variante und Ressourcen sind begründet; Architektur und Wiederaufbau sind dokumentiert.
+- [x] Helm-Chart parametrisiert Image, Konfiguration und persistente Daten; keine Secrets im Git.
+- [x] Separater Projekt-Namespace und Kollisionsprüfung schützen den bestehenden Compose-Betrieb.
+- [x] Isolierte Helm-Installation und Health-Prüfung sind protokolliert; Kubernetes-API bleibt privat.
 
 Tabelle 03: Tasks P08.
 
@@ -208,7 +208,7 @@ Tabelle 07: Soll-Ist-Vergleich.
 | Story | Erwartetes Ergebnis | Ist / Akzeptanzkriterien | Nachweis |
 | --- | --- | --- | --- |
 | P07 / SEM4-10 | Geprüfte GHCR-Images und Publish-Sperre | Technisch erfüllt: 29 Tests und Container-Test erfolgreich; drei echte Veröffentlichungen, Tags/Digests und negativer Hauptbranch-Publish nachgewiesen. | [P07-Prüfprotokoll](../../../Fachlich/Nachweise/2026-11-23-P07-tests-ghcr.md) |
-| P08 / SEM4-11 | Isolierte Kubernetes-/Helm-Installation | | |
+| P08 / SEM4-11 | Isolierte Kubernetes-/Helm-Installation | Fachlich erfüllt: kind-Cluster, eigener Namespace/PVC, geprüftes Digest, Health und Helm-Test erfolgreich. Commit-/CI-Links im Jira-Vorgang. | [P08-Prüfung](../../../Fachlich/Nachweise/2026-12-09-P08-kubernetes-helm.md) |
 | P13 / SEM4-34 | Optionale Design-/BPM-Änderung über Pipeline | | |
 
 ### Rückmeldungen und Folgeaufgaben

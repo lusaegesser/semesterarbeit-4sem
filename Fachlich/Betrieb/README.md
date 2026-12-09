@@ -21,4 +21,7 @@ Image-Kennungen und den Nachweis der Publish-Sperre.
 
 *Tabelle 01: Betriebsunterlagen.*
 
-Die Kubernetes-/Helm-Betriebsanleitung wird während der Umsetzung ergänzt.
+## Kubernetes und Helm
+
+[Lokale Zielumgebung](kubernetes-helm.md) mit Ressourcen, isolierter Installation,
+Chart-Parametern und Wiederaufbau.

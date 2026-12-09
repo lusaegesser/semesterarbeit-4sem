@@ -1,0 +1,32 @@
+image:
+  repository: ghcr.io/lusaegesser/semesterarbeit-4sem
+  # Geprüfter P07-Gegenlauf 45262807133; Digest hat Vorrang vor tag.
+  digest: sha256:808356800158441198f5c4b939a19064e9c338973fd05d638db27b143dd75293
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+config:
+  dataDir: /app/data
+  maxUploadBytes: 1000000000
+  cookieSecure: false
+admin:
+  # Nur Secret-Referenz, niemals Passwort oder Hash als Helm-Wert ablegen.
+  existingSecret: ""
+
+persistence:
+  storageClass: standard
+  size: 1Gi
+  # Ein bestehender Claim muss im selben Namespace liegen.
+  existingClaim: ""
+
+service:
+  port: 8000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
