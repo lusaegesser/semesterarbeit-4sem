@@ -1,4 +1,4 @@
-# Projektstand – 25.11.2026
+# Projektstand – 09.12.2026
 
 ## Erledigt
 
@@ -66,6 +66,13 @@
 - Repository öffentlich schalten.
 - Offizielle Form- und Bewertungsvorgaben vollständig abgleichen.
 - Weitere technische Stories umsetzen und Ergebnisse nachweisen.
+- P08 lokal umgesetzt: eigener kind-Cluster `setflow-sem4-p08`, Namespace
+  `setflow-p08`, Helm-Chart und eigener PVC. Geprüftes P07-Digest läuft gesund;
+  Lint, Server-Dry-Run, Health, Zugriffsprüfung und `helm test` bestanden.
+  [Nachweis](../Fachlich/Nachweise/2026-12-09-P08-kubernetes-helm.md),
+  [Betriebsanleitung](../Fachlich/Betrieb/kubernetes-helm.md).
+  Testumgebung bleibt aktiv; Chart und Nachweise werden über den Aufgaben-PR
+  integriert, Commit und CI im Jira-Vorgang SEM4-11 verlinkt.
 
 ## Prüfungen
 
@@ -80,5 +87,4 @@ Für diese Planungsänderung wurden keine Anwendungstests oder Deployments ausge
 
 ## Nächster Schritt
 
-P08 mit der isolierten Kubernetes-/Helm-Zielumgebung beginnen; ein geprüftes
-GHCR-Image aus P07 per Digest verwenden.
+Sprint-2-Ergebnis prüfen; optionale P13-Arbeit nur bei verbleibender Kapazität.

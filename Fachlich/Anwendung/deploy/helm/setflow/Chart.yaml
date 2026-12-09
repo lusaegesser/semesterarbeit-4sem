@@ -1,0 +1,5 @@
+apiVersion: v2
+name: setflow
+description: SetFlow mit isoliertem persistentem Speicher
+type: application
+version: 0.1.0

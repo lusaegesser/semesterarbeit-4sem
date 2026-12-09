@@ -1,0 +1,79 @@
+{
+  "namespace": "setflow-p08",
+  "cluster": "setflow-sem4-p08",
+  "node_version": "v1.36.4",
+  "node_allocatable": {
+    "cpu": "16",
+    "ephemeral-storage": "1055762868Ki",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "7743360Ki",
+    "pods": "110"
+  },
+  "pod": {
+    "name": "setflow-p08-setflow-6d7dcc698f-dxwr2",
+    "phase": "Running",
+    "ready": true,
+    "restart_count": 0,
+    "image": "ghcr.io/lusaegesser/semesterarbeit-4sem@sha256:808356800158441198f5c4b939a19064e9c338973fd05d638db27b143dd75293",
+    "image_id": "ghcr.io/lusaegesser/semesterarbeit-4sem@sha256:808356800158441198f5c4b939a19064e9c338973fd05d638db27b143dd75293",
+    "automount_service_account_token": false,
+    "security_context": {
+      "fsGroup": 1000,
+      "fsGroupChangePolicy": "OnRootMismatch",
+      "runAsGroup": 1000,
+      "runAsNonRoot": true,
+      "runAsUser": 1000,
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      }
+    },
+    "container_security_context": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+        "drop": [
+          "ALL"
+        ]
+      },
+      "readOnlyRootFilesystem": true
+    },
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "pvc": {
+    "name": "setflow-p08-setflow",
+    "phase": "Bound",
+    "capacity": {
+      "storage": "1Gi"
+    },
+    "storage_class": "standard",
+    "access_modes": [
+      "ReadWriteOnce"
+    ],
+    "helm_resource_policy": "keep"
+  },
+  "service": {
+    "type": "ClusterIP",
+    "port": 8000,
+    "external_ips": []
+  },
+  "api_server": "https://127.0.0.1:57644",
+  "health": {
+    "internal_service": "status=ok",
+    "loopback_http_status": 200,
+    "frontend_http_status": 200,
+    "anonymous_tracks_http_status": 401
+  },
+  "helm_test": "Succeeded",
+  "data_write_read": true,
+  "uid": 1000,
+  "app_token_present": false
+}
