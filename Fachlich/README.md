@@ -77,7 +77,8 @@ und die negative Publish-Sperre auf `main` sind mit Tags/Digests nachgewiesen.
 [P13-Prüfung vom 10.12.2026](Nachweise/2026-12-10-P13-design-bpm.md):
 Orange-Schwarz-Oberfläche und BPM-Bereiche lokal umgesetzt. 45 Tests,
 Browserprüfung auf zwei Bildschirmbreiten und Container-Smoke-Test bestanden.
-GitHub-/GHCR-Veröffentlichung der App-Änderung bleibt offen.
+Über PR #19 integriert; GitHub-Tests, Containerprüfung und GHCR-Publish
+erfolgreich. Commit, Lauf und bestätigter Registry-Digest stehen im Nachweis.
 
 ## Betrieb und Rückfall
 

@@ -68,14 +68,13 @@
   [Betriebsanleitung](../Fachlich/Betrieb/kubernetes-helm.md).
   Die isolierte Testumgebung bleibt aktiv.
 
-## In Arbeit
-
-- P13 / SEM4-34 lokal umgesetzt: Orange-Schwarz-Oberfläche, BPM-Einzelwerte
+- P13 / SEM4-34 umgesetzt und veröffentlicht: Orange-Schwarz-Oberfläche, BPM-Einzelwerte
   und Bereiche sowie additive SQLite-Erweiterung mit geprüfter Sicherung.
   45 Tests, Browserprüfung auf Desktop-/Smartphone-Breite und isolierter
   Container-Smoke-Test bestanden. Bestehende Sets und kommagetrennte Genres
   bleiben nutzbar. [Nachweis](../Fachlich/Nachweise/2026-12-10-P13-design-bpm.md).
-  Noch nicht committet oder veröffentlicht; GitHub-/GHCR-Lauf und Digest fehlen.
+  Über PR #19 integriert, Commit `a9e1688`; GitHub-Tests, Containerprüfung und
+  GHCR-Publish erfolgreich. Image-Digest im Nachweis und Publish-Beleg dokumentiert.
   Produktiver Checkout, Betriebsdaten und P08-Deployment bleiben unverändert.
 
 ## Offen
@@ -95,9 +94,9 @@ Abbildungen visuell geprüft; Risikowerte und Sprinttermine mit den Tabellen abg
 
 Die technischen Prüfungen vom 26.10.2026 bleiben unter
 `Fachlich/Nachweise/2026-10-26-repository-struktur.md` dokumentiert.
-Für diese Planungsänderung wurden keine Anwendungstests oder Deployments ausgeführt.
+P13 wurde zusätzlich lokal und auf GitHub geprüft; die Veröffentlichung führte
+kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-P13 über den Git-Workflow veröffentlichen, tatsächlichen GitHub-/GHCR-Nachweis
-ergänzen und danach Sprint-2-Ergebnis prüfen.
+Sprint-2-Ergebnis prüfen und Review/Retro anhand der tatsächlichen Nachweise vorbereiten.
