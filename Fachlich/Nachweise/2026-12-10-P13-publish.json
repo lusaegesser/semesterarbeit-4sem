@@ -1,0 +1,9 @@
+{
+  "commit": "a9e1688bfcced68128b3aeb505cc7d69bf4215fb",
+  "run_url": "https://github.com/lusaegesser/semesterarbeit-4sem/actions/runs/48602657789",
+  "run_attempt": "1",
+  "image": "ghcr.io/lusaegesser/semesterarbeit-4sem",
+  "commit_tag": "ghcr.io/lusaegesser/semesterarbeit-4sem:sha-a9e1688bfcced68128b3aeb505cc7d69bf4215fb",
+  "run_tag": "ghcr.io/lusaegesser/semesterarbeit-4sem:sha-a9e1688bfcced68128b3aeb505cc7d69bf4215fb-run-48602657789-1",
+  "digest": "sha256:2739b7864ffd81b38e324bd22b643b87a4ba2b240d5f7ff4cd352ede63d18902"
+}
