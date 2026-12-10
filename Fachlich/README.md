@@ -74,6 +74,11 @@ Test-Vorabcheck, zwei Upload-Grenzfälle und GHCR-Publish nach erfolgreichen Tes
 umgesetzt. 29 Tests und Container-Smoke-Test bestehen; drei echte Veröffentlichungen
 und die negative Publish-Sperre auf `main` sind mit Tags/Digests nachgewiesen.
 
+[P13-Prüfung vom 10.12.2026](Nachweise/2026-12-10-P13-design-bpm.md):
+Orange-Schwarz-Oberfläche und BPM-Bereiche lokal umgesetzt. 45 Tests,
+Browserprüfung auf zwei Bildschirmbreiten und Container-Smoke-Test bestanden.
+GitHub-/GHCR-Veröffentlichung der App-Änderung bleibt offen.
+
 ## Betrieb und Rückfall
 
 [P08-Prüfung vom 09.12.2026](Nachweise/2026-12-09-P08-kubernetes-helm.md):

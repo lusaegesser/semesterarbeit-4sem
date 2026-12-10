@@ -18,8 +18,8 @@
     <form id="setForm"><input id="trackId" type="hidden">
       <label>Titel<input id="title" maxlength="255" required></label>
       <label>DJ / Artist<input id="artist" maxlength="255" required></label>
-      <label>Genre<input id="genre" maxlength="100" required></label>
-      <label>BPM (optional)<input id="bpm" type="number" min="0" max="400"></label>
+      <label>Genre<input id="genre" maxlength="100" placeholder="House, Techno" required></label>
+      <label>BPM oder Bereich (optional)<input id="bpm" type="text" maxlength="15" placeholder="127 oder 127–150" aria-describedby="bpmHint"><small id="bpmHint">Einzelwert von 0 bis 400 oder aufsteigender Bereich, z. B. 127–150.</small></label>
       <label>Tonart (optional)<input id="key" maxlength="100"></label>
       <label>Status<input id="status" maxlength="100" placeholder="Entwurf / Fertig"></label>
       <button>Speichern</button><button id="cancelEdit" type="button" class="secondary">Zurücksetzen</button>

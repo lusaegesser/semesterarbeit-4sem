@@ -9,10 +9,12 @@ from app.config import UPLOAD_DIR
 from app.database import engine, Base
 from app.models import Track
 from app.routes import tracks
+from app.migrations import ensure_bpm_range_column
 
 @asynccontextmanager
 async def lifespan(app):
     Base.metadata.create_all(bind=engine)
+    ensure_bpm_range_column(engine)
     yield
 
 app = FastAPI(title="DJ Set Archive – lokale Entwicklungsbasis", lifespan=lifespan)

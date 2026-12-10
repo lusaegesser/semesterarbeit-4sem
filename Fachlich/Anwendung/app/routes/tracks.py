@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 
 from app.database import SessionLocal
 from app.models import Track, Share, Comment
@@ -43,11 +44,13 @@ def get_tracks(
     artist: str | None = Query(default=None),
     genre: str | None = Query(default=None),
     key: str | None = Query(default=None),
-    min_bpm: int | None = Query(default=None),
-    max_bpm: int | None = Query(default=None),
+    min_bpm: int | None = Query(default=None, ge=0, le=400),
+    max_bpm: int | None = Query(default=None, ge=0, le=400),
     db: Session = Depends(get_db),
 ):
     query = db.query(Track)
+    if min_bpm is not None and max_bpm is not None and min_bpm > max_bpm:
+        raise HTTPException(422, "BPM-Filterbereich muss aufsteigend sein")
 
     if title:
         query = query.filter(Track.title.ilike(f"%{title}%"))
@@ -62,7 +65,7 @@ def get_tracks(
         query = query.filter(Track.key.ilike(f"%{key}%"))
 
     if min_bpm is not None:
-        query = query.filter(Track.bpm >= min_bpm)
+        query = query.filter(func.coalesce(Track.bpm_end, Track.bpm) >= min_bpm)
 
     if max_bpm is not None:
         query = query.filter(Track.bpm <= max_bpm)
@@ -95,6 +98,7 @@ def update_track(
     track.artist = updated_track.artist
     track.genre = updated_track.genre
     track.bpm = updated_track.bpm
+    track.bpm_end = updated_track.bpm_end
     track.key = updated_track.key
     track.status = updated_track.status
 
