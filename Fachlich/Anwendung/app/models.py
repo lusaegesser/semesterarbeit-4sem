@@ -12,6 +12,7 @@ class Track(Base):
     artist = Column(String(255))
     genre = Column(String(100))
     bpm = Column(Integer)
+    bpm_end = Column(Integer, nullable=True)
 
     key = Column(String(100))
     status = Column(String(100))

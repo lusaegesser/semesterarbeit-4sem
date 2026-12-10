@@ -3,7 +3,7 @@ const shared = new URLSearchParams(location.hash.slice(1));
 const shareToken = shared.get("share");
 const sharedId = shared.get("set");
 let authenticated = false;
-function message(text, error = false) { $("message").textContent = text; $("message").classList.toggle("error", error); }
+function message(text, error = false) { $("message").textContent = text; $("message").classList.toggle("error", error); $("message").setAttribute("role", error ? "alert" : "status"); }
 async function api(url, options = {}) {
     const headers = {"X-Archive-Request": "1", ...options.headers};
     if (shareToken) headers["X-Share-Token"] = shareToken;
@@ -21,6 +21,19 @@ function button(text, action, secondary = false) { const node = element("button"
 function field(label, input) { const node = element("label", label); node.append(input); return node; }
 function input(type, placeholder, maxLength) { const node = document.createElement("input"); node.type = type; node.placeholder = placeholder; if (maxLength) node.maxLength = maxLength; return node; }
 function time(seconds) { return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`; }
+function formatBpm(track) { return track.bpm_end != null ? `${track.bpm}–${track.bpm_end}` : (track.bpm ? String(track.bpm) : ""); }
+function parseBpm(value) {
+    const text = value.trim();
+    if (!text) return {bpm: 0, bpm_end: null};
+    const match = text.match(/^(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/);
+    if (!match) throw new Error("BPM als Einzelwert oder Bereich eingeben, z. B. 127–150.");
+    const bpm = Number(match[1]);
+    const bpm_end = match[2] === undefined ? null : Number(match[2]);
+    if (bpm > 400 || (bpm_end !== null && (bpm <= 0 || bpm_end > 400 || bpm_end <= bpm))) {
+        throw new Error("BPM muss zwischen 0 und 400 liegen; ein Bereich muss positiv und aufsteigend sein.");
+    }
+    return {bpm, bpm_end};
+}
 
 async function load() {
     $("sharedHint").hidden = true;
@@ -33,6 +46,11 @@ async function load() {
 async function renderTrack(track) {
     const card = element("article", undefined, "track-card");
     card.append(element("h2", track.title), element("p", `${track.artist} · ${track.genre}`, "muted"));
+    const metadata = element("div", undefined, "set-metadata");
+    if (formatBpm(track)) metadata.append(element("span", `${formatBpm(track)} BPM`, "badge"));
+    if (track.key) metadata.append(element("span", track.key, "badge"));
+    if (track.status) metadata.append(element("span", track.status, "badge"));
+    if (metadata.childNodes.length) card.append(metadata);
     const player = document.createElement("audio");
     if (track.audio_file) {
         player.controls = true; player.preload = "metadata";
@@ -51,7 +69,8 @@ async function renderTrack(track) {
         }));
         controls.append(button("Bearbeiten", () => {
             $("trackId").value = track.id;
-            for (const key of ["title", "artist", "genre", "bpm", "key", "status"]) $(key).value = track[key] || "";
+            for (const key of ["title", "artist", "genre", "key", "status"]) $(key).value = track[key] || "";
+            $("bpm").value = formatBpm(track);
             document.querySelector("details").open = true; $("title").focus();
         }, true));
         const shareOutput = input("text", "Freigabelink"); shareOutput.readOnly = true; shareOutput.hidden = true; shareOutput.setAttribute("aria-label", "Freigabelink zum Kopieren");
@@ -91,7 +110,7 @@ async function renderTrack(track) {
 $("loginForm").addEventListener("submit", run(async () => { await api("/auth/login", json("POST", {password: $("password").value})); $("password").value = ""; message("Angemeldet."); await init(); }));
 $("logout").addEventListener("click", run(async () => { await api("/auth/logout", {method: "POST"}); $("trackList").replaceChildren(); message("Abgemeldet."); await init(); }));
 $("setForm").addEventListener("submit", run(async () => {
-    const body = Object.fromEntries(["title", "artist", "genre", "key", "status"].map(key => [key, $(key).value])); body.bpm = Number($("bpm").value) || 0;
+    const body = {...Object.fromEntries(["title", "artist", "genre", "key", "status"].map(key => [key, $(key).value])), ...parseBpm($("bpm").value)};
     const id = $("trackId").value; await api(id ? `/tracks/${id}` : "/tracks/", json(id ? "PUT" : "POST", body));
     $("setForm").reset(); $("trackId").value = ""; await load(); message("Set gespeichert.");
 }));

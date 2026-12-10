@@ -1,4 +1,4 @@
-# Projektstand – 09.12.2026
+# Projektstand – 10.12.2026
 
 ## Erledigt
 
@@ -24,7 +24,7 @@
   zu A02, insgesamt 27 Tests lokal und Container-Smoke-Test bestanden.
   Commit `22b3560`, GitHub-CI erfolgreich; [Nachweis](../Fachlich/Nachweise/2026-11-04-P04-passworttests.md).
 
-- P13 / SEM4-34 (Sprint 2, 3 SP) und P14 / SEM4-35 (Sprint 3, 8 SP) als Could
+- P13 / SEM4-34 (Sprint 2, inzwischen 5 SP) und P14 / SEM4-35 (Sprint 3, 8 SP) als Could
   ergänzt: App-Weiterentwicklung als praktischer CI-/CD-Nachweis nach den Must-Zielen.
 
 - SetFlow-Titelbild erstellt und auf Repository-Startseite sowie im App-Kopf eingebunden.
@@ -59,6 +59,25 @@
   12 SP aus Sprint 1, geschätzt doppelte Zeit, 16 SP Must und 5 SP Could;
   kurzes Sprintziel und Pipeline-Abbildung ergänzt.
 
+- P08 / SEM4-11 und Unteraufgaben abgeschlossen: eigener kind-Cluster
+  `setflow-sem4-p08`, Namespace `setflow-p08`, Helm-Chart und eigener PVC.
+  Geprüftes P07-Digest läuft gesund; Lint, Server-Dry-Run, Health,
+  Zugriffsprüfung und `helm test` bestanden. Über PR #18 integriert,
+  Commit `e569d3f`; Jira erledigt.
+  [Nachweis](../Fachlich/Nachweise/2026-12-09-P08-kubernetes-helm.md),
+  [Betriebsanleitung](../Fachlich/Betrieb/kubernetes-helm.md).
+  Die isolierte Testumgebung bleibt aktiv.
+
+## In Arbeit
+
+- P13 / SEM4-34 lokal umgesetzt: Orange-Schwarz-Oberfläche, BPM-Einzelwerte
+  und Bereiche sowie additive SQLite-Erweiterung mit geprüfter Sicherung.
+  45 Tests, Browserprüfung auf Desktop-/Smartphone-Breite und isolierter
+  Container-Smoke-Test bestanden. Bestehende Sets und kommagetrennte Genres
+  bleiben nutzbar. [Nachweis](../Fachlich/Nachweise/2026-12-10-P13-design-bpm.md).
+  Noch nicht committet oder veröffentlicht; GitHub-/GHCR-Lauf und Digest fehlen.
+  Produktiver Checkout, Betriebsdaten und P08-Deployment bleiben unverändert.
+
 ## Offen
 
 - Helm, GHCR und Pipeline fachlich mit Armin Dörzbach abstimmen.
@@ -66,13 +85,6 @@
 - Repository öffentlich schalten.
 - Offizielle Form- und Bewertungsvorgaben vollständig abgleichen.
 - Weitere technische Stories umsetzen und Ergebnisse nachweisen.
-- P08 lokal umgesetzt: eigener kind-Cluster `setflow-sem4-p08`, Namespace
-  `setflow-p08`, Helm-Chart und eigener PVC. Geprüftes P07-Digest läuft gesund;
-  Lint, Server-Dry-Run, Health, Zugriffsprüfung und `helm test` bestanden.
-  [Nachweis](../Fachlich/Nachweise/2026-12-09-P08-kubernetes-helm.md),
-  [Betriebsanleitung](../Fachlich/Betrieb/kubernetes-helm.md).
-  Testumgebung bleibt aktiv; Chart und Nachweise werden über den Aufgaben-PR
-  integriert, Commit und CI im Jira-Vorgang SEM4-11 verlinkt.
 
 ## Prüfungen
 
@@ -87,4 +99,5 @@ Für diese Planungsänderung wurden keine Anwendungstests oder Deployments ausge
 
 ## Nächster Schritt
 
-Sprint-2-Ergebnis prüfen; optionale P13-Arbeit nur bei verbleibender Kapazität.
+P13 über den Git-Workflow veröffentlichen, tatsächlichen GitHub-/GHCR-Nachweis
+ergänzen und danach Sprint-2-Ergebnis prüfen.

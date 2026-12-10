@@ -65,3 +65,16 @@ Claim und eine App-Instanz mit Recreate-Strategie für SQLite. Die App läuft
 unprivilegiert ohne ServiceAccount-Token. Lokaler Claim und keep-Policy
 ersetzen keine Sicherung bei Cluster-/Laptop-Verlust. Ablauf und Grenzen:
 `Fachlich/Betrieb/kubernetes-helm.md`.
+
+## 10.12.2026 – BPM-Bereich als optionale Endspalte
+
+Der bestehende ganzzahlige BPM-Wert bleibt der Startwert; `bpm_end` ist optional.
+Damit bleiben alte Datensätze und Einzelwert-Payloads nutzbar. Die Oberfläche
+übersetzt Einzelwert oder Bereich in diese beiden Felder. Genre bleibt unverändert,
+da die vorhandene Kommatrennung mehrere Genres bereits unterstützt.
+
+Für die einzelne SQLite-Instanz genügt eine kleine additive Startmigration.
+Vor dem Ergänzen der Spalte wird eine SQLite-Sicherung erstellt und auf Integrität
+geprüft; bei Fehler bricht der Start ab. Eine vollständige Restore-Prüfung und
+produktive Migration werden damit nicht vorweggenommen. Grenzen und lokale
+Ergebnisse stehen im [P13-Nachweis](Nachweise/2026-12-10-P13-design-bpm.md).
