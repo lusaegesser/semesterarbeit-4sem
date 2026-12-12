@@ -15,8 +15,8 @@ Tabelle 01: Sprintübersicht.
 | --- | --- | --- | --- |
 | [Sprint 1](Sprint1/README.md) | 26.10.–15.11.2026 | Testbasis und gezielte Ergänzung / MVP | Abgeschlossen am 10.11.2026; Review/Retro dokumentiert |
 | [Sprint 2](Sprint2/README.md) | 16.11.–13.12.2026 | Tests, GHCR und Helm-Grundlage / MLP | Planning am 15.11.2026 abgegeben; Start am 16.11.2026 vorgesehen |
-| [Sprint 3](Sprint3/README.md) | 14.12.2026–21.01.2027 | Deployment, Rollback und Datenerhalt / MMP | Grobplanung |
+| [Sprint 3](Sprint3/README.md) | 14.12.2026–10.01.2027 | Deployment, Rollback und Datenerhalt / MMP | Grobplanung |
 
-Abschlussfenster: 22.–27.01.2027 für Rückmeldungen, Enddokumentation und Präsentation.
+Abschlussfenster: 11.–27.01.2027 für Rückmeldungen, Enddokumentation und Präsentation.
 Es ist kein zusätzlicher Umsetzungssprint. Release-Bezeichnungen sind geplant;
 bereits erfolgte Releases werden daraus nicht abgeleitet.

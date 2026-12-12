@@ -12,9 +12,17 @@
 
 ## Sprint Planning
 
-**Zeitraum:** 14.12.2026–21.01.2027. **Stand:** 04.11.2026.
+**Zeitraum:** 14.12.2026–10.01.2027. **Stand:** 12.12.2026.
 **Status:** Grobplanung; Sprint in Jira vorbereitet, nicht gestartet.
 Verantwortlich: Lukas Sägesser; Begleitung: Corrado Parisi und Armin Dörzbach.
+
+### Terminpräzisierung vom 12.12.2026
+
+Aufgrund des PM-Feedbacks ist Sprint 3 auf vier Wochen verkürzt.
+Enddokumentation und Präsentation folgen vom 11.–27.01.2027 ausserhalb
+des Umsetzungssprints. Die 26 SP Must und 8 SP Could sind noch kein finales
+Commitment: Kapazität inklusive Feiertagen beim Planning prüfen; P14 bleibt
+nachrangig. Der Antragsendtermin 21.01.2027 wird nicht nach hinten verschoben.
 
 ### Sprint Goal
 

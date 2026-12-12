@@ -59,16 +59,16 @@ Die offiziellen Form- und Bewertungsvorgaben sind noch vollständig abzugleichen
 | --- | --- | --- |
 | Sprint 1 / MVP | 26.10.–15.11.2026 | Testbasis und CI prüfen, begründete Testlücke schliessen |
 | Sprint 2 / MLP | 16.11.–13.12.2026 | Test-/Build-Pipeline, GHCR und Helm-Grundlage |
-| Sprint 3 / MMP | 14.12.2026–21.01.2027 | Deployment, Rollback, Datenerhalt und Restore |
-| Abschluss | 22.01.–27.01.2027 | Enddokumentation und Präsentation |
+| Sprint 3 / MMP | 14.12.2026–10.01.2027 | Deployment, Rollback, Datenerhalt und Restore |
+| Abschluss | 11.01.–27.01.2027 | Enddokumentation und Präsentation |
 
 *Tabelle 03: Roadmap.*
 
-![Zeitachse der drei Sprints vom 26.10.2026 bis 21.01.2027](02_Bilder/2026-10-27-sprint-zeitachse.png)
+![Zeitachse der drei Sprints vom 26.10.2026 bis 10.01.2027](02_Bilder/2026-12-12-sprint-zeitachse.png)
 
 Quelle: Eigenerstellung mit [Codex](https://openai.com/codex/), programmatisch auf Basis der Sprintplanung.
 
-*Abbildung 01: Geplante Laufzeiten der drei Umsetzungssprints.*
+*Abbildung 01: Geplante Laufzeiten der drei Umsetzungssprints, aktualisiert am 12.12.2026.*
 
 Sprint 1 umfasst 12 Story Points: zwei technische Stories und begleitendes Review/Retrospektive.
 Sprint 2 ist detailliert geplant (16 SP Must, 5 SP Could); Sprint 3 wird vor Beginn verfeinert.

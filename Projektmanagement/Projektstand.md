@@ -1,4 +1,4 @@
-# Projektstand – 10.12.2026
+# Projektstand – 12.12.2026
 
 ## Erledigt
 
@@ -77,11 +77,19 @@
   GHCR-Publish erfolgreich. Image-Digest im Nachweis und Publish-Beleg dokumentiert.
   Produktiver Checkout, Betriebsdaten und P08-Deployment bleiben unverändert.
 
+- Sprint-2-Review und nachweisbasierte Starfish-Retro am 10.12.2026 ausgearbeitet.
+  Drei Stories und zwölf Unteraufgaben in Jira erledigt: 16 SP Must plus 5 SP Could.
+  Persönliche Bestätigung, Burndown, Release und Teams-Abgabe stehen noch aus.
+
+- Zwischenfeedback vom 12.12.2026 eingearbeitet: DoD-Checkbox-Block in allen
+  14 Jira-Stories, aktive Statuspflege und regelmässige Commits als Massnahmen.
+- Sprint 3 in Doku und Jira auf 14.12.2026–10.01.2027 verkürzt (vier Wochen).
+- Armins positives Feedback zur Struktur erfasst; keine technische Abnahme.
+
 ## Offen
 
-- Helm, GHCR und Pipeline fachlich mit Armin Dörzbach abstimmen.
+- Direkte technische Durchsicht von Helm, GHCR und Pipeline mit Armin Dörzbach abstimmen.
 
-- Repository öffentlich schalten.
 - Offizielle Form- und Bewertungsvorgaben vollständig abgleichen.
 - Weitere technische Stories umsetzen und Ergebnisse nachweisen.
 
@@ -99,4 +107,5 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-Sprint-2-Ergebnis prüfen und Review/Retro anhand der tatsächlichen Nachweise vorbereiten.
+Sprint-2-Review/Retro prüfen und Massnahmen bestätigen; Burndown ergänzen,
+MLP-Release separat prüfen und Sprintabschluss/Teams-Abgabe durchführen.
