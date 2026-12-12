@@ -79,7 +79,8 @@
 
 - Sprint-2-Review und nachweisbasierte Starfish-Retro am 10.12.2026 ausgearbeitet.
   Drei Stories und zwölf Unteraufgaben in Jira erledigt: 16 SP Must plus 5 SP Could.
-  Persönliche Bestätigung, Burndown, Release und Teams-Abgabe stehen noch aus.
+  Jira-Burndown mit 21 erledigten und 0 offenen SP ergänzt.
+  Persönliche Bestätigung, Release und Teams-Abgabe stehen noch aus.
 
 - Zwischenfeedback vom 12.12.2026 eingearbeitet: DoD-Checkbox-Block in allen
   14 Jira-Stories, aktive Statuspflege und regelmässige Commits als Massnahmen.
@@ -107,5 +108,5 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-Sprint-2-Review/Retro prüfen und Massnahmen bestätigen; Burndown ergänzen,
+Sprint-2-Review/Retro prüfen und Massnahmen bestätigen;
 MLP-Release separat prüfen und Sprintabschluss/Teams-Abgabe durchführen.

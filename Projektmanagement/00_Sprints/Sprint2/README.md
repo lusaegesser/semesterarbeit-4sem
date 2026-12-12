@@ -242,14 +242,18 @@ und Rückfall zu prüfen: Die P08-Installation verwendet noch das geprüfte P07-
 
 ### Burndown Chart
 
-Der originale Jira-Report als Screenshot wird noch ergänzt.
+![Sprint-2-Burndown mit 21 erledigten und 0 ausstehenden Story Points](../../02_Bilder/2026-12-12-sprint2-burndown.png)
 
-Ein lange flacher Verlauf ist wegen der spät erfassten Statuswechsel zu erwarten:
-P07 am 23.11., P08 am 09.12. und P13 am 10.12. wechselten erst am Abschlusstag
-auf «In Arbeit» und kurz danach auf «Erledigt» (gemäss Dozentenfeedback).
-Die Kurve bildet dadurch die Jira-Erfassung ab und erlaubt keine Aussage über
-den tatsächlichen täglichen Aufwand. Die Historie wird nicht rückdatiert.
+Quelle: [Jira Sprint 2](https://lukas-saegesser.atlassian.net/jira/software/projects/SEM4/boards/67/reports/burndown?sprint=333).
 
+*Abbildung 02: Jira-Sprint-Burndown, bereitgestellter Stand vom 12.12.2026.*
+
+Der Report weist 21 erledigte und 0 ausstehende Story Points aus. Die blaue
+Linie sinkt zunächst und fällt gegen Sprintende auf null. Die verbundenen
+Messpunkte belegen keinen gleichmässigen täglichen Arbeitsfortschritt.
+Stories und Subtasks wurden gemäss Dozentenfeedback erst am Abschlusstag auf
+«In Arbeit» und kurz danach auf «Erledigt» gesetzt. Die verspätete Statuspflege
+wird in der Retro aufgegriffen; die Historie wird nicht rückdatiert.
 
 ### Reflexion und Learnings
 
@@ -276,7 +280,7 @@ Zahlenwerte und unabhängige CI-Kontrolljobs bereits vor dem ersten Lauf testen.
 Images liegen in GHCR; ein geprüftes Image läuft isoliert per Helm. Die neue
 App-Version hat die CI-/Registry-Pipeline erfolgreich durchlaufen. Produktiver
 Betrieb und dessen Daten blieben unberührt. Review-Bestätigung, MLP-Release,
-Burndown-Nachweis, Teams-Abgabe und operative Jira-Sprintschliessung sind separat
+Teams-Abgabe und operative Jira-Sprintschliessung sind separat
 zu vervollständigen. Der Sprint wird durch diesen Eintrag nicht geschlossen.
 
 ## Sprint Retrospektive
@@ -288,7 +292,7 @@ der vorgeschlagenen Massnahmen stehen noch aus.
 
 Quelle: Eigenerstellung mit [Codex](https://openai.com/codex/), programmatisch auf Basis der Sprint-Nachweise.
 
-*Abbildung 02: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.*
+*Abbildung 03: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.*
 
 ### Was lief gut
 
@@ -341,7 +345,8 @@ geprüften Rückfall. Die vorgeschlagenen Massnahmen werden beim Sprint-3-Planni
 ## Abbildungsverzeichnis
 
 - Abbildung 01: Geplanter Ablauf von CI/Registry (P07) und isolierter Helm-Installation (P08).
-- Abbildung 02: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.
+- Abbildung 02: Jira-Sprint-Burndown, Stand 12.12.2026.
+- Abbildung 03: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.
 
 ## Tabellenverzeichnis
 
