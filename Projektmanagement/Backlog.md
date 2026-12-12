@@ -24,7 +24,7 @@ geführt. Bestehende Vorgänge bleiben ohne Sprintzuordnung erhalten.
 | P13 | SEM4-34 | Design und BPM-Bereiche über CI-/Registry-Pipeline veröffentlichen | Sprint 2, optional | 5 | Could |
 | P14 | SEM4-35 | App weiterentwickeln: Mitwirkendenkonten über die vollständige CI/CD-Pipeline ausliefern | Sprint 3, optional | 8 | Could |
 
-Abschlussfenster: 22.–27.01.2027 für Enddokumentation und Präsentation.
+Abschlussfenster: 11.–27.01.2027 für Enddokumentation und Präsentation.
 Weitere App-Funktionen ausserhalb P13/P14 und Hochverfügbarkeit gehören nicht zum Umfang (Won’t).
 
 ## Optionale App-Weiterentwicklung – Ergänzung vom 04.11.2026
@@ -43,10 +43,22 @@ Vorarbeit (Sprint 0); **Story Points: 3 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] Antrag ist verlinkt; Corrado Parisi und Armin Dörzbach sind mit Rollen eingetragen.
-- [ ] PM und Fachliches sind gegenseitig verlinkt; Vorleistungen sind ausgewiesen.
-- [ ] Lokale Arbeitsanweisungen bleiben unversioniert; verbleibende Historienprüfung ist dokumentiert.
-- [ ] Offizielle Merkblätter und offene Formvorgaben sind nachvollziehbar erfasst.
+- [x] Antrag ist verlinkt; Corrado Parisi und Armin Dörzbach sind mit Rollen eingetragen.
+- [x] PM und Fachliches sind gegenseitig verlinkt; Vorleistungen sind ausgewiesen.
+- [x] Lokale Arbeitsanweisungen bleiben unversioniert; verbleibende Historienprüfung ist dokumentiert.
+- [x] Offizielle Merkblätter und offene Formvorgaben sind nachvollziehbar erfasst.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P02 – Antragsziele und Nachweise zuordnen
 
@@ -56,9 +68,21 @@ Vorarbeit (Sprint 0); **Story Points: 3 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] Alle Antragsziele A01–A07 sind mit Termin und Plan-ID erfasst.
-- [ ] Vorleistung und neue Leistung sind pro Ziel getrennt.
-- [ ] Jedes Ziel hat ein konkretes Nachweisformat; nicht erbrachte Nachweise bleiben als geplant bezeichnet.
+- [x] Alle Antragsziele A01–A07 sind mit Termin und Plan-ID erfasst.
+- [x] Vorleistung und neue Leistung sind pro Ziel getrennt.
+- [x] Jedes Ziel hat ein konkretes Nachweisformat; nicht erbrachte Nachweise bleiben als geplant bezeichnet.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P03 – Vorhandene Tests und CI isoliert prüfen
 
@@ -68,10 +92,22 @@ Sprint 1; **Story Points: 5 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] Tests für Login, Rechte, Upload, Audio, Links, Kommentare und Backup sind zugeordnet.
-- [ ] pytest wird mit getrennten Daten ausgeführt; Datum, Commit, Soll/Ist und Ergebnis sind protokolliert.
-- [ ] GitHub-Testworkflow und Container-Smoke-Test werden geprüft; Betriebs-/Port-/Volume-Isolation ist vorher belegt.
-- [ ] Mindestens eine relevante Testlücke oder begründete Qualitätsverbesserung ist identifiziert.
+- [x] Tests für Login, Rechte, Upload, Audio, Links, Kommentare und Backup sind zugeordnet.
+- [x] pytest wird mit getrennten Daten ausgeführt; Datum, Commit, Soll/Ist und Ergebnis sind protokolliert.
+- [x] GitHub-Testworkflow und Container-Smoke-Test werden geprüft; Betriebs-/Port-/Volume-Isolation ist vorher belegt.
+- [x] Mindestens eine relevante Testlücke oder begründete Qualitätsverbesserung ist identifiziert.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P04 – Erkannte Testlücke gezielt schliessen
 
@@ -81,10 +117,22 @@ Sprint 1; **Story Points: 5 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] Aus P03 ist eine begründete Lücke ausgewählt und mit Antragsziel verknüpft.
-- [ ] Die Ergänzung prüft sinnvolles Verhalten inklusive passendem Fehler- oder Grenzfall.
-- [ ] Relevante Tests und CI sind erfolgreich; Änderung und Nachweis sind verlinkt.
-- [ ] Bestehende Tests werden weiterhin als Vorleistung bezeichnet.
+- [x] Aus P03 ist eine begründete Lücke ausgewählt und mit Antragsziel verknüpft.
+- [x] Die Ergänzung prüft sinnvolles Verhalten inklusive passendem Fehler- oder Grenzfall.
+- [x] Relevante Tests und CI sind erfolgreich; Änderung und Nachweis sind verlinkt.
+- [x] Bestehende Tests werden weiterhin als Vorleistung bezeichnet.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P05 – Dozentenzugriffe und Planning-Kommunikation vorbereiten
 
@@ -94,10 +142,22 @@ Vorarbeit (Sprint 0); **Story Points: 2 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] Repo- und Board-Link sowie Rollen Corrado/Armin sind dokumentiert.
-- [ ] Einladungsweg und verfügbare Leserechte sind geprüft; tatsächliche Einladungen/Zugriff bleiben bis Durchführung offen.
-- [ ] Planning-Mitteilung enthält Sprintziel, Umfang und MoSCoW-Prioritäten.
-- [ ] Versand und Zugriffsbestätigung werden nach Durchführung erfasst.
+- [x] Repo- und Board-Link sowie Rollen Corrado/Armin sind dokumentiert.
+- [x] Einladungsweg und verfügbare Leserechte sind geprüft; tatsächliche Einladungen/Zugriff bleiben bis Durchführung offen.
+- [x] Planning-Mitteilung enthält Sprintziel, Umfang und MoSCoW-Prioritäten.
+- [x] Versand und Zugriffsbestätigung werden nach Durchführung erfasst.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P06 – MVP-Review und Retrospektive durchführen
 
@@ -107,10 +167,22 @@ Sprint 1; **Story Points: 2 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] MVP-Demo zeigt Testbasis, neue Ergänzung und CI-Nachweis; Soll/Ist ist dokumentiert.
-- [ ] Release v0.1.0 wird nur nach erfüllter DoD erstellt und verlinkt.
-- [ ] Review-Ergebnis und tatsächliches Feedback sind datiert; Review-Mitteilung wird vorbereitet.
-- [ ] Retrospektive nennt mindestens eine konkrete Massnahme für Sprint 2; keine Durchführung vorwegnehmen.
+- [x] MVP-Demo zeigt Testbasis, neue Ergänzung und CI-Nachweis; Soll/Ist ist dokumentiert.
+- [x] Release v0.1.0 wird nur nach erfüllter DoD erstellt und verlinkt.
+- [x] Review-Ergebnis und tatsächliches Feedback sind datiert; Review-Mitteilung wird vorbereitet.
+- [x] Retrospektive nennt mindestens eine konkrete Massnahme für Sprint 2; keine Durchführung vorwegnehmen.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P07 – Tests mit versioniertem GHCR-Publish verbinden
 
@@ -120,10 +192,22 @@ Sprint 2; **Story Points: 8 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] pytest/HTTPX deckt die Antragsfälle einschliesslich Passwortprüfung und Uploadbegrenzung ab.
-- [ ] Publish erfolgt nur nach erfolgreichen Hauptbranch-Tests; Commit-Tag und Digest sind nachvollziehbar.
-- [ ] Drei erfolgreiche CI-/Publish-Läufe sind verlinkt.
-- [ ] Ein absichtlicher Testfehler verhindert die Veröffentlichung; negativer Nachweis ohne produktive Beeinträchtigung.
+- [x] pytest/HTTPX deckt die Antragsfälle einschliesslich Passwortprüfung und Uploadbegrenzung ab.
+- [x] Publish erfolgt nur nach erfolgreichen Hauptbranch-Tests; Commit-Tag und Digest sind nachvollziehbar.
+- [x] Drei erfolgreiche CI-/Publish-Läufe sind verlinkt.
+- [x] Ein absichtlicher Testfehler verhindert die Veröffentlichung; negativer Nachweis ohne produktive Beeinträchtigung.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P08 – Lokale Kubernetes- und Helm-Zielumgebung vorbereiten
 
@@ -133,10 +217,22 @@ Sprint 2; **Story Points: 8 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] Cluster-Variante und Ressourcen sind begründet; Architektur und Wiederaufbau sind dokumentiert.
-- [ ] Helm-Chart parametrisiert Image, Konfiguration und persistente Daten; keine Secrets im Git.
-- [ ] Separater Projekt-Namespace und Kollisionsprüfung schützen den bestehenden Compose-Betrieb.
-- [ ] Isolierte Helm-Installation und Health-Prüfung sind protokolliert; Kubernetes-API bleibt privat.
+- [x] Cluster-Variante und Ressourcen sind begründet; Architektur und Wiederaufbau sind dokumentiert.
+- [x] Helm-Chart parametrisiert Image, Konfiguration und persistente Daten; keine Secrets im Git.
+- [x] Separater Projekt-Namespace und Kollisionsprüfung schützen den bestehenden Compose-Betrieb.
+- [x] Isolierte Helm-Installation und Health-Prüfung sind protokolliert; Kubernetes-API bleibt privat.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P09 – Lokalen Deployment-Runner begrenzen
 
@@ -151,6 +247,18 @@ Akzeptanzkriterien:
 - [ ] Secrets und Runner-Betrieb sind geschützt dokumentiert; öffentliche API-Freigabe ist nicht erforderlich.
 - [ ] Tarif-/Branchschutzgrenzen sind geprüft und wirksame Umsetzung belegt.
 
+### Definition of Done
+
+- [ ] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [ ] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [ ] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [ ] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [ ] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [ ] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [ ] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [ ] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [ ] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
+
 ## P10 – Deployments mit Smoke-Test und Rollback nachweisen
 
 Als Betreiber möchte ich geprüfte Releases und einen Rückfall, damit Änderungen kontrolliert ausgeliefert werden.
@@ -163,6 +271,18 @@ Akzeptanzkriterien:
 - [ ] Commit, Image-Digest, Helm-Revision und Ergebnis jedes Laufs sind verlinkt.
 - [ ] Eine frühere Version wird per Helm-Rollback wiederhergestellt und erfolgreich geprüft.
 - [ ] Fehlerreaktion und Rückfall sind dokumentiert; Produktionsdaten bleiben geschützt.
+
+### Definition of Done
+
+- [ ] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [ ] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [ ] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [ ] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [ ] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [ ] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [ ] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [ ] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [ ] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P11 – Datenerhalt und isolierten Restore nachweisen
 
@@ -177,6 +297,18 @@ Akzeptanzkriterien:
 - [ ] DB-Integrität, Datensatzanzahlen und Audio-SHA-256 stimmen mit der Sicherung überein.
 - [ ] Nachweis und Rückfallplan sind dokumentiert; keine privaten Daten oder Backup-Archive im Git.
 
+### Definition of Done
+
+- [ ] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [ ] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [ ] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [ ] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [ ] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [ ] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [ ] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [ ] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [ ] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
+
 ## P12 – MMP und Abschlussunterlagen vorbereiten
 
 Als Projektverantwortlicher möchte ich Zielerreichung und Erkenntnisse nachvollziehbar abschliessen, damit die Arbeit beurteilt werden kann.
@@ -190,6 +322,18 @@ Akzeptanzkriterien:
 - [ ] Abgabeform, Quellen, erforderliche Hilfsmitteldeklaration und Präsentation sind nach gültigen Schulvorgaben geprüft.
 - [ ] Vollständige Git-Historie und Dateistand werden vor öffentlicher Freigabe geprüft; Sichtbarkeitswechsel bleibt separate Aktion.
 
+### Definition of Done
+
+- [ ] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [ ] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [ ] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [ ] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [ ] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [ ] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [ ] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [ ] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [ ] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
+
 ## P13 – App weiterentwickeln: Orange-Schwarz-Design und BPM-Bereiche über die CI-/Registry-Pipeline veröffentlichen
 
 Als Nutzer möchte ich eine lesbare Orange-Schwarz-Oberfläche und BPM-Bereiche für meine Sets, damit SetFlow besser bedienbar ist und die neue Pipeline mit einer echten App-Änderung geprüft wird.
@@ -198,15 +342,27 @@ Sprint 2; **Story Points: 5 (vorläufig) · MoSCoW: Could**. Jira: SEM4-34.
 
 Akzeptanzkriterien:
 
-- [ ] Orange-Schwarz-Design mit lesbaren Texten, Statusmeldungen und Fokuszuständen auf Desktop und Smartphone; SetFlow-Titelbild bleibt erhalten.
-- [ ] Einzelne BPM-Werte und aufsteigende Bereiche wie 127–150 lassen sich erfassen, speichern, bearbeiten und anzeigen; ungültige/umgekehrte Bereiche werden abgewiesen.
-- [ ] Bestehende Sets und BPM-Einzelwerte bleiben erhalten; mehrere Genres per Kommatrennung bleiben nutzbar.
-- [ ] Regressionstests prüfen BPM-Werte, Bereiche, ungültige Eingaben und bestehende Bedienabläufe.
-- [ ] Die reale App-Änderung durchläuft Tests, Build und GHCR-Publish; Commit, Lauf und Image-Digest sind dokumentiert.
+- [x] Orange-Schwarz-Design mit lesbaren Texten, Statusmeldungen und Fokuszuständen auf Desktop und Smartphone; SetFlow-Titelbild bleibt erhalten.
+- [x] Einzelne BPM-Werte und aufsteigende Bereiche wie 127–150 lassen sich erfassen, speichern, bearbeiten und anzeigen; ungültige/umgekehrte Bereiche werden abgewiesen.
+- [x] Bestehende Sets und BPM-Einzelwerte bleiben erhalten; mehrere Genres per Kommatrennung bleiben nutzbar.
+- [x] Regressionstests prüfen BPM-Werte, Bereiche, ungültige Eingaben und bestehende Bedienabläufe.
+- [x] Die reale App-Änderung durchläuft Tests, Build und GHCR-Publish; Commit, Lauf und Image-Digest sind dokumentiert.
 
 Nach P07/P08 und den Must-Zielen; praktische Erprobung der CI-/Registry-Pipeline.
 Die vollständige Deploymentkette folgt in Sprint 3. BPM-Bereiche erweitern die
 frühere Design-Story; deshalb von 3 auf 5 SP neu geschätzt.
+
+### Definition of Done
+
+- [x] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [x] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [x] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [x] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [x] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [x] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [x] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [x] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [x] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
 ## P14 – App weiterentwickeln: Mitwirkendenkonten über die vollständige CI/CD-Pipeline ausliefern
 
@@ -226,6 +382,18 @@ Akzeptanzkriterien:
 
 Am Ende von Sprint 3 nach P09–P11 und den übrigen Must-Zielen; nutzt die vollständige CI/CD-Lösung.
 
+### Definition of Done
+
+- [ ] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [ ] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [ ] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [ ] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [ ] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [ ] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [ ] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [ ] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [ ] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
+
 ## Abhängigkeiten
 
 Vorarbeit: P01 → P02; P05 begleitet die Einrichtung.
@@ -236,3 +404,11 @@ P12 begleitet Reviews und bündelt den Abschluss; Ergebnisse nicht erst am Ende 
 
 Für jede Story gilt die [Definition of Done](Definition-of-Done.md).
 Jira-Zuordnung und Übertragungsstand: [Jira-Abbildung](Jira-Abbildung.md).
+
+## Planungsanpassung vom 12.12.2026
+
+Sprint 3 läuft vom 14.12.2026 bis 10.01.2027 (vier Wochen). Danach folgen
+Enddokumentation und Präsentation bis 27.01.2027. Der Antragsendtermin für
+technische Nachweise am 21.01.2027 bleibt als äussere Frist bestehen;
+die interne Sprintfrist ist vorgezogen. 26 SP Must und 8 SP Could werden
+vor Sprintstart mit der verfügbaren Ferien-/Feiertagskapazität neu beurteilt.

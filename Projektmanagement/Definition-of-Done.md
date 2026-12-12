@@ -1,21 +1,23 @@
 # Definition of Done
 
-Stand: 26.10.2026. Gilt für alle Stories; storiespezifische Akzeptanzkriterien
-stehen zusätzlich im [Backlog](Backlog.md).
+Stand: 12.12.2026. Derselbe Checkbox-Block steht in jeder Jira-Story.
+Beim Abschluss anhand der tatsächlichen Nachweise abhaken.
 
-- Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
-- Änderungen sind fachlich geprüft. Bei Einzelarbeit wird die Eigenprüfung als
-  solche bezeichnet; eine externe Prüfung wird nur mit tatsächlichem Nachweis erfasst.
-- Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzung, Soll/Ist und Ergebnis
-  dokumentiert. Für reine Dokumentänderungen genügen Inhalts- und Linkprüfung.
-- Technische Änderungen bestehen die relevanten automatisierten Tests und CI-Prüfungen.
-  Fehlende oder nicht ausführbare Prüfungen sind offen ausgewiesen.
-- Dokumentation und Projektstand sind aktualisiert, Entscheidungen bei Bedarf begründet.
-- Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
-- Keine Secrets, privaten Medien oder Betriebsdaten sind enthalten; Tests bleiben isoliert.
-- Ergebnis ist im Repository nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
-- Status «Done» wird erst nach Prüfung gesetzt. Release-/Review-Tickets erfordern
-  die tatsächliche Durchführung, nicht nur einen vorbereiteten Ablauf.
+- [ ] Alle Akzeptanzkriterien sind nachvollziehbar erfüllt; offene Punkte sind sichtbar.
+- [ ] Änderungen sind fachlich geprüft; Eigenprüfung und externe Prüfung sind korrekt ausgewiesen.
+- [ ] Relevante Prüfungen sind mit Datum, Git-Stand, Voraussetzungen, Soll/Ist und Ergebnis dokumentiert.
+- [ ] Relevante automatisierte Tests und CI-Prüfungen bestehen; fehlende Prüfungen sind offen ausgewiesen.
+- [ ] Dokumentation und Projektstand sind aktualisiert; Entscheidungen sind bei Bedarf begründet.
+- [ ] Vorleistung und neue Semesterarbeitsleistung sind getrennt ausgewiesen.
+- [ ] Keine Secrets, privaten Medien oder Betriebsdaten im Repository; Tests bleiben isoliert.
+- [ ] Ergebnis ist nachvollziehbar versioniert und im Jira-Vorgang verlinkt.
+- [ ] Status «Erledigt» erst nach Prüfung; Release und Review erfordern die tatsächliche Durchführung.
 
-Jira-Workflow: To Do → In Progress → Done; Blockaden als sichtbarer Hinweis mit
-Ursache und nächstem Schritt. Möglichst nur eine Umsetzungsstory gleichzeitig.
+## Laufende Pflege
+
+Story und zugehörige Unteraufgabe beim tatsächlichen Arbeitsbeginn auf
+«In Arbeit» setzen. Status während der Bearbeitung pflegen; «Erledigt» erst nach
+Prüfung der AK und DoD. Keine rückdatierten Statusänderungen.
+
+Änderungen regelmässig in fachlich sinnvollen, geprüften Commits sichern.
+Keine künstlichen Commits ohne Inhalt nur für eine gleichmässige Kurve.
