@@ -141,11 +141,11 @@ Als Nutzer möchte ich eine lesbare Orange-Schwarz-Oberfläche und BPM-Bereiche 
 
 Akzeptanzkriterien:
 
-- [ ] Orange-Schwarz-Design mit lesbaren Texten, Statusmeldungen und Fokuszuständen auf Desktop und Smartphone; SetFlow-Titelbild bleibt erhalten.
-- [ ] Einzelne BPM-Werte und aufsteigende Bereiche wie 127–150 lassen sich erfassen, speichern, bearbeiten und anzeigen; ungültige/umgekehrte Bereiche werden abgewiesen.
-- [ ] Bestehende Sets und BPM-Einzelwerte bleiben erhalten; mehrere Genres per Kommatrennung bleiben nutzbar.
-- [ ] Regressionstests prüfen BPM-Werte, Bereiche, ungültige Eingaben und bestehende Bedienabläufe.
-- [ ] Die reale App-Änderung durchläuft Tests, Build und GHCR-Publish; Commit, Lauf und Image-Digest sind dokumentiert.
+- [x] Orange-Schwarz-Design mit lesbaren Texten, Statusmeldungen und Fokuszuständen auf Desktop und Smartphone; SetFlow-Titelbild bleibt erhalten.
+- [x] Einzelne BPM-Werte und aufsteigende Bereiche wie 127–150 lassen sich erfassen, speichern, bearbeiten und anzeigen; ungültige/umgekehrte Bereiche werden abgewiesen.
+- [x] Bestehende Sets und BPM-Einzelwerte bleiben erhalten; mehrere Genres per Kommatrennung bleiben nutzbar.
+- [x] Regressionstests prüfen BPM-Werte, Bereiche, ungültige Eingaben und bestehende Bedienabläufe.
+- [x] Die reale App-Änderung durchläuft Tests, Build und GHCR-Publish; Commit, Lauf und Image-Digest sind dokumentiert.
 
 Tabelle 04: Tasks P13.
 
@@ -197,49 +197,151 @@ Der Release wird erst nach tatsächlicher Prüfung erstellt. Kommunikation erfol
 
 ## Sprint Review
 
+Vorbereitung für das Review am 13.12.2026, aktualisiert am 12.12.2026.
+Technischer Nachweisstand: 10.12.2026. Technische Ergebnisprüfung auf Basis der veröffentlichten
+Nachweise und der Jira-Stände. Persönliche Bestätigung und Teams-Abgabe stehen
+noch aus; eine Dozierenden-Abnahme wird daraus nicht abgeleitet.
+
 Tabelle 06: Review-Rahmen.
 
-| Datum | Beteiligte | Git-Stand / Release |
+| Datum | Form | Git-Stand / Release |
 | --- | --- | --- |
-| | | |
+| 10.12.2026 | Dokumentierte Eigenprüfung der Sprint-Ergebnisse | `59c6f3b`; P13-App-Image aus `a9e1688`; MLP-Release `v0.2.0` noch zu prüfen/erstellen |
 
 Tabelle 07: Soll-Ist-Vergleich.
 
 | Story | Erwartetes Ergebnis | Ist / Akzeptanzkriterien | Nachweis |
 | --- | --- | --- | --- |
-| P07 / SEM4-10 | Geprüfte GHCR-Images und Publish-Sperre | Technisch erfüllt: 29 Tests und Container-Test erfolgreich; drei echte Veröffentlichungen, Tags/Digests und negativer Hauptbranch-Publish nachgewiesen. | [P07-Prüfprotokoll](../../../Fachlich/Nachweise/2026-11-23-P07-tests-ghcr.md) |
-| P08 / SEM4-11 | Isolierte Kubernetes-/Helm-Installation | Fachlich erfüllt: kind-Cluster, eigener Namespace/PVC, geprüftes Digest, Health und Helm-Test erfolgreich. Commit-/CI-Links im Jira-Vorgang. | [P08-Prüfung](../../../Fachlich/Nachweise/2026-12-09-P08-kubernetes-helm.md) |
-| P13 / SEM4-34 | Optionale Design-/BPM-Änderung über Pipeline | | |
+| P07 / SEM4-10, 8 SP Must | Geprüfte GHCR-Images und Publish-Sperre | Erledigt. 29 Tests und Container-Test bestanden; drei echte Veröffentlichungen desselben Commits mit Tags/Digests belegt. Absichtlicher Testfehler sperrt Publish; kein neuer Image-Tag. Test-Vorabcheck aus Sprint 1 angewendet. | [P07-Prüfprotokoll](../../../Fachlich/Nachweise/2026-11-23-P07-tests-ghcr.md) |
+| P08 / SEM4-11, 8 SP Must | Isolierte Kubernetes-/Helm-Installation | Erledigt. Eigener kind-Cluster und Namespace, separater PVC, P07-Image per Digest installiert. Lint, Server-Dry-Run, Health, Zugriffsprüfung und Helm-Test erfolgreich. Wiederaufbau dokumentiert. | [P08-Prüfung](../../../Fachlich/Nachweise/2026-12-09-P08-kubernetes-helm.md) |
+| P13 / SEM4-34, 5 SP Could | Optionale Design-/BPM-Änderung über Pipeline | Erledigt. Orange-Schwarz-Design und BPM-Einzelwerte/-Bereiche umgesetzt. 45 Tests, Desktop-/Mobilansicht und Container-Test erfolgreich; bestehende Daten/Genres erhalten. Reale Änderung über CI und GHCR veröffentlicht. | [P13-Prüfung und Publish](../../../Fachlich/Nachweise/2026-12-10-P13-design-bpm.md) |
+
+Alle drei Stories und zwölf Unteraufgaben wurden am 10.12.2026 in Jira als
+«Erledigt» zurückgelesen. **16/16 SP Must und 5/5 SP Could sind umgesetzt.**
 
 ### Rückmeldungen und Folgeaufgaben
 
+Zwischenfeedback von Corrado Parisi vom 12.12.2026: laufende Jira-Pflege,
+identischer DoD-Block pro Story, Burndown-Screenshot, regelmässigere Commits und
+Sprint 3 mit höchstens vier Wochen. Die Dokumentation wird entsprechend nachgeführt.
+
+Armin Dörzbach lobte in der Woche vor dem Review die klare Repository-Struktur,
+Formulierungen, Anforderungsmatrix und Bestandsaufnahme. Eine direkte gemeinsame
+Prüfung von Helm, GHCR oder Pipeline fand nicht statt; das Feedback ist eine
+positive Orientierung zum Projektstand und keine technische Abnahme.
+
+
+Das Planning-Feedback des PM-Dozenten wurde am 25.11.2026 eingearbeitet:
+Kapazitätsvergleich, kurzes Sprintziel und Pipeline-Abbildung. Das Zwischenfeedback vom 12.12. und Armins Rückmeldung sind oben erfasst.
+Eine direkte fachliche Durchsicht der technischen Lösungen steht weiterhin aus.
+
+Für Sprint 3 bleiben begrenzter lokaler Runner (P09), automatisiertes Deployment
+mit Smoke-Test/Rollback (P10) sowie Datenerhalt und isolierter Restore (P11).
+P14 ist optional. Vor einem App-Upgrade sind Sicherung, Schema-Verträglichkeit
+und Rückfall zu prüfen: Die P08-Installation verwendet noch das geprüfte P07-Image.
+
 ### Burndown Chart
+
+Der originale Jira-Report als Screenshot wird noch ergänzt.
+
+Ein lange flacher Verlauf ist wegen der spät erfassten Statuswechsel zu erwarten:
+P07 am 23.11., P08 am 09.12. und P13 am 10.12. wechselten erst am Abschlusstag
+auf «In Arbeit» und kurz danach auf «Erledigt» (gemäss Dozentenfeedback).
+Die Kurve bildet dadurch die Jira-Erfassung ab und erlaubt keine Aussage über
+den tatsächlichen täglichen Aufwand. Die Historie wird nicht rückdatiert.
+
 
 ### Reflexion und Learnings
 
+Die Must-Ziele wurden vollständig erfüllt; zusätzlich konnte die Could-Story
+als echte Pipeline-Erprobung veröffentlicht werden. Die Testsuite wuchs von
+27 Fällen nach Sprint 1 auf 29 in P07 und 45 in P13. Erfolgreiche Veröffentlichung
+und tatsächlich laufende Version sind getrennt nachgewiesen: Die neue
+Design-/BPM-Version wurde nicht produktiv oder in P08 ausgerollt.
+
+Die geschätzt doppelte Zeit und das Ergebnis von 21 SP gegenüber 12 SP in
+Sprint 1 stützen die Umfangsentscheidung im Rückblick. Ohne erfasste Stunden
+lässt sich daraus keine tatsächliche Arbeitsgeschwindigkeit oder SP-Stunden-
+Umrechnung ableiten. Die Testfälle allein messen keine vollständige Coverage.
+
 ### Verbesserungsideen für kommende Sprints
+
+Den Test-Vorabcheck um einen Deployment-Vorabcheck erweitern: Zielkontext,
+Namespace, Rechte, Image-Digest, gerenderte Konfiguration und Rückfallplan prüfen.
+Zahlenwerte und unabhängige CI-Kontrolljobs bereits vor dem ersten Lauf testen.
 
 ### Gesamtbeurteilung des Sprints
 
+**Technisches Sprintziel erreicht: 3/3 Stories und 21/21 SP erledigt.** Getestete
+Images liegen in GHCR; ein geprüftes Image läuft isoliert per Helm. Die neue
+App-Version hat die CI-/Registry-Pipeline erfolgreich durchlaufen. Produktiver
+Betrieb und dessen Daten blieben unberührt. Review-Bestätigung, MLP-Release,
+Burndown-Nachweis, Teams-Abgabe und operative Jira-Sprintschliessung sind separat
+zu vervollständigen. Der Sprint wird durch diesen Eintrag nicht geschlossen.
+
 ## Sprint Retrospektive
+
+Nachweisbasierte Rückschau, ergänzt am 12.12.2026 nach Dozentenfeedback; persönliche Ergänzungen und Bestätigung
+der vorgeschlagenen Massnahmen stehen noch aus.
+
+![Starfish-Retrospektive zu Sprint 2: Beginnen, Mehr davon, Beibehalten, Weniger davon und Stoppen](../../02_Bilder/2026-12-12-sprint2-starfish.png)
+
+Quelle: Eigenerstellung mit [Codex](https://openai.com/codex/), programmatisch auf Basis der Sprint-Nachweise.
+
+*Abbildung 02: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.*
 
 ### Was lief gut
 
+- Der Test-Vorabcheck aus Sprint 1 wurde angewendet und wiederverwendbar umgesetzt.
+- Drei echte Veröffentlichungen und der kontrollierte Fehlerlauf belegen die
+  Publish-Sperre; Commit, Image und Digest bleiben nachvollziehbar.
+- Eigener Cluster, Namespace und PVC ermöglichten die Helm-Prüfung ohne Eingriff
+  in den Produktivbetrieb.
+- P13 prüfte die Pipeline mit einer nutzbaren App-Änderung; Datenverträglichkeit
+  und Sicherungsfehler sind mit synthetischen Alt-Daten getestet.
+
 ### Was lief weniger gut
+
+- Stories und Subtasks wurden erst am Abschlusstag auf «In Arbeit» gesetzt.
+  Zwischenstände waren damit in Jira kaum sichtbar.
+- Zwischen 25.11. und 09.12. wurde kein neuer Commit veröffentlicht. Dadurch
+  waren Entwicklung und Fortschritt über längere Zeit nicht nachvollziehbar.
+  Ob lokal gearbeitet wurde, lässt sich daraus nicht ableiten.
+- P13 war in Jira bereits erledigt, während die veröffentlichte Sprint-Dokumentation
+  noch offene AK und eine leere Ergebniszeile zeigte. Der lokale Review-Entwurf
+  war noch nicht integriert.
+
+
+- Der erste P07-Kontrolljob scheiterte am geerbten Arbeitsordner ohne Checkout;
+  die Korrektur nutzte einen verfügbaren Temp-Pfad, danach gelang der Gegenversuch.
+- Helm renderte das Uploadlimit zunächst als `1e+09`; die App erwartete eine
+  Ganzzahl. Eine explizite Konvertierung korrigierte den Startfehler.
+- Das erste Planning liess Kapazität offen und bündelte Optionales im Sprintziel;
+  Kapazitätsbegründung und Visualisierung wurden erst nach Feedback ergänzt.
 
 ### Verbesserungsideen
 
-Tabelle 08: Massnahmen aus der Retrospektive.
+Tabelle 08: Vorgeschlagene Massnahmen für Sprint 3.
 
 | Beobachtung | Massnahme | Verantwortlich | Termin | Jira |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| Statuswechsel erst am Abschlusstag | Story und aktiven Subtask direkt bei Arbeitsbeginn auf «In Arbeit» setzen; nach jeder Arbeitssitzung prüfen | Lukas Sägesser | Ab Sprint 3 | Alle Sprint-3-Stories |
+| Lange Commit-Pause | Nach jeder Arbeitssitzung geprüfte, fachlich sinnvolle Zwischenstände committen; keine künstlichen Leeränderungen | Lukas Sägesser | Ab Sprint 3 | Alle Sprint-3-Stories |
+| Unterschiedlicher Stand in Jira und README | AK, DoD und Soll-Ist vor «Erledigt» gemeinsam nachführen | Lukas Sägesser | Bei jedem Story-Abschluss | Gemeinsame DoD |
+| CI-/Helm-Startfehler durch Umgebung und Typen | Deployment-Vorabcheck und negative Werteprüfungen vor Installation dokumentieren | Lukas Sägesser | Vor erstem Deployment in Sprint 3 | P09/P10, SEM4-12/SEM4-13 |
+| P13 erweitert das SQLite-Schema | Upgrade, Sicherung und Rückfall mit Alt-Daten isoliert prüfen; Image-Rollback und Datenrestore getrennt bewerten | Lukas Sägesser | Vor Upgrade-/Rollback-Nachweis | P10/P11, SEM4-13/SEM4-14 |
+| Kapazitätsdarstellung musste nachgebessert werden | Sprint-3-Planning mit Vergleichswerten und verfügbarer Kapazität begründen; Could getrennt halten | Lukas Sägesser | Sprint-3-Planning | P12, SEM4-15 |
 
 ### Fazit
+
+Isolation, wiederholbare Tests und konkrete Artefaktnachweise werden beibehalten.
+Für Sprint 3 vom 14.12.2026 bis 10.01.2027 liegt der Schwerpunkt auf kontrollierter Auslieferung und einem
+geprüften Rückfall. Die vorgeschlagenen Massnahmen werden beim Sprint-3-Planning konkretisiert.
 
 ## Abbildungsverzeichnis
 
 - Abbildung 01: Geplanter Ablauf von CI/Registry (P07) und isolierter Helm-Installation (P08).
+- Abbildung 02: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.
 
 ## Tabellenverzeichnis
 
@@ -250,7 +352,7 @@ Tabelle 08: Massnahmen aus der Retrospektive.
 - Tabelle 05: Priorisierung.
 - Tabelle 06: Review-Rahmen.
 - Tabelle 07: Soll-Ist-Vergleich.
-- Tabelle 08: Massnahmen aus der Retrospektive.
+- Tabelle 08: Vorgeschlagene Massnahmen für Sprint 3.
 
 ## Weitere Unterlagen
 
