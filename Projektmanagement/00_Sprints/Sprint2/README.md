@@ -16,7 +16,7 @@
 **Thema:** Geprüfte Container-Images und isolierte Helm-Zielumgebung.\
 **Geplanter Zeitraum:** 16.11.2026 bis 13.12.2026.\
 **Planning-Status:** Am 15.11.2026 über Teams abgegeben.\
-**Sprintstatus:** Aktiv; tatsächlicher Jira-Start am 16.11.2026.\
+**Sprintstatus:** Abgeschlossen am 13.12.2026; Jira-Start am 16.11.2026.\
 **Verantwortlich:** Lukas Sägesser.\
 **Projektmanagementdozent:** Corrado Parisi. **Fachdozent:** Armin Dörzbach.
 
@@ -191,22 +191,20 @@ Tabelle 05: Priorisierung.
 - P13 liefert nur bei verbleibender Kapazität Design-/BPM-Verbesserungen mit Pipeline-Nachweis.
 
 Es gilt die gemeinsame [Definition of Done](../../Definition-of-Done.md).
-Geplanter Mehrwert: **MLP**, Release-Vorschlag `v0.2.0` nach erfüllter DoD.
-Der Release wird erst nach tatsächlicher Prüfung erstellt. Kommunikation erfolgt
+Erreichter Mehrwert: **MLP**, [Release v0.2.0](Release-v0.2.0.md). Kommunikation erfolgt
 über Teams; Nachrichtentexte werden nicht im Repository gesammelt.
 
 ## Sprint Review
 
-Vorbereitung für das Review am 13.12.2026, aktualisiert am 12.12.2026.
-Technischer Nachweisstand: 10.12.2026. Technische Ergebnisprüfung auf Basis der veröffentlichten
-Nachweise und der Jira-Stände. Persönliche Bestätigung und Teams-Abgabe stehen
-noch aus; eine Dozierenden-Abnahme wird daraus nicht abgeleitet.
+**Status:** Review am 13.12.2026 abgeschlossen.
+Technischer Nachweisstand: 10.12.2026. Sprintabschluss und Ergebnisse sind bestätigt;
+die Teams-Abgabe folgt separat. Eine Dozierenden-Abnahme wird daraus nicht abgeleitet.
 
 Tabelle 06: Review-Rahmen.
 
 | Datum | Form | Git-Stand / Release |
 | --- | --- | --- |
-| 10.12.2026 | Dokumentierte Eigenprüfung der Sprint-Ergebnisse | `59c6f3b`; P13-App-Image aus `a9e1688`; MLP-Release `v0.2.0` noch zu prüfen/erstellen |
+| 13.12.2026 | Abgeschlossenes Eigenreview auf Basis der technischen Nachweise | MLP `v0.2.0`; P13-App-Image aus `a9e1688` |
 
 Tabelle 07: Soll-Ist-Vergleich.
 
@@ -279,14 +277,13 @@ Zahlenwerte und unabhängige CI-Kontrolljobs bereits vor dem ersten Lauf testen.
 **Technisches Sprintziel erreicht: 3/3 Stories und 21/21 SP erledigt.** Getestete
 Images liegen in GHCR; ein geprüftes Image läuft isoliert per Helm. Die neue
 App-Version hat die CI-/Registry-Pipeline erfolgreich durchlaufen. Produktiver
-Betrieb und dessen Daten blieben unberührt. Review-Bestätigung, MLP-Release,
-Teams-Abgabe und operative Jira-Sprintschliessung sind separat
-zu vervollständigen. Der Sprint wird durch diesen Eintrag nicht geschlossen.
+Betrieb und dessen Daten blieben unberührt. Review und Retro sind abgeschlossen;
+Sprint 2 wurde am 13.12.2026 geschlossen. Die Teams-Abgabe folgt separat.
 
 ## Sprint Retrospektive
 
-Nachweisbasierte Rückschau, ergänzt am 12.12.2026 nach Dozentenfeedback; persönliche Ergänzungen und Bestätigung
-der vorgeschlagenen Massnahmen stehen noch aus.
+**Status:** Retrospektive am 13.12.2026 abgeschlossen. Die Massnahmen für Sprint 3
+sind übernommen; Grundlage sind die Sprint-Nachweise und das Dozentenfeedback.
 
 ![Starfish-Retrospektive zu Sprint 2: Beginnen, Mehr davon, Beibehalten, Weniger davon und Stoppen](../../02_Bilder/2026-12-12-sprint2-starfish.png)
 
@@ -325,7 +322,7 @@ Quelle: Eigenerstellung mit [Codex](https://openai.com/codex/), programmatisch a
 
 ### Verbesserungsideen
 
-Tabelle 08: Vorgeschlagene Massnahmen für Sprint 3.
+Tabelle 08: Vereinbarte Massnahmen für Sprint 3.
 
 | Beobachtung | Massnahme | Verantwortlich | Termin | Jira |
 | --- | --- | --- | --- | --- |
@@ -357,7 +354,7 @@ geprüften Rückfall. Die vorgeschlagenen Massnahmen werden beim Sprint-3-Planni
 - Tabelle 05: Priorisierung.
 - Tabelle 06: Review-Rahmen.
 - Tabelle 07: Soll-Ist-Vergleich.
-- Tabelle 08: Vorgeschlagene Massnahmen für Sprint 3.
+- Tabelle 08: Vereinbarte Massnahmen für Sprint 3.
 
 ## Weitere Unterlagen
 

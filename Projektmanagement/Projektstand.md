@@ -1,4 +1,4 @@
-# Projektstand – 12.12.2026
+# Projektstand – 13.12.2026
 
 ## Erledigt
 
@@ -46,7 +46,7 @@
   Planning am 15.11.2026 über Teams abgegeben. Zeitraum 16.11.–13.12.2026;
   Jira-Start am 16.11.2026 vorgesehen.
 
-- Sprint 2 ist in Jira aktiv (Start 16.11.2026 verifiziert).
+- Sprint 2 wurde am 16.11.2026 gestartet und am 13.12.2026 abgeschlossen.
 - P07 umgesetzt: Test-Vorabcheck, zwei Upload-Grenzfälle und abhängiger
   GHCR-Publish-Job mit Commit-/Lauf-Tags und Digest-Nachweis. 29 Tests und
   Container-Smoke-Test bestanden; kontrollierter Fehlerlauf wie erwartet rot;
@@ -80,7 +80,8 @@
 - Sprint-2-Review und nachweisbasierte Starfish-Retro am 10.12.2026 ausgearbeitet.
   Drei Stories und zwölf Unteraufgaben in Jira erledigt: 16 SP Must plus 5 SP Could.
   Jira-Burndown mit 21 erledigten und 0 offenen SP ergänzt.
-  Persönliche Bestätigung, Release und Teams-Abgabe stehen noch aus.
+  Review und Retro am 13.12.2026 abgeschlossen; MLP-Release `v0.2.0`.
+  Teams-Abgabe folgt separat.
 
 - Zwischenfeedback vom 12.12.2026 eingearbeitet: DoD-Checkbox-Block in allen
   14 Jira-Stories, aktive Statuspflege und regelmässige Commits als Massnahmen.
@@ -108,5 +109,5 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-Sprint-2-Review/Retro prüfen und Massnahmen bestätigen;
-MLP-Release separat prüfen und Sprintabschluss/Teams-Abgabe durchführen.
+Sprint-2-Review/Retro über Teams abgeben; Sprint 3 planen und die vereinbarten
+Massnahmen zur Statuspflege, Versionierung und Deployment-Prüfung anwenden.
