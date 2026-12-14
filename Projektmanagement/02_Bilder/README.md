@@ -11,6 +11,7 @@
 | `2026-11-25-sprint2-pipeline.png` | Sprint 2: Pipeline-Übersicht im Planning |
 | `2026-12-12-sprint2-burndown.png` | Sprint 2: Burndown, Jira-Screenshot |
 | `2026-12-12-sprint2-starfish.png` | Sprint 2: nachweisbasierte Starfish-Retrospektive |
+| `2026-12-13-sprint3-pipeline.png` | Sprint 3: geplante Deploymentkette und Datenprüfungen |
 | `2026-12-14-p07-pipeline-erfolgreich.png` | Sprint 2: Erfolgreiche Tests, Containerprüfung und GHCR-Veröffentlichung |
 | `2026-12-14-p07-publish-gesperrt.png` | Sprint 2: Absichtlicher Testfehler verhindert GHCR-Publish |
 | `2026-12-14-p08-helm-health.png` | Sprint 2: Laufende Helm-Installation und erfolgreicher Health-Test |

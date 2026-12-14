@@ -1,4 +1,4 @@
-# Projektstand – 13.12.2026
+# Projektstand – 14.12.2026
 
 ## Erledigt
 
@@ -88,6 +88,12 @@
 - Sprint 3 in Doku und Jira auf 14.12.2026–10.01.2027 verkürzt (vier Wochen).
 - Armins positives Feedback zur Struktur erfasst; keine technische Abnahme.
 
+- Sprint-3-Planning ausgearbeitet: 26 SP Must, 8 SP Could, 20 Jira-Unteraufgaben,
+  Pipeline-Übersicht und Retro-Massnahmen. Kapazität: 5–6 Stunden pro Woche,
+  insgesamt 20–24 Stunden; 26 SP als Commitment bestätigt, 8 SP optional.
+  Planning am 14.12.2026 geprüft; visuelle Ergebnisnachweise im Review vorgesehen.
+  Sprint bleibt ungestartet.
+
 ## Offen
 
 - Direkte technische Durchsicht von Helm, GHCR und Pipeline mit Armin Dörzbach abstimmen.
@@ -109,5 +115,5 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-Sprint-2-Review/Retro über Teams abgeben; Sprint 3 planen und die vereinbarten
-Massnahmen zur Statuspflege, Versionierung und Deployment-Prüfung anwenden.
+Sprint-3-Planning prüfen und abgeben. Jira-Start am
+14.12.2026; Statuspflege, Zwischencommits und Deployment-Vorabcheck anwenden.

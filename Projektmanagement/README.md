@@ -71,7 +71,7 @@ Quelle: Eigenerstellung mit [Codex](https://openai.com/codex/), programmatisch a
 *Abbildung 01: Geplante Laufzeiten der drei Umsetzungssprints, aktualisiert am 12.12.2026.*
 
 Sprint 1 umfasst 12 Story Points: zwei technische Stories und begleitendes Review/Retrospektive.
-Sprint 2 ist detailliert geplant (16 SP Must, 5 SP Could); Sprint 3 wird vor Beginn verfeinert.
+Sprint 2 ist mit 21 SP abgeschlossen. Sprint 3 ist mit 26 SP Must und 8 SP Could bei 20–24 Stunden Kapazität geplant.
 Optionale App-Erweiterungen testen die neuen Lösungen praktisch: Orange-Schwarz-Design
 in Sprint 2 (P13), Mitwirkendenkonten am Ende von Sprint 3 (P14). Beide sind Could
 und folgen den Must-Zielen.
@@ -79,9 +79,9 @@ und folgen den Must-Zielen.
 ## Sprints
 
 Die Sprintübersicht führt zu Planning, Review und Retrospektive.
-Sprint 1 einschliesslich Review und Retrospektive ist am 10.11.2026 inhaltlich
-abgeschlossen. Das Sprint-2-Planning ist am 15.11.2026 über Teams abgegeben; der Jira-Start
-ist am 16.11.2026 vorgesehen. Sprint 3 bleibt Grobplanung.
+Sprint 1 und Sprint 2 einschliesslich Review und Retrospektive sind abgeschlossen.
+Sprint 3 ist für 14.12.2026–10.01.2027 geplant; 26 SP Must und 8 SP Could sind
+bei 20–24 Stunden Kapazität vorbereitet. Der Jira-Sprint ist nicht gestartet.
 Ergebnisse und Rückmeldungen werden nach Durchführung ergänzt.
 
 ## Kommunikation und Projektverlauf

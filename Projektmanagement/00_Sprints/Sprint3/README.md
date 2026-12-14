@@ -1,40 +1,89 @@
 # Sprint 3
 
-[Projektmanagement](../../README.md) · [Sprintübersicht](../README.md) ·
-[Jira-Board](https://lukas-saegesser.atlassian.net/jira/software/projects/SEM4/boards/67/backlog)
+[Jira-Board](https://lukas-saegesser.atlassian.net/jira/software/projects/SEM4/boards/67/backlog) · [Projektmanagement](../../README.md)
 
 ## Inhaltsverzeichnis
 
 - [Sprint Planning](#sprint-planning)
-- [Erwartetes Commitment und DoD](#erwartetes-commitment-und-dod)
+- [Epics, User Stories und Tasks](#epics-user-stories-und-tasks)
+- [Bewertung mit MoSCoW](#bewertung-mit-moscow)
+- [Erwartetes Commitment und Definition of Done](#erwartetes-commitment-und-definition-of-done)
 - [Sprint Review](#sprint-review)
 - [Sprint Retrospektive](#sprint-retrospektive)
 
 ## Sprint Planning
 
-**Zeitraum:** 14.12.2026–10.01.2027. **Stand:** 12.12.2026.
-**Status:** Grobplanung; Sprint in Jira vorbereitet, nicht gestartet.
-Verantwortlich: Lukas Sägesser; Begleitung: Corrado Parisi und Armin Dörzbach.
-
-### Terminpräzisierung vom 12.12.2026
-
-Aufgrund des PM-Feedbacks ist Sprint 3 auf vier Wochen verkürzt.
-Enddokumentation und Präsentation folgen vom 11.–27.01.2027 ausserhalb
-des Umsetzungssprints. Die 26 SP Must und 8 SP Could sind noch kein finales
-Commitment: Kapazität inklusive Feiertagen beim Planning prüfen; P14 bleibt
-nachrangig. Der Antragsendtermin 21.01.2027 wird nicht nach hinten verschoben.
+**Thema:** Geschützte Auslieferung, Rückfall und Datenerhalt.\
+**Zeitraum:** 14.12.2026–10.01.2027 (vier Wochen).\
+**Planning-Stand:** 14.12.2026; geprüft und abgeschlossen, noch nicht abgegeben.\
+**Sprintstatus:** In Jira vorbereitet, nicht gestartet; Start am 14.12.2026 vorgesehen.\
+**Verantwortlich:** Lukas Sägesser.\
+**Projektmanagementdozent:** Corrado Parisi. **Fachdozent:** Armin Dörzbach.
 
 ### Sprint Goal
 
-Geschützte lokale Helm-Deployments liefern geprüfte SetFlow-Versionen. Drei aufeinanderfolgende Deployments bestehen den Smoke-Test; Rollback, Pod-Datenerhalt und isolierter Restore sind nachvollziehbar nachgewiesen.
+**Geprüfte SetFlow-Versionen werden geschützt per Helm ausgeliefert; Smoke-Test, Rollback, Datenerhalt und isolierter Restore sind nachgewiesen.**
 
-### Epics und User Stories
+### Ausgangslage und Abgrenzung
 
-Die vollständigen Nutzerziele und Akzeptanzkriterien stehen im
-[Product Backlog](../../Backlog.md). Die folgenden Stories sind in Jira zugeordnet.
-Die detaillierten Tasks und das Commitment werden zum Planning verfeinert.
+Sprint 2 ist abgeschlossen: 21 SP, GHCR-Publish mit Testsperre, isolierte
+kind-/Helm-Umgebung und App-Weiterentwicklung mit 45 Tests. Das MLP ist als
+`v0.2.0` veröffentlicht. Die P08-Installation verwendet weiterhin das geprüfte
+P07-Image; die Design-/BPM-Version wurde dort noch nicht ausgerollt.
 
-Tabelle 01: Vorgeschlagener Sprintumfang.
+Sprint 3 ergänzt die geschützte Deploymentkette und die Datenprüfungen A04–A07.
+Der bestehende Compose-Betrieb bleibt ausserhalb der Testumgebung. Verwendet
+werden synthetische Daten, begrenzte Zugänge und getrennte Volumes/Namespaces.
+Die direkte technische Rückmeldung von Armin Dörzbach steht noch aus und wird
+frühzeitig eingeholt; sein bisheriges Strukturfeedback ist keine technische Abnahme.
+
+### Übersicht der geplanten Lösung
+
+![Geplante Deploymentkette mit geschütztem lokalem Runner, Helm, Smoke-Test, Rollback und isoliertem Restore](../../02_Bilder/2026-12-13-sprint3-pipeline.png)
+
+Quelle: Eigenerstellung mit [Codex](https://openai.com/codex/), programmatisch auf Basis der Sprintplanung.
+
+*Abbildung 01: Geplante CI/CD-Kette und Prüfungen in Sprint 3; noch kein Umsetzungsnachweis.*
+
+### Kapazität, Schätzung und Commitment
+
+Sprint 1 erreichte **12 SP**, Sprint 2 **21 SP**, davon 16 SP Must und 5 SP Could.
+Für Sprint 3 sind **5–6 Stunden pro Woche**, insgesamt **20–24 Stunden** über
+vier Wochen eingeplant. Dies ist die bestätigte Schätzung für den Zeitraum
+inklusive Ferien und Feiertagen, keine gemessene Arbeitszeit.
+
+**Commitment: 26 SP Must** (21 SP Technik und 5 SP begleitender Abschluss).
+Das sind rund **24 % mehr als die erreichten 21 SP in Sprint 2**. Die Projektleitung
+schätzt den Umfang mit der verfügbaren Zeit und der vorhandenen Helm-/GHCR-Basis
+als umsetzbar ein. Für Sprint 2 fehlen gemessene Stunden; eine belastbare
+SP-Stunden-Umrechnung lässt sich daraus nicht ableiten. Runner-Schutz, Upgrade
+und Restore bleiben Unsicherheiten; Fortschritt und Restkapazität werden
+wöchentlich geprüft. Bei Engpässen entfällt zuerst P14.
+
+**Optional: 8 SP Could** für P14, insgesamt höchstens 34 SP. Diese 34 SP sind
+kein Commitment. P14 beginnt erst nach den Must-Zielen und einer erneuten
+Kapazitätsprüfung. Bei Engpässen bleibt P14 offen; Pflichtnachweise, Review und
+Retro haben Vorrang. Tasks sind in den Story Points enthalten und werden nicht
+zusätzlich geschätzt. Story Points werden nicht in feste Stunden umgerechnet.
+
+### Übernahme aus der Retrospektive von Sprint 2
+
+- Story und aktiven Subtask bei Arbeitsbeginn auf «In Arbeit» setzen; nach jeder Sitzung aktualisieren.
+- Geprüfte, sinnvolle Zwischenstände regelmässig committen; AK, DoD und Doku vor «Erledigt» abgleichen.
+- Vor Deployment Zielkontext, Namespace, Rechte, Image-Digest, Konfiguration und Rückfall prüfen.
+- Vor dem P13-Upgrade Sicherung und Schema-Verträglichkeit prüfen; Image-Rollback und Datenrestore trennen.
+
+### Terminrahmen
+
+Die technische Umsetzung und der dokumentierte Sprintabschluss sind bis
+10.01.2027 geplant. Der äussere Antragstermin 21.01.2027 wird damit vorgezogen.
+Vom 11.–27.01.2027 folgen Endredaktion und endgültige Abgabe/Präsentation;
+das ist kein verlängerter Sprint. P12 liefert bis Sprintende die vorbereiteten
+Unterlagen und den MMP-Nachweis, keine vorweggenommene Schlussabgabe.
+
+## Epics, User Stories und Tasks
+
+Tabelle 01: Sprintumfang und Priorität.
 
 | Plan-ID | Jira | Story | Story Points | MoSCoW |
 | --- | --- | --- | ---: | --- |
@@ -42,31 +91,184 @@ Tabelle 01: Vorgeschlagener Sprintumfang.
 | P10 | [SEM4-13](https://lukas-saegesser.atlassian.net/browse/SEM4-13) | Deployments mit Smoke-Test und Rollback nachweisen | 8 | Must |
 | P11 | [SEM4-14](https://lukas-saegesser.atlassian.net/browse/SEM4-14) | Datenerhalt und isolierten Restore nachweisen | 8 | Must |
 | P12 | [SEM4-15](https://lukas-saegesser.atlassian.net/browse/SEM4-15) | MMP und Abschlussunterlagen vorbereiten | 5 | Must |
-| P14 | SEM4-35 | App weiterentwickeln: Mitwirkendenkonten über die vollständige CI/CD-Pipeline ausliefern | 8 | Could |
+| P14 | [SEM4-35](https://lukas-saegesser.atlassian.net/browse/SEM4-35) | App weiterentwickeln: Mitwirkendenkonten über die vollständige CI/CD-Pipeline ausliefern | 8 | Could |
 
-### Schätzung und Priorisierung
+P09–P11 und P14 gehören zu Epic C (SEM4-5), P12 zu Epic A (SEM4-3).
 
-Der Pflichtumfang beträgt **26 Story Points**; optional kommen **8 Story Points** hinzu.
-P14 ist eine Could-Erweiterung; die übrigen Stories sind Must-Ziele des Antrags. Der Schwerpunkt liegt auf
-technischer Umsetzung; Dokumentation, Review und Retrospektive begleiten sie.
-Die Detailplanung erfolgt vor Sprintbeginn.
+### User Story P09 – Lokalen Deployment-Runner begrenzen
 
-### Optionale App-Weiterentwicklung
+**Jira:** SEM4-12 · **Story Points:** 5 · **MoSCoW:** Must.
 
-Ergänzung vom 04.11.2026: P14 ergänzt drei Mitwirkendenkonten und testet die fertige CI/CD-Lösung
-durchgängig an einer App-Weiterentwicklung. Umsetzung am Sprintende nach den
-Must-Zielen; Datenmigration und Rückfall werden zusätzlich geprüft.
+Als Betreiber möchte ich nur vertrauenswürdige Deployments zulassen, damit Runner und Cluster geschützt bleiben.
 
-## Erwartetes Commitment und DoD
+Akzeptanzkriterien:
 
-Noch nicht finalisiert. Vorgesehener Release-Mehrwert: **MMP**.
-Vorgesehene Demo: Geschützter Deploymentpfad, drei erfolgreiche Deployments, geprüfter Rollback und Daten-/Restore-Vergleich.
+- [ ] Nur geschützte Hauptbranch-Deployment-Jobs laufen lokal; keine Pull-Request-Jobs.
+- [ ] Kubernetes-Rechte sind auf den Projekt-Namespace begrenzt und nachvollziehbar geprüft.
+- [ ] Secrets und Runner-Betrieb sind geschützt dokumentiert; öffentliche API-Freigabe ist nicht erforderlich.
+- [ ] Tarif-/Branchschutzgrenzen sind geprüft und wirksame Umsetzung belegt.
 
-Es gilt die gemeinsame [Definition of Done](../../Definition-of-Done.md).
-Release, erfolgreiche Tests oder Abnahmen werden erst mit tatsächlichen
-Nachweisen erfasst. Kein Tag oder Release durch diese Grobplanung erstellt.
+Tabelle 02: Tasks P09.
+
+| Task | Beschreibung | Jira |
+| --- | --- | --- |
+| P09.1 | **Runner-Grenzen und Schutzregeln festlegen:** GitHub-Tarif, Branch-/Environment-Schutz und tatsächlich wirksame Zulassungsregeln prüfen. Ausführungsgrenze für den lokalen Runner, getrennte Arbeitsumgebung und erlaubte Hauptbranch-Deployment-Jobs festlegen; keine PR-Jobs oder Zugriffe auf produktive Daten. | [SEM4-48](https://lukas-saegesser.atlassian.net/browse/SEM4-48) |
+| P09.2 | **Namespace-Rechte und Zugangsdaten begrenzen:** Eigene Deployment-Identität mit minimal nötigen Rechten im Projekt-Namespace vorbereiten. Clusterweite Einrichtung separat ausführen; erlaubte und verweigerte Zugriffe mit der Deployment-Identität prüfen. Secrets und Kubeconfig ausserhalb des Git verwalten. | [SEM4-49](https://lukas-saegesser.atlassian.net/browse/SEM4-49) |
+| P09.3 | **Lokalen Deployment-Runner isoliert einrichten:** Runner für vertrauenswürdige Deployment-Jobs in einer getrennten Arbeitsumgebung konfigurieren. Tests und Build bleiben auf GitHub-gehosteten Runnern; Zugang zur privaten Kubernetes-API sowie Start, Stopp und Bereinigung dokumentieren. | [SEM4-50](https://lukas-saegesser.atlassian.net/browse/SEM4-50) |
+| P09.4 | **Schutz mit Negativfällen nachweisen:** Nachweisen, dass Pull Requests und nicht zugelassene Branches keinen lokalen Deployment-Job erhalten und Namespace-Grenzen wirksam sind. Keine fremden Beiträge lokal ausführen. Konfiguration, sichere Prüfungen und verbleibende Grenzen mit Git-Stand dokumentieren. | [SEM4-51](https://lukas-saegesser.atlassian.net/browse/SEM4-51) |
+
+### User Story P10 – Deployments mit Smoke-Test und Rollback nachweisen
+
+**Jira:** SEM4-13 · **Story Points:** 8 · **MoSCoW:** Must.
+
+Als Betreiber möchte ich geprüfte Releases und einen Rückfall, damit Änderungen kontrolliert ausgeliefert werden.
+
+Akzeptanzkriterien:
+
+- [ ] Drei aufeinanderfolgende Helm-Deployments verwenden geprüfte Images und bestehen automatischen /health-Smoke-Test.
+- [ ] Commit, Image-Digest, Helm-Revision und Ergebnis jedes Laufs sind verlinkt.
+- [ ] Eine frühere Version wird per Helm-Rollback wiederhergestellt und erfolgreich geprüft.
+- [ ] Fehlerreaktion und Rückfall sind dokumentiert; Produktionsdaten bleiben geschützt.
+
+Tabelle 03: Tasks P10.
+
+| Task | Beschreibung | Jira |
+| --- | --- | --- |
+| P10.1 | **Deployment mit geprüfter Image-Referenz verbinden:** Geschützten Deployment-Job an erfolgreiche Tests, Containerprüfung und GHCR-Publish anbinden. Exakt den geprüften Image-Digest an Helm übergeben; keine unabhängige Neuauflösung eines veränderlichen Tags. Parallele Deployments begrenzen. | [SEM4-52](https://lukas-saegesser.atlassian.net/browse/SEM4-52) |
+| P10.2 | **Deployment-Vorabcheck und Upgrade prüfen:** Kube-Kontext, Namespace, Rechte, Erreichbarkeit, Image-Digest und gerenderte Konfiguration vor Installation prüfen. Vor dem P13-Upgrade synthetische Bestandsdaten sichern sowie additive Schemaänderung und Rückfallgrenzen beachten; Produktivbetrieb ausnehmen. | [SEM4-53](https://lukas-saegesser.atlassian.net/browse/SEM4-53) |
+| P10.3 | **Drei aufeinanderfolgende Deployments belegen:** Drei erfolgreiche Helm-Deployments über den geschützten Workflow mit automatischem /health-Smoke-Test durchführen. Je Lauf Commit, CI-URL, Image-Digest, Helm-Revision und Ergebnis sichern; Fehler und Wiederholungen transparent ausweisen. | [SEM4-54](https://lukas-saegesser.atlassian.net/browse/SEM4-54) |
+| P10.4 | **Helm-Rollback und Fehlerreaktion prüfen:** Auf eine bekannte gesunde Helm-Revision zurückrollen und Health/Funktion prüfen. Fehlerreaktion und Abbruchkriterien dokumentieren; Image-Rollback und notwendigen Datenrestore getrennt behandeln. Keine produktiven Daten ändern. | [SEM4-55](https://lukas-saegesser.atlassian.net/browse/SEM4-55) |
+
+### User Story P11 – Datenerhalt und isolierten Restore nachweisen
+
+**Jira:** SEM4-14 · **Story Points:** 8 · **MoSCoW:** Must.
+
+Als Nutzer möchte ich meine Sets und Freigaben behalten, damit Pod-Wechsel und Wiederherstellung keine Daten verlieren.
+
+Akzeptanzkriterien:
+
+- [ ] Testset, synthetische Audiodatei, Kommentar und Freigabelink bleiben nach Pod-Ersatz erhalten.
+- [ ] Sicherung wird geprüft und in getrenntem Namespace/Volume wiederhergestellt.
+- [ ] DB-Integrität, Datensatzanzahlen und Audio-SHA-256 stimmen mit der Sicherung überein.
+- [ ] Nachweis und Rückfallplan sind dokumentiert; keine privaten Daten oder Backup-Archive im Git.
+
+Tabelle 04: Tasks P11.
+
+| Task | Beschreibung | Jira |
+| --- | --- | --- |
+| P11.1 | **Synthetischen Datenbestand und Vergleich erfassen:** Testset, synthetische Audiodatei, Kommentar und Freigabelink in der isolierten Helm-Umgebung erstellen. DB-Integrität, relevante Datensatzanzahlen, Funktionsprüfung und Audio-SHA-256 als Ausgangsstand erfassen; keine privaten Medien nutzen. | [SEM4-56](https://lukas-saegesser.atlassian.net/browse/SEM4-56) |
+| P11.2 | **Datenerhalt nach Pod-Ersatz prüfen:** App-Pod kontrolliert ersetzen und Wiederanbindung des bestehenden PVC prüfen. Set, Audio, Kommentar und Freigabelink erneut prüfen und mit dem Ausgangsstand vergleichen; PVC und Namespace nicht löschen. | [SEM4-57](https://lukas-saegesser.atlassian.net/browse/SEM4-57) |
+| P11.3 | **Konsistente Sicherung vorbereiten und prüfen:** Datenbank und Uploads konsistent sichern, bei Bedarf Schreibzugriffe stoppen. Inhalt und Lesbarkeit prüfen, Wiederherstellungsschritte dokumentieren und Sicherung ausserhalb des Repositorys ablegen; keine Archive oder Zugangsdaten committen. | [SEM4-58](https://lukas-saegesser.atlassian.net/browse/SEM4-58) |
+| P11.4 | **Restore in separater Umgebung vergleichen:** Sicherung in getrenntem Namespace und eigenem Volume wiederherstellen. SQLite-Integrität, Datensatzanzahlen, Audio-SHA-256 und Funktionsfähigkeit gegen die Sicherung prüfen; Ergebnis, Grenzen und sichere Bereinigung dokumentieren. | [SEM4-59](https://lukas-saegesser.atlassian.net/browse/SEM4-59) |
+
+### User Story P12 – MMP und Abschlussunterlagen vorbereiten
+
+**Jira:** SEM4-15 · **Story Points:** 5 · **MoSCoW:** Must.
+
+Als Projektverantwortlicher möchte ich Zielerreichung und Erkenntnisse nachvollziehbar abschliessen, damit die Arbeit beurteilt werden kann.
+
+Akzeptanzkriterien:
+
+- [ ] Sprint-3-Planning, Review, Release und Retro werden nach tatsächlicher Durchführung nachgeführt; Sprint 2 ist abgeschlossen.
+- [ ] Soll/Ist aller Antragsziele, Testnachweise, Betrieb, Wiederaufbau und Risiken sind nachvollziehbar dokumentiert; Screenshots zeigen die tatsächlichen Ergebnisse direkt im Sprint Review.
+- [ ] Vollständiger Dokumentationsentwurf und Präsentationsgliederung sind bis 10.01.2027 vorbereitet; Abgabeform, Quellen und erforderliche Hilfsmitteldeklaration sind nach gültigen Schulvorgaben geprüft.
+- [ ] Aktueller öffentlicher Dateistand und Release-Inhalte sind geprüft; keine Secrets, privaten Medien oder Betriebsdaten werden veröffentlicht.
+
+Tabelle 05: Tasks P12.
+
+| Task | Beschreibung | Jira |
+| --- | --- | --- |
+| P12.1 | **Antragsziele und fachliche Rückmeldung abgleichen:** Soll/Ist aller Antragsziele anhand der Prüfprotokolle nachführen; offene technische Rückmeldung zu Helm, GHCR und Pipeline bei Armin Dörzbach einholen beziehungsweise transparent offen ausweisen. Risiken und Betriebsanleitungen abgleichen. | [SEM4-60](https://lukas-saegesser.atlassian.net/browse/SEM4-60) |
+| P12.2 | **MMP-Demo und Übergabe vorbereiten:** Reproduzierbare Demo für geschützte Deployments, Smoke-Test, Rollback, Pod-Datenerhalt und Restore zusammenstellen. Versionen, Voraussetzungen, Nachweise und Wiederaufbau dokumentieren; tatsächliche Ergebnisse mit beschrifteten Screenshots und Quellen direkt im Sprint Review zeigen. Vorleistungen klar zuordnen. | [SEM4-61](https://lukas-saegesser.atlassian.net/browse/SEM4-61) |
+| P12.3 | **Sprint-3-Abschluss und MMP-Release dokumentieren:** Am tatsächlichen Sprintende Soll/Ist, Jira-Burndown, Review und Retro mit realen Ergebnissen abschliessen. MMP-Release v0.3.0 nach erfüllter DoD und ausdrücklichem Release-Auftrag vorbereiten; keine geplanten Prüfungen als bestanden ausweisen. | [SEM4-62](https://lukas-saegesser.atlassian.net/browse/SEM4-62) |
+| P12.4 | **Abschlussunterlagen für Januar bereitstellen:** Bis 10.01. vollständigen Dokumentationsentwurf und Präsentationsgliederung vorbereiten; Quellen, Hilfsmitteldeklaration, Abgabeform und aktuellen öffentlichen Release-Dateistand prüfen. Endredaktion und endgültige Abgabe bis 27.01. liegen ausserhalb des Sprints. | [SEM4-63](https://lukas-saegesser.atlassian.net/browse/SEM4-63) |
+
+### User Story P14 – App weiterentwickeln: Mitwirkendenkonten über die vollständige CI/CD-Pipeline ausliefern
+
+**Jira:** SEM4-35 · **Story Points:** 8 · **MoSCoW:** Could.
+
+Als Betreiber möchte ich persönliche Mitwirkendenkonten über die vollständige Pipeline ausliefern, damit die Weiterentwicklung von der Codeänderung bis zum laufenden Dienst nachvollziehbar geprüft wird.
+
+Akzeptanzkriterien:
+
+- [ ] Drei persönliche Konten können administrativ angelegt werden; keine öffentliche Registrierung.
+- [ ] Mitwirkende können eigene Sets hochladen, bearbeiten, löschen und mit widerrufbaren Links freigeben.
+- [ ] Sets anderer Konten können ohne Freigabe weder eingesehen noch verändert werden; das Administratorkonto kann alle Sets verwalten.
+- [ ] Passwörter werden sicher gehasht gespeichert; Tests prüfen Anmeldung, Eigentumsrechte und Freigaben.
+- [ ] Bestehende Sets bleiben bei der Datenmodelländerung erhalten; Sicherung und Migration sind geprüft.
+- [ ] Tests, Image-Publish, Helm-Deployment und Smoke-Test durchlaufen die vollständige Pipeline; Commit, Digest und Helm-Revision sind nachvollziehbar.
+- [ ] Datenerhalt und Rückfall auf die vorherige Version sind mit der Datenmodelländerung isoliert geprüft; Helm-Rollback und nötiger Datenrückfall sind getrennt beschrieben.
+
+Tabelle 06: Tasks P14.
+
+| Task | Beschreibung | Jira |
+| --- | --- | --- |
+| P14.1 | **Persönliche Konten und Rollen ergänzen:** Drei administrativ angelegte Mitwirkendenkonten ohne öffentliche Registrierung ermöglichen. Anmeldung, sicher gehashte Passwörter und Administratorrolle implementieren; keine echten Zugangsdaten ins Git übernehmen. | [SEM4-64](https://lukas-saegesser.atlassian.net/browse/SEM4-64) |
+| P14.2 | **Eigene Sets und widerrufbare Freigaben ermöglichen:** Eigentumsrechte für Upload, Bearbeiten, Löschen und Freigabe durchsetzen. Fremde Sets ohne Freigabe sperren, Administratorzugriff erhalten und widerrufbare Links prüfen. | [SEM4-65](https://lukas-saegesser.atlassian.net/browse/SEM4-65) |
+| P14.3 | **Migration und Rechte mit Tests absichern:** Bestehende Sets mit dokumentierter Zuordnung erhalten; Sicherung und Datenmigration isoliert prüfen. Regressionen für Anmeldung, Zugriff auf fremde Sets, CRUD und Freigabe/Widerruf ergänzen; Datenrückfall separat prüfen. | [SEM4-66](https://lukas-saegesser.atlassian.net/browse/SEM4-66) |
+| P14.4 | **Weiterentwicklung durch die gesamte Pipeline ausliefern:** Nur nach den Must-Zielen und Kapazitätsfreigabe: reale Änderung durch Tests, GHCR-Publish, Helm-Deployment und Smoke-Test führen. Commit, Digest und Revision dokumentieren; Datenerhalt, Image-Rollback und ggf. Datenrestore isoliert nachweisen. | [SEM4-67](https://lukas-saegesser.atlassian.net/browse/SEM4-67) |
+
+### Reihenfolge und geplante Prüfpunkte
+
+Tabelle 07: Arbeitsfolge ohne zusätzliche Sprintgrenzen.
+
+| Zeitraum | Schwerpunkt | Prüfpunkt |
+| --- | --- | --- |
+| 14.–20.12. | P09; P10 vorbereiten | Runner-Zulassung und Namespace-Rechte geprüft; Rückmeldung bei Armin angefragt |
+| 21.–27.12. | P10 nach P09 | Geschützte Deployments, Smoke-Test und Rollback; Feiertagskapazität beachten |
+| 28.12.–03.01. | P11 nach P10 | Pod-Ersatz und isolierter Restore mit Datenvergleich |
+| 04.–10.01. | Pflichtnachweise abschliessen, P12; P14 nur bei Kapazität | MMP-Demo, Review/Retro und Release-Vorbereitung |
+
+Die Zeitfenster sind Planungsannahmen. P12 begleitet alle Wochen; Nachweise
+werden jeweils beim Arbeitsfortschritt ergänzt. P09 → P10 → P11 bilden die
+technische Abhängigkeit. P14 folgt den Must-Zielen und nutzt die fertige
+Deploymentkette für eine reale App-Änderung einschliesslich Datenmigration.
+
+## Bewertung mit MoSCoW
+
+Tabelle 08: Priorisierung und Abgrenzung.
+
+| Umfang | Kategorie | Begründung |
+| --- | --- | --- |
+| P09–P11 | Must | Geschützter Runner, Deployments/Rollback, Datenerhalt und Restore aus dem Antrag |
+| P12 | Must | Nachvollziehbarer MMP-Abschluss und vorbereitete Abschlussunterlagen |
+| Ergänzende Übersicht für die Demonstration | Should | Verständlichkeit verbessern, sobald die Pflichtnachweise stehen; in P12 enthalten |
+| P14 – Mitwirkendenkonten | Could | App-Weiterentwicklung als zusätzlicher Test der vollständigen CI/CD-Kette |
+| Öffentliche Registrierung, öffentliche Kubernetes-API, automatischer Umbau des Compose-Produktivbetriebs | Won’t in Sprint 3 | Ausserhalb des geplanten Nachweises |
+
+### Geplante visuelle Ergebnisnachweise
+
+Gemäss Review-Feedback zu Sprint 2 werden die tatsächlichen Ergebnisse direkt
+im Sprint-3-Review gezeigt und zusätzlich fachlich dokumentiert:
+
+- P09: wirksame Runner-Zulassung und erlaubte/verweigerte Namespace-Zugriffe.
+- P10: erfolgreiche Deployment-Pipeline, laufende Helm-Revision mit Health-Test sowie geprüfter Rollback.
+- P11: Testset vor/nach Pod-Ersatz und Restore-Vergleich mit Integrität, Anzahlen und Audio-Prüfsumme.
+- P14, falls umgesetzt: Mitwirkenden-Anmeldung, eigene Sets und Freigabe sowie zugehöriger Deployment-Lauf.
+
+Screenshots enthalten Datum/Version, Bildbeschriftung und Quellenlink. Sie
+zeigen keine Zugangsdaten. Die vorhandene Planungsgrafik beschreibt das Zielbild;
+Ergebnisaufnahmen entstehen während der Umsetzung. Der Jira-Burndown wird zum
+Review als originaler Screenshot ergänzt.
+
+## Erwartetes Commitment und Definition of Done
+
+Commitment: **26 SP Must** bei **20–24 Stunden** geplanter Kapazität; P14 mit 8 SP bleibt optional.
+
+- Nur zugelassene Hauptbranch-Deployments erreichen den lokalen Runner; Namespace-Rechte sind positiv und negativ geprüft.
+- Drei aufeinanderfolgende Deployments bestehen den automatischen Health-Test; Commit, Digest und Revision sind belegt.
+- Helm-Rollback auf eine bekannte gesunde Revision ist geprüft; Datenrückfall ist gesondert beschrieben.
+- Synthetische Sets, Audio, Kommentar und Freigabe überstehen Pod-Ersatz; isolierter Restore stimmt bei Integrität, Anzahlen und SHA-256 überein.
+- Soll/Ist, Betriebsanleitung, MMP-Demo, Review/Retro und Abschlussentwurf sind nachgeführt.
+
+Es gilt die gemeinsame [Definition of Done](../../Definition-of-Done.md);
+der identische Checkbox-Block steht in jeder Jira-Story. Vorgesehener Mehrwert:
+**MMP**, Release-Vorschlag `v0.3.0` nach tatsächlicher Prüfung und separatem
+Release-Auftrag. Keine Veröffentlichung oder erfolgreiche Prüfung durch das Planning.
 
 ## Sprint Review
+
+### Soll-Ist-Vergleich
 
 ### Burndown Chart
 
@@ -86,6 +288,15 @@ Nachweisen erfasst. Kein Tag oder Release durch diese Grobplanung erstellt.
 
 ## Abbildungsverzeichnis
 
+- Abbildung 01: Geplante CI/CD-Kette und Prüfungen in Sprint 3.
+
 ## Tabellenverzeichnis
 
-- Tabelle 01: Vorgeschlagener Sprintumfang.
+- Tabelle 01: Sprintumfang und Priorität.
+- Tabelle 02: Tasks P09.
+- Tabelle 03: Tasks P10.
+- Tabelle 04: Tasks P11.
+- Tabelle 05: Tasks P12.
+- Tabelle 06: Tasks P14.
+- Tabelle 07: Arbeitsfolge ohne zusätzliche Sprintgrenzen.
+- Tabelle 08: Priorisierung und Abgrenzung.

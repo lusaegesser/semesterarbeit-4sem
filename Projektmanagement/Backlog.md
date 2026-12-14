@@ -317,10 +317,12 @@ Sprint 3; **Story Points: 5 · MoSCoW: Must**.
 
 Akzeptanzkriterien:
 
-- [ ] Sprint-2- und Sprint-3-Planning, Review, Release und Retro werden nach tatsächlicher Durchführung nachgeführt.
-- [ ] Soll/Ist aller Antragsziele, Testnachweise, Betrieb und Risiken sind verlinkt.
-- [ ] Abgabeform, Quellen, erforderliche Hilfsmitteldeklaration und Präsentation sind nach gültigen Schulvorgaben geprüft.
-- [ ] Vollständige Git-Historie und Dateistand werden vor öffentlicher Freigabe geprüft; Sichtbarkeitswechsel bleibt separate Aktion.
+- [ ] Sprint-3-Planning, Review, Release und Retro werden nach tatsächlicher Durchführung nachgeführt; Sprint 2 ist abgeschlossen.
+- [ ] Soll/Ist aller Antragsziele, Testnachweise, Betrieb, Wiederaufbau und Risiken sind nachvollziehbar dokumentiert; Screenshots zeigen die tatsächlichen Ergebnisse direkt im Sprint Review.
+- [ ] Vollständiger Dokumentationsentwurf und Präsentationsgliederung sind bis 10.01.2027 vorbereitet; Abgabeform, Quellen und erforderliche Hilfsmitteldeklaration sind nach gültigen Schulvorgaben geprüft.
+- [ ] Aktueller öffentlicher Dateistand und Release-Inhalte sind geprüft; keine Secrets, privaten Medien oder Betriebsdaten werden veröffentlicht.
+
+Endredaktion und endgültige Abgabe bis 27.01.2027 liegen ausserhalb des Sprints; keine vorweggenommene Schlussabgabe.
 
 ### Definition of Done
 
@@ -410,5 +412,6 @@ Jira-Zuordnung und Übertragungsstand: [Jira-Abbildung](Jira-Abbildung.md).
 Sprint 3 läuft vom 14.12.2026 bis 10.01.2027 (vier Wochen). Danach folgen
 Enddokumentation und Präsentation bis 27.01.2027. Der Antragsendtermin für
 technische Nachweise am 21.01.2027 bleibt als äussere Frist bestehen;
-die interne Sprintfrist ist vorgezogen. 26 SP Must und 8 SP Could werden
-vor Sprintstart mit der verfügbaren Ferien-/Feiertagskapazität neu beurteilt.
+die interne Sprintfrist ist vorgezogen. Am 13.12.2026 sind 5–6 Stunden pro Woche
+(20–24 Stunden insgesamt) bestätigt. Commitment: 26 SP Must; 8 SP Could bleiben
+optional und werden erst nach den Must-Zielen anhand der Restkapazität begonnen.

@@ -2,7 +2,7 @@
 
 [SEM4 – Board 67](https://lukas-saegesser.atlassian.net/jira/software/projects/SEM4/boards/67/backlog)
 
-Stand: 15.11.2026. Jira führt Status und Sprintzuordnung. Priorisierung erfolgt
+Stand: 13.12.2026. Jira führt Status und Sprintzuordnung. Priorisierung erfolgt
 mit MoSCoW; Story Points beschreiben Komplexität und Unsicherheit.
 
 ## Epics
@@ -51,8 +51,8 @@ Vorgänge bleiben im Backlog mit dem Label `vorarbeit` erhalten.
 | Sprint | Jira-ID | Zeitraum | Zustand |
 | --- | --- | --- | --- |
 | SEM4 Sprint 1 | 332 | 26.10.–15.11.2026 | Inhaltlich abgeschlossen am 10.11.; Jira-Sprint geschlossen |
-| SEM4 Sprint 2 | 333 | 16.11.–13.12.2026 | Planning am 15.11. abgegeben; Start am 16.11. vorgesehen |
-| SEM4 Sprint 3 | 334 | 14.12.2026–10.01.2027 | Grobplanung |
+| SEM4 Sprint 2 | 333 | 16.11.–13.12.2026 | Abgeschlossen am 13.12.2026 |
+| SEM4 Sprint 3 | 334 | 14.12.2026–10.01.2027 | Planning vorbereitet; nicht gestartet |
 
 ## Planungsänderung vom 27.10.2026
 
@@ -82,3 +82,18 @@ Jira-Start am 16.11.2026 vorgesehen. Zeitraum 16.11.–13.12.2026.
 | P07 | P07.1–P07.4 | SEM4-36 bis SEM4-39 |
 | P08 | P08.1–P08.4 | SEM4-40 bis SEM4-43 |
 | P13 | P13.1–P13.4 | SEM4-44 bis SEM4-47 |
+
+## Sprint-3-Planning vom 13.12.2026
+
+Commitment: 26 SP Must (P09–P12); zusätzlich 8 SP Could (P14).
+Kapazität: 5–6 Stunden pro Woche, insgesamt 20–24 Stunden.
+Zeitraum: 14.12.2026–10.01.2027. Status aller Stories und Tasks: «Zu erledigen».
+Der Sprint wurde nicht gestartet. DoD-Checkbox-Block bleibt in jeder Story erhalten.
+
+| Story | Tasks | Jira-Unteraufgaben |
+| --- | --- | --- |
+| P09 | P09.1–P09.4 | SEM4-48 bis SEM4-51 |
+| P10 | P10.1–P10.4 | SEM4-52 bis SEM4-55 |
+| P11 | P11.1–P11.4 | SEM4-56 bis SEM4-59 |
+| P12 | P12.1–P12.4 | SEM4-60 bis SEM4-63 |
+| P14 | P14.1–P14.4 | SEM4-64 bis SEM4-67 |
