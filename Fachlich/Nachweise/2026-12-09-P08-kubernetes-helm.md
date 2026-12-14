@@ -72,3 +72,19 @@ Runner, automatisches Deployment, Rollback und vollständige Pod-/Backup-/Restor
 Nachweise folgen in P09–P11. Die Testumgebung bleibt aktiv. Chart, Konfiguration
 und Prüfprotokoll werden gemeinsam über den Aufgaben-PR veröffentlicht;
 Commit und CI-Nachweis sind im Jira-Vorgang SEM4-11 verlinkt.
+
+## Visueller Ergebnisnachweis
+
+Ergänzung vom 14.12.2026 zum abgeschlossenen Sprint-2-Review.
+
+![Laufende Helm-Installation und erfolgreicher Health-Test](../../Projektmanagement/02_Bilder/2026-12-14-p08-helm-health.png)
+
+Quelle: [Lokale P08-Umgebung – dokumentierter Prüfablauf](https://github.com/lusaegesser/semesterarbeit-4sem/blob/main/Fachlich/Betrieb/kubernetes-helm.md#health-und-datenerhalt), eigener Screenshot, bereitgestellt am 14.12.2026.
+
+*Abbildung 01: Laufende Helm-Installation und erfolgreicher Health-Test.*
+
+Die Aufnahme vom 14.12.2026 zeigt Release `setflow-p08` mit Status `deployed`, den App-Pod `1/1 Running`, den PVC `Bound` und den erneut erfolgreichen Helm-Test mit HTTP 200. Sie ergänzt den ursprünglichen Nachweis vom 09.12.; es wurde kein Upgrade ausgeführt.
+
+## Abbildungsverzeichnis
+
+- Abbildung 01: Laufende Helm-Installation und erfolgreicher Health-Test.

@@ -253,6 +253,60 @@ Stories und Subtasks wurden gemäss Dozentenfeedback erst am Abschlusstag auf
 «In Arbeit» und kurz danach auf «Erledigt» gesetzt. Die verspätete Statuspflege
 wird in der Retro aufgegriffen; die Historie wird nicht rückdatiert.
 
+### Ergebnis-Demo: tatsächliche Umsetzung
+
+Ergänzung vom 14.12.2026 nach dem Review-Feedback: Die folgenden Screenshots
+zeigen die umgesetzten Ergebnisse direkt. Die ursprünglichen Prüfprotokolle
+bleiben die Detailnachweise; die Aufnahmen ergänzen das abgeschlossene Review.
+
+![Erfolgreiche Tests, Containerprüfung und GHCR-Veröffentlichung](../../02_Bilder/2026-12-14-p07-pipeline-erfolgreich.png)
+
+Quelle: [GitHub Actions, P07 – erfolgreicher Lauf](https://github.com/lusaegesser/semesterarbeit-4sem/actions/runs/45261648515), eigener Screenshot, bereitgestellt am 14.12.2026.
+
+*Abbildung 03: Erfolgreiche Tests, Containerprüfung und GHCR-Veröffentlichung.*
+
+Tests, Containerprüfung und Publish sind erfolgreich. Der Workflow zeigt Commit `f577beb` und den veröffentlichten Image-Digest.
+
+![Absichtlicher Testfehler verhindert GHCR-Publish](../../02_Bilder/2026-12-14-p07-publish-gesperrt.png)
+
+Quelle: [GitHub Actions, P07 – negativer Lauf](https://github.com/lusaegesser/semesterarbeit-4sem/actions/runs/45263101902), eigener Screenshot, bereitgestellt am 14.12.2026.
+
+*Abbildung 04: Absichtlicher Testfehler verhindert GHCR-Publish.*
+
+Der absichtliche Testfehler setzt den Lauf auf rot. Publish wird übersprungen; der grüne Kontrolljob bestätigt den fehlenden Versuchstag. Das ist das erwartete Ergebnis des Negativtests.
+
+![Laufende Helm-Installation und erfolgreicher Health-Test](../../02_Bilder/2026-12-14-p08-helm-health.png)
+
+Quelle: [Lokale P08-Umgebung – dokumentierter Prüfablauf](https://github.com/lusaegesser/semesterarbeit-4sem/blob/main/Fachlich/Betrieb/kubernetes-helm.md#health-und-datenerhalt), eigener Screenshot, bereitgestellt am 14.12.2026.
+
+*Abbildung 05: Laufende Helm-Installation und erfolgreicher Health-Test.*
+
+Die Aufnahme vom 14.12.2026 zeigt Release `setflow-p08` mit Status `deployed`, den App-Pod `1/1 Running`, den PVC `Bound` und den erneut erfolgreichen Helm-Test mit HTTP 200. Sie ergänzt den ursprünglichen Nachweis vom 09.12.; es wurde kein Upgrade ausgeführt.
+
+![Orange-Schwarz-Oberfläche nach der Admin-Anmeldung](../../02_Bilder/2026-12-14-p13-oberflaeche.png)
+
+Quelle: [SetFlow P13 – veröffentlichter Anwendungsstand](https://github.com/lusaegesser/semesterarbeit-4sem/tree/a9e1688bfcced68128b3aeb505cc7d69bf4215fb/Fachlich/Anwendung), eigener Screenshot, bereitgestellt am 14.12.2026.
+
+*Abbildung 06: Orange-Schwarz-Oberfläche nach der Admin-Anmeldung.*
+
+Die lokale Testansicht zeigt das Orange-Schwarz-Design mit SetFlow-Titelbild und angemeldetem Administrationsbereich.
+
+![Erfassungsformular mit BPM-Einzelwert oder Bereich](../../02_Bilder/2026-12-14-p13-bpm-formular.png)
+
+Quelle: [SetFlow P13 – veröffentlichter Anwendungsstand](https://github.com/lusaegesser/semesterarbeit-4sem/tree/a9e1688bfcced68128b3aeb505cc7d69bf4215fb/Fachlich/Anwendung), eigener Screenshot, bereitgestellt am 14.12.2026.
+
+*Abbildung 07: Erfassungsformular mit BPM-Einzelwert oder Bereich.*
+
+Das Formular bietet einen BPM-Einzelwert oder einen aufsteigenden Bereich und mehrere kommagetrennte Genres an.
+
+![Gespeichertes Testset mit 128–152 BPM](../../02_Bilder/2026-12-14-p13-bpm-bereich.png)
+
+Quelle: [SetFlow P13 – veröffentlichter Anwendungsstand](https://github.com/lusaegesser/semesterarbeit-4sem/tree/a9e1688bfcced68128b3aeb505cc7d69bf4215fb/Fachlich/Anwendung), eigener Screenshot, bereitgestellt am 14.12.2026.
+
+*Abbildung 08: Gespeichertes Testset mit 128–152 BPM.*
+
+Das gespeicherte Bereich-Testset zeigt `128–152 BPM` sowie `House, Techno`. Die Aufnahme stammt aus der isolierten lokalen Testansicht vom 14.12.2026; diese Version wurde nicht in P08 oder produktiv ausgerollt.
+
 ### Reflexion und Learnings
 
 Die Must-Ziele wurden vollständig erfüllt; zusätzlich konnte die Could-Story
@@ -289,7 +343,7 @@ sind übernommen; Grundlage sind die Sprint-Nachweise und das Dozentenfeedback.
 
 Quelle: Eigenerstellung mit [Codex](https://openai.com/codex/), programmatisch auf Basis der Sprint-Nachweise.
 
-*Abbildung 03: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.*
+*Abbildung 09: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.*
 
 ### Was lief gut
 
@@ -343,7 +397,13 @@ geprüften Rückfall. Die vorgeschlagenen Massnahmen werden beim Sprint-3-Planni
 
 - Abbildung 01: Geplanter Ablauf von CI/Registry (P07) und isolierter Helm-Installation (P08).
 - Abbildung 02: Jira-Sprint-Burndown, Stand 12.12.2026.
-- Abbildung 03: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.
+- Abbildung 03: Erfolgreiche Tests, Containerprüfung und GHCR-Veröffentlichung.
+- Abbildung 04: Absichtlicher Testfehler verhindert GHCR-Publish.
+- Abbildung 05: Laufende Helm-Installation und erfolgreicher Health-Test.
+- Abbildung 06: Orange-Schwarz-Oberfläche nach der Admin-Anmeldung.
+- Abbildung 07: Erfassungsformular mit BPM-Einzelwert oder Bereich.
+- Abbildung 08: Gespeichertes Testset mit 128–152 BPM.
+- Abbildung 09: Starfish-Retrospektive zu Sprint 2 mit abgeleiteten Verbesserungsvorschlägen.
 
 ## Tabellenverzeichnis
 
