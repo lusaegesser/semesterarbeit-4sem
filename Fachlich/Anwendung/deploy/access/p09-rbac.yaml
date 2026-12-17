@@ -1,0 +1,47 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: setflow-deployer
+  namespace: setflow-p08
+rules:
+  # P08 hat diese Ressourcen bereits installiert. Keine Neuinstallation/Löschung.
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [setflow-p08-setflow]
+    verbs: [get, update, patch]
+  - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [services]
+    resourceNames: [setflow-p08-setflow]
+    verbs: [get, update, patch]
+  - apiGroups: [""]
+    resources: [persistentvolumeclaims]
+    resourceNames: [setflow-p08-setflow]
+    verbs: [get]
+  # Helm 3 verwendet Secrets für die Revisionsverwaltung. Namespace ist Vertrauensgrenze.
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list, watch, create, update, patch, delete]
+  # Pods werden für helm test und den lesenden Rollout-/Health-Nachweis benötigt.
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch, create, delete]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: setflow-deployer
+  namespace: setflow-p08
+subjects:
+  - kind: ServiceAccount
+    name: setflow-deployer
+    namespace: setflow-deploy-auth
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: setflow-deployer

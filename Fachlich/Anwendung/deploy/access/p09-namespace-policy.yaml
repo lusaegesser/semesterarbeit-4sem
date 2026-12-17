@@ -1,0 +1,8 @@
+# Bestehenden App-Namespace härten; keine Workloads oder Daten ändern.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: setflow-p08
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.36

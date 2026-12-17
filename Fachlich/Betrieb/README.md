@@ -25,3 +25,7 @@ Image-Kennungen und den Nachweis der Publish-Sperre.
 
 [Lokale Zielumgebung](kubernetes-helm.md) mit Ressourcen, isolierter Installation,
 Chart-Parametern und Wiederaufbau.
+
+[Deployment-Zugang und Runner-Grenzen](deployment-zugang.md): P09.1/P09.2,
+eigene Namespace-Identität, Rechteprüfung und Voraussetzungen für die noch
+offene Runner-Einrichtung.

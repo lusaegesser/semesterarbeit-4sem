@@ -117,6 +117,12 @@ Tabelle 02: Tasks P09.
 | P09.3 | **Lokalen Deployment-Runner isoliert einrichten:** Runner für vertrauenswürdige Deployment-Jobs in einer getrennten Arbeitsumgebung konfigurieren. Tests und Build bleiben auf GitHub-gehosteten Runnern; Zugang zur privaten Kubernetes-API sowie Start, Stopp und Bereinigung dokumentieren. | [SEM4-50](https://lukas-saegesser.atlassian.net/browse/SEM4-50) |
 | P09.4 | **Schutz mit Negativfällen nachweisen:** Nachweisen, dass Pull Requests und nicht zugelassene Branches keinen lokalen Deployment-Job erhalten und Namespace-Grenzen wirksam sind. Keine fremden Beiträge lokal ausführen. Konfiguration, sichere Prüfungen und verbleibende Grenzen mit Git-Stand dokumentieren. | [SEM4-51](https://lukas-saegesser.atlassian.net/browse/SEM4-51) |
 
+Teilstand 17.12.2026: P09.1/P09.2 bearbeitet; Runner-Grenzen dokumentiert,
+eigene Namespace-Identität eingerichtet und 18 Rechtefälle sowie API-/PodSecurity-
+Prüfungen bestanden. [Fachlicher Nachweis](../../../Fachlich/Nachweise/2026-12-17-P09-grenzen-rechte.md).
+P09.3/P09.4 bleiben offen, die Story bleibt In Arbeit. Kein lokaler Runner
+registriert; die tatsächliche Workflow-Zulassung ist noch nicht nachgewiesen.
+
 ### User Story P10 – Deployments mit Smoke-Test und Rollback nachweisen
 
 **Jira:** SEM4-13 · **Story Points:** 8 · **MoSCoW:** Must.
