@@ -78,3 +78,17 @@ Vor dem Ergänzen der Spalte wird eine SQLite-Sicherung erstellt und auf Integri
 geprüft; bei Fehler bricht der Start ab. Eine vollständige Restore-Prüfung und
 produktive Migration werden damit nicht vorweggenommen. Grenzen und lokale
 Ergebnisse stehen im [P13-Nachweis](Nachweise/2026-12-10-P13-design-bpm.md).
+
+## 17.12.2026 – Deployment-Identität und Runner-Vertrauensgrenze
+
+Die Deployment-Identität liegt in einem eigenen Namespace, ihre Rolle nur im
+App-Namespace. So kann ein App-Pod nicht denselben ServiceAccount verwenden.
+Helm-Revisions-Secrets bleiben Teil der App-Namespace-Vertrauensgrenze;
+PVC-Löschung, RBAC-Verwaltung und Tokenausstellung sind ausgeschlossen.
+Pod Security restricted begrenzt die erlaubten Workloads zusätzlich.
+
+Am öffentlichen persönlichen Repository wird kein allgemein erreichbarer
+dauerhafter Repository-Runner registriert. Ein getrenntes privates Steuerrepository
+mit verifiziertem Branch-/Environment-Schutz ist für P09.3 vorgesehen; die
+Tarifverfügbarkeit ist dafür noch zu klären. Die aktuelle Teilumsetzung
+registriert keinen Runner. [Grenzen und Prüfergebnisse](Nachweise/2026-12-17-P09-grenzen-rechte.md).

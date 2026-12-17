@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-12-17T17:22:37.891845+00:00",
+  "repository": {
+    "name": "lusaegesser/semesterarbeit-4sem",
+    "visibility": "public",
+    "owner_type": "User",
+    "default_branch": "main"
+  },
+  "checks": {
+    "branches/main/protection": {
+      "http_status": 404,
+      "message": "Branch not protected"
+    },
+    "rulesets": [],
+    "environments": {
+      "total_count": 0,
+      "environments": []
+    },
+    "actions/runners": {
+      "total_count": 0,
+      "runners": []
+    },
+    "actions/permissions": {
+      "enabled": true,
+      "allowed_actions": "all",
+      "sha_pinning_required": false
+    },
+    "actions/permissions/fork-pr-contributor-approval": {
+      "approval_policy": "first_time_contributors"
+    }
+  },
+  "account_plan_available": false
+}

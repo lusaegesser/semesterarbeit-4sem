@@ -1,4 +1,4 @@
-# Projektstand – 14.12.2026
+# Projektstand – 17.12.2026
 
 ## Erledigt
 
@@ -94,6 +94,19 @@
   Planning am 14.12.2026 geprüft; visuelle Ergebnisnachweise im Review vorgesehen.
   Sprint bleibt ungestartet.
 
+## In Arbeit
+
+- P09 / SEM4-12: ausschliesslich P09.1 und P09.2 bearbeitet.
+  GitHub-Schutzstand geprüft und Runner-Ausführungsgrenze festgelegt;
+  noch kein lokaler Runner registriert. Eigene Deployment-Identität,
+  begrenzte Namespace-Rolle und Pod-Schutz im isolierten P08-Cluster eingerichtet.
+  18 Rechtefälle, echte API-Zugriffe und PodSecurity-Dry-Runs bestanden.
+  [Nachweis](../Fachlich/Nachweise/2026-12-17-P09-grenzen-rechte.md),
+  [Betriebsanleitung](../Fachlich/Betrieb/deployment-zugang.md).
+  P09.3/P09.4 bleiben offen, die Story bleibt In Arbeit.
+  Tarif-/Zulassungsverfügbarkeit für das vorgesehene private Steuerrepository
+  muss vor Runner-Einrichtung bestätigt werden. Kein Deployment ausgeführt.
+
 ## Offen
 
 - Direkte technische Durchsicht von Helm, GHCR und Pipeline mit Armin Dörzbach abstimmen.
@@ -115,5 +128,6 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-Sprint-3-Planning prüfen und abgeben. Jira-Start am
-14.12.2026; Statuspflege, Zwischencommits und Deployment-Vorabcheck anwenden.
+P09.3/P09.4 erst im nächsten beauftragten Teil bearbeiten: wirksame
+Runner-Zulassung und getrennte Arbeitsumgebung einrichten, danach Trigger-
+Negativtests durchführen. Sprintstatus und Planning-Abgabe separat abgleichen.

@@ -1,0 +1,139 @@
+{
+  "checked_at_utc": "2026-12-17T17:18:34.140061+00:00",
+  "identity": "system:serviceaccount:setflow-deploy-auth:setflow-deployer",
+  "namespace": "setflow-p08",
+  "token_requested_seconds": 600,
+  "checks": [
+    {
+      "verb": "patch",
+      "resource": "deployment/setflow-p08-setflow",
+      "namespace": "setflow-p08",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "verb": "patch",
+      "resource": "deployment/other-app",
+      "namespace": "setflow-p08",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "deployments",
+      "namespace": "setflow-p08",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "patch",
+      "resource": "service/setflow-p08-setflow",
+      "namespace": "setflow-p08",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "verb": "get",
+      "resource": "pvc/setflow-p08-setflow",
+      "namespace": "setflow-p08",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "verb": "delete",
+      "resource": "pvc/setflow-p08-setflow",
+      "namespace": "setflow-p08",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "pods",
+      "namespace": "setflow-p08",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "verb": "create",
+      "resource": "pods/exec",
+      "namespace": "setflow-p08",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "pods/portforward",
+      "namespace": "setflow-p08",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "secrets",
+      "namespace": "setflow-p08",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "verb": "list",
+      "resource": "pods",
+      "namespace": "default",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "list",
+      "resource": "secrets",
+      "namespace": "kube-system",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "list",
+      "resource": "secrets",
+      "namespace": "setflow-deploy-auth",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "serviceaccounts/token",
+      "namespace": "setflow-deploy-auth",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "rolebindings",
+      "namespace": "setflow-p08",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "patch",
+      "resource": "namespaces",
+      "namespace": null,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "list",
+      "resource": "nodes",
+      "namespace": null,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "clusterrolebindings",
+      "namespace": null,
+      "expected": false,
+      "allowed": false
+    }
+  ],
+  "live_get_deployment": "pass",
+  "live_foreign_get": "Forbidden",
+  "restricted_pod_dry_run": "pass",
+  "privileged_pod_dry_run": "Forbidden",
+  "credential_file_removed_after_check": true
+}

@@ -11,6 +11,7 @@ abgelegt.
 - [P07: Tests und GHCR-Pipeline vom 23.11.2026](2026-11-23-P07-tests-ghcr.md)
 - [P08: isolierte Kubernetes-/Helm-Installation vom 09.12.2026](2026-12-09-P08-kubernetes-helm.md)
 - [P13: Orange-Schwarz-Design und BPM-Bereiche vom 10.12.2026](2026-12-10-P13-design-bpm.md)
+- [P09.1/P09.2: Runner-Grenzen und Namespace-Zugang vom 17.12.2026](2026-12-17-P09-grenzen-rechte.md)
 
 Tabelle 01: Geplante Nachweisgruppen.
 
