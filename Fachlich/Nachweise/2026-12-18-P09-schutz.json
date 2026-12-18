@@ -1,0 +1,192 @@
+{
+  "checked_at_utc": "2026-12-18T18:12:53.578805+00:00",
+  "control_repository": "lusaegesser/setflow-deploy-control",
+  "private": true,
+  "write_users": [
+    "lusaegesser"
+  ],
+  "protection": {
+    "semesterarbeit-4sem": {
+      "admin_enforced": true,
+      "required_checks": [
+        "test",
+        "container"
+      ],
+      "pr_required": true,
+      "force_push": false,
+      "deletion": false
+    },
+    "setflow-deploy-control": {
+      "admin_enforced": true,
+      "required_checks": [
+        "control-policy"
+      ],
+      "pr_required": true,
+      "force_push": false,
+      "deletion": false
+    }
+  },
+  "runs": [
+    {
+      "id": 50357566881,
+      "url": "https://github.com/lusaegesser/setflow-deploy-control/actions/runs/50357566881",
+      "event": "pull_request",
+      "branch": "p09-negative",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 155350828404,
+          "name": "control-policy",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000378",
+          "runner_id": 1000000378
+        },
+        {
+          "id": 155350831149,
+          "name": "environment-probe",
+          "status": "completed",
+          "conclusion": "skipped",
+          "runner_name": null,
+          "runner_id": null
+        },
+        {
+          "id": 155350943059,
+          "name": "deployment-access",
+          "status": "completed",
+          "conclusion": "skipped",
+          "runner_name": null,
+          "runner_id": null
+        }
+      ]
+    },
+    {
+      "id": 50357562974,
+      "url": "https://github.com/lusaegesser/setflow-deploy-control/actions/runs/50357562974",
+      "event": "workflow_dispatch",
+      "branch": "p09-negative",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 155350898350,
+          "name": "environment-probe",
+          "status": "completed",
+          "conclusion": "failure",
+          "runner_name": "",
+          "runner_id": 0
+        },
+        {
+          "id": 155350899383,
+          "name": "control-policy",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000379",
+          "runner_id": 1000000379
+        },
+        {
+          "id": 155351022803,
+          "name": "deployment-access",
+          "status": "completed",
+          "conclusion": "skipped",
+          "runner_name": null,
+          "runner_id": null
+        }
+      ]
+    },
+    {
+      "id": 50356914229,
+      "url": "https://github.com/lusaegesser/setflow-deploy-control/actions/runs/50356914229",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 155348574037,
+          "name": "control-policy",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000000376",
+          "runner_id": 1000000376
+        },
+        {
+          "id": 155348575777,
+          "name": "environment-probe",
+          "status": "completed",
+          "conclusion": "skipped",
+          "runner_name": null,
+          "runner_id": null
+        },
+        {
+          "id": 155348694128,
+          "name": "deployment-access",
+          "status": "completed",
+          "conclusion": "failure",
+          "runner_name": "setflow-p09-run-50356914229",
+          "runner_id": 2
+        }
+      ]
+    }
+  ],
+  "environment_branches": [
+    {
+      "id": 71606815,
+      "node_id": "MDE2OkdhdGVCcmFuY2hQb2xpY3k3MTYwNjgxNQ==",
+      "name": "main",
+      "type": "branch"
+    }
+  ],
+  "private_required_reviewers": "not available on this private-repository plan; compensated by manual dispatch and local run-bound approval",
+  "direct_main_write": {
+    "status": 409,
+    "message": "Could not update file: Changes must be made through a pull request. Required status check \"control-policy\" is expected.",
+    "result": "denied"
+  },
+  "local_launcher_negative": [
+    {
+      "run_id": 50357566881,
+      "launcher": "rejected before credential issuance/runner creation"
+    },
+    {
+      "run_id": 50357562974,
+      "launcher": "rejected before credential issuance/runner creation"
+    }
+  ],
+  "offline_immutable_hook_tests": [
+    {
+      "case": "approved fixture",
+      "allowed": true,
+      "result": "pass"
+    },
+    {
+      "case": "pull request",
+      "allowed": false,
+      "result": "pass"
+    },
+    {
+      "case": "other branch",
+      "allowed": false,
+      "result": "pass"
+    },
+    {
+      "case": "public repository",
+      "allowed": false,
+      "result": "pass"
+    },
+    {
+      "case": "other run",
+      "allowed": false,
+      "result": "pass"
+    },
+    {
+      "case": "other commit",
+      "allowed": false,
+      "result": "pass"
+    }
+  ],
+  "remaining_control_runners": 0,
+  "public_repository_runners": 0,
+  "environment_rejection_annotations": [
+    "Branch \"p09-negative\" is not allowed to deploy to setflow-p09 due to environment protection rules.",
+    "The deployment was rejected or didn't satisfy other protection rules."
+  ]
+}

@@ -1,0 +1,2 @@
+2026-12-18T18:12:32.2862139Z PASS: Job entspricht der lokalen Freigabe für den geschützten Hauptbranch
+2026-12-18T18:12:32.8506889Z PASS: private API erreichbar; eigene Deployment-Identität; Namespace-Grenzen und PVC-Schutz wirksam

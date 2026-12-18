@@ -27,5 +27,6 @@ Image-Kennungen und den Nachweis der Publish-Sperre.
 Chart-Parametern und Wiederaufbau.
 
 [Deployment-Zugang und Runner-Grenzen](deployment-zugang.md): P09.1/P09.2,
-eigene Namespace-Identität, Rechteprüfung und Voraussetzungen für die noch
-offene Runner-Einrichtung.
+eigene Namespace-Identität und Rechteprüfung.
+[Einmaliger Deployment-Runner](runner-betrieb.md): P09-Abschluss mit
+Zulassung, Start, Stopp und Bereinigung.

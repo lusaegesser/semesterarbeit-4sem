@@ -1,10 +1,13 @@
 # Deployment-Zugang und Runner-Grenzen
 
-P09.1 legt die Ausführungsgrenze fest; P09.2 bereitet den Kubernetes-Zugang vor.
-Runner-Installation und die abschliessenden Trigger-Negativtests bleiben
-P09.3/P09.4. [Prüfung vom 17.12.2026](../Nachweise/2026-12-17-P09-grenzen-rechte.md).
+P09 ist am 18.12.2026 technisch abgeschlossen. Aktueller Ablauf:
+[Einmaliger Deployment-Runner](runner-betrieb.md),
+[Abschlussnachweis](../Nachweise/2026-12-18-P09-runner-abschluss.md).
+Die Namespace-Rechte aus P09.2 gelten weiterhin. Der folgende GitHub-Abschnitt
+hält die ursprüngliche Festlegung vom 17.12.2026 fest; sein damaliger offener
+Stand wird durch den Abschlussnachweis ersetzt.
 
-## GitHub und Zulassung
+## GitHub und Zulassung – Planungsstand 17.12.2026
 
 Das Projekt ist ein öffentliches Repository eines persönlichen GitHub-Kontos.
 Am 17.12.2026: kein Branchschutz, keine Rulesets, kein Environment und kein

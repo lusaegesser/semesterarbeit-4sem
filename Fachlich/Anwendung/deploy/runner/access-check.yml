@@ -1,0 +1,51 @@
+name: P09 Deployment access
+on:
+  workflow_dispatch:
+    inputs:
+      probe_environment:
+        type: boolean
+        default: false
+        description: 'Sicherer Environment-Negativtest auf GitHub-gehostetem Runner'
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: p09-access-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  control-policy:
+    runs-on: ubuntu-latest
+    outputs:
+      permitted: ${{ steps.gate.outputs.permitted }}
+    steps:
+      - id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          REPOSITORY: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          permitted=false
+          if [ "$EVENT" = workflow_dispatch ] && [ "$REF" = refs/heads/main ] && \
+             [ "$REPOSITORY" = lusaegesser/setflow-deploy-control ] && [ "$ACTOR" = lusaegesser ]; then
+            permitted=true
+          fi
+          echo "permitted=$permitted" >> "$GITHUB_OUTPUT"
+          echo "Zulassung lokaler Job: $permitted" >> "$GITHUB_STEP_SUMMARY"
+  deployment-access:
+    needs: control-policy
+    if: needs.control-policy.outputs.permitted == 'true'
+    environment: setflow-p09
+    runs-on: [self-hosted, setflow-p09]
+    timeout-minutes: 5
+    steps:
+      - name: Private API und Namespace-Grenzen prüfen
+        run: python3 /opt/setflow/access-probe.py
+  environment-probe:
+    if: github.event_name == 'workflow_dispatch' && inputs.probe_environment
+    environment: setflow-p09
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Environment hat diesen Branch zugelassen'
