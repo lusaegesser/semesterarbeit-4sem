@@ -16,7 +16,7 @@
 **Thema:** Geschützte Auslieferung, Rückfall und Datenerhalt.\
 **Zeitraum:** 14.12.2026–10.01.2027 (vier Wochen).\
 **Planning-Stand:** 14.12.2026; geprüft und abgeschlossen, noch nicht abgegeben.\
-**Sprintstatus:** In Jira vorbereitet, nicht gestartet; Start am 14.12.2026 vorgesehen.\
+**Sprintstatus:** In Jira aktiv seit 14.12.2026; am 18.12.2026 verifiziert.\
 **Verantwortlich:** Lukas Sägesser.\
 **Projektmanagementdozent:** Corrado Parisi. **Fachdozent:** Armin Dörzbach.
 
@@ -103,10 +103,10 @@ Als Betreiber möchte ich nur vertrauenswürdige Deployments zulassen, damit Run
 
 Akzeptanzkriterien:
 
-- [ ] Nur geschützte Hauptbranch-Deployment-Jobs laufen lokal; keine Pull-Request-Jobs.
+- [x] Nur geschützte Hauptbranch-Deployment-Jobs laufen lokal; keine Pull-Request-Jobs.
 - [x] Kubernetes-Rechte sind auf den Projekt-Namespace begrenzt und nachvollziehbar geprüft.
-- [ ] Secrets und Runner-Betrieb sind geschützt dokumentiert; öffentliche API-Freigabe ist nicht erforderlich.
-- [ ] Tarif-/Branchschutzgrenzen sind geprüft und wirksame Umsetzung belegt.
+- [x] Secrets und Runner-Betrieb sind geschützt dokumentiert; öffentliche API-Freigabe ist nicht erforderlich.
+- [x] Tarif-/Branchschutzgrenzen sind geprüft und wirksame Umsetzung belegt.
 
 Tabelle 02: Tasks P09.
 
@@ -117,11 +117,11 @@ Tabelle 02: Tasks P09.
 | P09.3 | **Lokalen Deployment-Runner isoliert einrichten:** Runner für vertrauenswürdige Deployment-Jobs in einer getrennten Arbeitsumgebung konfigurieren. Tests und Build bleiben auf GitHub-gehosteten Runnern; Zugang zur privaten Kubernetes-API sowie Start, Stopp und Bereinigung dokumentieren. | [SEM4-50](https://lukas-saegesser.atlassian.net/browse/SEM4-50) |
 | P09.4 | **Schutz mit Negativfällen nachweisen:** Nachweisen, dass Pull Requests und nicht zugelassene Branches keinen lokalen Deployment-Job erhalten und Namespace-Grenzen wirksam sind. Keine fremden Beiträge lokal ausführen. Konfiguration, sichere Prüfungen und verbleibende Grenzen mit Git-Stand dokumentieren. | [SEM4-51](https://lukas-saegesser.atlassian.net/browse/SEM4-51) |
 
-Teilstand 17.12.2026: P09.1/P09.2 erledigt; Runner-Grenzen dokumentiert,
-eigene Namespace-Identität eingerichtet und 18 Rechtefälle sowie API-/PodSecurity-
-Prüfungen bestanden. [Fachlicher Nachweis](../../../Fachlich/Nachweise/2026-12-17-P09-grenzen-rechte.md).
-P09.3/P09.4 bleiben offen, die Story bleibt In Arbeit. Kein lokaler Runner
-registriert; die tatsächliche Workflow-Zulassung ist noch nicht nachgewiesen.
+Ergebnis 18.12.2026: Alle vier P09-Unteraufgaben umgesetzt und geprüft.
+Geschütztes privates Steuerrepository, einmaliger lokaler Runner und positive/
+negative Jobzulassung nachgewiesen; 18 Rechtefälle und API-/PodSecurity-Prüfungen
+bestanden. [Abschlussnachweis](../../../Fachlich/Nachweise/2026-12-18-P09-runner-abschluss.md).
+Runner nach Prüfung entfernt; App-Deployments folgen P10.
 
 ### User Story P10 – Deployments mit Smoke-Test und Rollback nachweisen
 
@@ -276,11 +276,25 @@ Release-Auftrag. Keine Veröffentlichung oder erfolgreiche Prüfung durch das Pl
 
 ### Soll-Ist-Vergleich
 
-Laufender Zwischenstand vom 17.12.2026, noch kein abgeschlossenes Sprint Review:
-P09 bleibt **In Arbeit**. P09.1 und P09.2 sind erledigt; die Namespace-Rechte
-sind mit 18 Rechtefällen sowie API-/PodSecurity-Prüfungen nachgewiesen.
-P09.3 und P09.4 bleiben offen. Runner-Einrichtung und wirksame Jobzulassung
-sind noch nicht nachgewiesen. [Nachweis](../../../Fachlich/Nachweise/2026-12-17-P09-grenzen-rechte.md).
+Laufender Ergebnisstand vom 18.12.2026, noch kein abgeschlossenes Sprint Review:
+**P09 ist fachlich abgeschlossen (5 SP)**; alle vier Unteraufgaben sind umgesetzt.
+P10–P12 und P14 werden damit nicht als erledigt ausgewiesen.
+
+| P09-Prüfpunkt | Tatsächliches Ergebnis |
+| --- | --- |
+| Zulässiger main-Lauf | Lokaler Einmal-Runner erfolgreich; eigene Deployment-Identität erreicht private API |
+| Eigener Pull Request | Lokaler Job übersprungen; nur GitHub-gehostete Prüfung |
+| Anderer Branch | Lokaler Job übersprungen; main-only-Environment verweigert Ausführung |
+| Schutz und Rechte | Direkter main-Commit mit HTTP 409 verweigert; sechs lokale Hook-Fälle sowie 18 Namespace-Rechtefälle bestanden |
+| Fehler und Bereinigung | Erster positiver Versuch wegen Hook-Dateiformat fehlgeschlagen, nach Korrektur neuer Lauf erfolgreich; danach Container und Registrierung entfernt |
+
+Tabelle 09: P09-Ergebnisse vom 18.12.2026.
+
+[Abschlussprotokoll mit Lauf-Links](../../../Fachlich/Nachweise/2026-12-18-P09-runner-abschluss.md) ·
+[Positiver Lauf](../../../Fachlich/Nachweise/2026-12-18-P09-runner.json) ·
+[Schutz-/Negativbeleg](../../../Fachlich/Nachweise/2026-12-18-P09-schutz.json).
+Die privaten Actions-Links benötigen Berechtigung; bereinigte Ergebnisse liegen
+im Projekt. Produktiver Compose-Betrieb und Helm-App-Revision bleiben unverändert.
 
 ### Burndown Chart
 
@@ -312,3 +326,4 @@ sind noch nicht nachgewiesen. [Nachweis](../../../Fachlich/Nachweise/2026-12-17-
 - Tabelle 06: Tasks P14.
 - Tabelle 07: Arbeitsfolge ohne zusätzliche Sprintgrenzen.
 - Tabelle 08: Priorisierung und Abgrenzung.
+- Tabelle 09: P09-Ergebnisse vom 18.12.2026.

@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-12-18T18:12:42.455280+00:00",
+  "run_url": "https://github.com/lusaegesser/setflow-deploy-control/actions/runs/50357703910",
+  "control_commit": "fb556259a2c120534e8c36d52e48cb29a5b025db",
+  "workflow_sha256": "4218acb3a3b47543a30b18398244b2ece93945751dd640d76c0012f8fd8f8cfe",
+  "runner_image": "sha256:586851475bb752b4c2edd7b5844084a3b831a1af1003afb830d528364f2a1399",
+  "runner_name": "setflow-p09-run-50357703910",
+  "job_id": 155351429947,
+  "job_result": "success",
+  "container_user": "runner",
+  "host_mounts": [],
+  "docker_socket": false,
+  "privileged": false,
+  "private_api": true,
+  "credential_minutes": 20,
+  "cleanup": "container and runner registration removed"
+}

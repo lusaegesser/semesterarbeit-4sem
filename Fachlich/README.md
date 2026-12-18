@@ -82,10 +82,10 @@ erfolgreich. Commit, Lauf und bestätigter Registry-Digest stehen im Nachweis.
 
 ## Betrieb und Rückfall
 
-[P09.1/P09.2 vom 17.12.2026](Nachweise/2026-12-17-P09-grenzen-rechte.md):
-GitHub-Schutzstand geprüft, Runner-Grenze festgelegt und eigene eingeschränkte
-Deployment-Identität eingerichtet. Rechte-/API-Prüfungen bestanden.
-Runner-Einrichtung und abschliessende Trigger-Negativtests bleiben offen.
+[P09-Abschluss vom 18.12.2026](Nachweise/2026-12-18-P09-runner-abschluss.md):
+geschütztes privates Steuerrepository und einmaliger lokaler Runner eingerichtet.
+Positiver main-Lauf, PR-/Branch-Sperren, Rechte und Bereinigung nachgewiesen.
+Die eigentlichen App-Deployments folgen in P10.
 
 [P08-Prüfung vom 09.12.2026](Nachweise/2026-12-09-P08-kubernetes-helm.md):
 eigener kind-Cluster und Namespace, parametrisiertes Helm-Chart, eigener PVC

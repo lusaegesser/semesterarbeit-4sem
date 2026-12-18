@@ -1,4 +1,4 @@
-# Projektstand – 17.12.2026
+# Projektstand – 18.12.2026
 
 ## Erledigt
 
@@ -92,20 +92,17 @@
   Pipeline-Übersicht und Retro-Massnahmen. Kapazität: 5–6 Stunden pro Woche,
   insgesamt 20–24 Stunden; 26 SP als Commitment bestätigt, 8 SP optional.
   Planning am 14.12.2026 geprüft; visuelle Ergebnisnachweise im Review vorgesehen.
-  Sprint bleibt ungestartet.
+  Sprint 3 ist seit 14.12.2026 aktiv; am 18.12.2026 in Jira verifiziert.
 
-## In Arbeit
-
-- P09 / SEM4-12: ausschliesslich P09.1 und P09.2 bearbeitet.
-  GitHub-Schutzstand geprüft und Runner-Ausführungsgrenze festgelegt;
-  noch kein lokaler Runner registriert. Eigene Deployment-Identität,
-  begrenzte Namespace-Rolle und Pod-Schutz im isolierten P08-Cluster eingerichtet.
-  18 Rechtefälle, echte API-Zugriffe und PodSecurity-Dry-Runs bestanden.
-  [Nachweis](../Fachlich/Nachweise/2026-12-17-P09-grenzen-rechte.md),
-  [Betriebsanleitung](../Fachlich/Betrieb/deployment-zugang.md).
-  P09.3/P09.4 bleiben offen, die Story bleibt In Arbeit.
-  Tarif-/Zulassungsverfügbarkeit für das vorgesehene private Steuerrepository
-  muss vor Runner-Einrichtung bestätigt werden. Kein Deployment ausgeführt.
+- P09 / SEM4-12 vollständig umgesetzt und geprüft: geschütztes privates
+  Steuerrepository, kurzlebiger lokaler Runner mit eigener Namespace-Identität,
+  positiver main-Lauf sowie PR-/Branch-/Environment-Sperren nachgewiesen.
+  18 Rechtefälle und sechs lokale Hook-Fälle bestanden. Erster positiver Versuch
+  nach Hook-Formatfehler korrigiert; neuer Lauf erfolgreich. Runner bereinigt.
+  [Abschlussnachweis](../Fachlich/Nachweise/2026-12-18-P09-runner-abschluss.md),
+  [Betrieb](../Fachlich/Betrieb/runner-betrieb.md). Hauptbranches beider
+  Repositories geschützt; erforderliche private Funktionen praktisch bestätigt.
+  Kein App-Deployment oder Eingriff in produktive Daten.
 
 ## Offen
 
@@ -128,6 +125,5 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-P09.3/P09.4 erst im nächsten beauftragten Teil bearbeiten: wirksame
-Runner-Zulassung und getrennte Arbeitsumgebung einrichten, danach Trigger-
-Negativtests durchführen. Sprintstatus und Planning-Abgabe separat abgleichen.
+P10: geschützten Zugang mit erfolgreichem App-Publish und exaktem Digest
+verbinden; Deployment-Vorabcheck, drei Deployments und Rollback nachweisen.

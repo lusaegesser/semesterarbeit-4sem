@@ -92,3 +92,18 @@ dauerhafter Repository-Runner registriert. Ein getrenntes privates Steuerreposit
 mit verifiziertem Branch-/Environment-Schutz ist für P09.3 vorgesehen; die
 Tarifverfügbarkeit ist dafür noch zu klären. Die aktuelle Teilumsetzung
 registriert keinen Runner. [Grenzen und Prüfergebnisse](Nachweise/2026-12-17-P09-grenzen-rechte.md).
+
+## 18.12.2026 – Privates Steuerrepository und Einmal-Runner
+
+Die benötigten privaten Branch-/Environment-Funktionen wurden erfolgreich
+konfiguriert. Ein privates Steuerrepository begrenzt die Registrierung;
+das öffentliche App-Repository erhält keinen lokalen Runner. Ein manueller
+Dispatch und die lokale Freigabe einer konkreten Lauf-ID ersetzen keine
+unabhängige Prüfung, bilden aber die Betreiberfreigabe bei Einzelarbeit.
+
+Statt einer zusätzlichen VM wird ein kurzlebiger, nicht privilegierter Container
+in der vorhandenen Docker-Desktop-Linux-VM genutzt. Das spart Ressourcen;
+gemeinsamer Kernel und fehlende vollständige Egress-Firewall bleiben Grenzen.
+Keine Host-Mounts, Docker-Sockets oder produktiven Daten. Namespace-Rechte,
+Pod Security und Lauf-/Commit-gebundener Start-Hook ergänzen die Trennung.
+[Nachweis und verbleibende Grenzen](Nachweise/2026-12-18-P09-runner-abschluss.md).
