@@ -28,8 +28,9 @@
 
 Sprint 2 ist abgeschlossen: 21 SP, GHCR-Publish mit Testsperre, isolierte
 kind-/Helm-Umgebung und App-Weiterentwicklung mit 45 Tests. Das MLP ist als
-`v0.2.0` veröffentlicht. Die P08-Installation verwendet weiterhin das geprüfte
-P07-Image; die Design-/BPM-Version wurde dort noch nicht ausgerollt.
+`v0.2.0` veröffentlicht. Zu Sprintbeginn verwendete die P08-Installation noch
+das geprüfte P07-Image. Der aktuelle P13-Auslieferungsstand ist unter P10 und
+im laufenden Review nachgewiesen.
 
 Sprint 3 ergänzt die geschützte Deploymentkette und die Datenprüfungen A04–A07.
 Der bestehende Compose-Betrieb bleibt ausserhalb der Testumgebung. Verwendet
@@ -131,10 +132,10 @@ Als Betreiber möchte ich geprüfte Releases und einen Rückfall, damit Änderun
 
 Akzeptanzkriterien:
 
-- [ ] Drei aufeinanderfolgende Helm-Deployments verwenden geprüfte Images und bestehen automatischen /health-Smoke-Test.
-- [ ] Commit, Image-Digest, Helm-Revision und Ergebnis jedes Laufs sind verlinkt.
-- [ ] Eine frühere Version wird per Helm-Rollback wiederhergestellt und erfolgreich geprüft.
-- [ ] Fehlerreaktion und Rückfall sind dokumentiert; Produktionsdaten bleiben geschützt.
+- [x] Drei aufeinanderfolgende Helm-Deployments verwenden geprüfte Images und bestehen automatischen /health-Smoke-Test.
+- [x] Commit, Image-Digest, Helm-Revision und Ergebnis jedes Laufs sind verlinkt.
+- [x] Eine frühere Version wird per Helm-Rollback wiederhergestellt und erfolgreich geprüft.
+- [x] Fehlerreaktion und Rückfall sind dokumentiert; Produktionsdaten bleiben geschützt.
 
 Tabelle 03: Tasks P10.
 
@@ -144,6 +145,13 @@ Tabelle 03: Tasks P10.
 | P10.2 | **Deployment-Vorabcheck und Upgrade prüfen:** Kube-Kontext, Namespace, Rechte, Erreichbarkeit, Image-Digest und gerenderte Konfiguration vor Installation prüfen. Vor dem P13-Upgrade synthetische Bestandsdaten sichern sowie additive Schemaänderung und Rückfallgrenzen beachten; Produktivbetrieb ausnehmen. | [SEM4-53](https://lukas-saegesser.atlassian.net/browse/SEM4-53) |
 | P10.3 | **Drei aufeinanderfolgende Deployments belegen:** Drei erfolgreiche Helm-Deployments über den geschützten Workflow mit automatischem /health-Smoke-Test durchführen. Je Lauf Commit, CI-URL, Image-Digest, Helm-Revision und Ergebnis sichern; Fehler und Wiederholungen transparent ausweisen. | [SEM4-54](https://lukas-saegesser.atlassian.net/browse/SEM4-54) |
 | P10.4 | **Helm-Rollback und Fehlerreaktion prüfen:** Auf eine bekannte gesunde Helm-Revision zurückrollen und Health/Funktion prüfen. Fehlerreaktion und Abbruchkriterien dokumentieren; Image-Rollback und notwendigen Datenrestore getrennt behandeln. Keine produktiven Daten ändern. | [SEM4-55](https://lukas-saegesser.atlassian.net/browse/SEM4-55) |
+
+Ergebnis 22.12.2026: Alle vier P10-Unteraufgaben umgesetzt und geprüft.
+Drei geschützte Helm-Upgrades mit automatischem Health-Test, expliziter
+Versionsrückfall und automatische Fehlerreaktion nachgewiesen.
+[Abschlussprotokoll](../../../Fachlich/Nachweise/2026-12-22-P10-deployments-rollback.md).
+Die isolierte Zielumgebung steht gesund auf P13, Revision 9; produktiver
+Compose-Betrieb und Daten bleiben unverändert.
 
 ### User Story P11 – Datenerhalt und isolierten Restore nachweisen
 
@@ -276,9 +284,9 @@ Release-Auftrag. Keine Veröffentlichung oder erfolgreiche Prüfung durch das Pl
 
 ### Soll-Ist-Vergleich
 
-Laufender Ergebnisstand vom 18.12.2026, noch kein abgeschlossenes Sprint Review:
-**P09 ist fachlich abgeschlossen (5 SP)**; alle vier Unteraufgaben sind umgesetzt.
-P10–P12 und P14 werden damit nicht als erledigt ausgewiesen.
+Laufender Ergebnisstand vom 22.12.2026, noch kein abgeschlossenes Sprint Review:
+**P09 und P10 sind fachlich abgeschlossen (13 SP)**; deren acht Unteraufgaben
+sind umgesetzt. P11, P12 und P14 werden damit nicht als erledigt ausgewiesen.
 
 | P09-Prüfpunkt | Tatsächliches Ergebnis |
 | --- | --- |
@@ -294,7 +302,37 @@ Tabelle 09: P09-Ergebnisse vom 18.12.2026.
 [Positiver Lauf](../../../Fachlich/Nachweise/2026-12-18-P09-runner.json) ·
 [Schutz-/Negativbeleg](../../../Fachlich/Nachweise/2026-12-18-P09-schutz.json).
 Die privaten Actions-Links benötigen Berechtigung; bereinigte Ergebnisse liegen
-im Projekt. Produktiver Compose-Betrieb und Helm-App-Revision bleiben unverändert.
+im Projekt. Die P09-Zugangsprüfung änderte keine Helm-App-Revision. P10 hat die
+isolierte Helm-App wie folgt aktualisiert; der produktive Compose-Betrieb bleibt
+ausgenommen:
+
+| P10-Prüfpunkt | Tatsächliches Ergebnis |
+| --- | --- |
+| CI-/Digest-Bindung | Erfolgreiche test/container/publish-Läufe und echte Publish-Artefakte; Chart aus geprüftem Commit; keine Tag-Neuauflösung |
+| Drei Deployments | [Lauf 1](../../../Fachlich/Nachweise/2026-12-22-P10-deploy-1.json): Revision 3/P07; [Lauf 2](../../../Fachlich/Nachweise/2026-12-22-P10-deploy-2.json): Revision 4/P13; [Lauf 3](../../../Fachlich/Nachweise/2026-12-22-P10-deploy-3.json): Revision 5/P13; alle mit automatischem HTTP 200/status=ok |
+| Expliziter Versionsrückfall | Revision 6 stellt gesunde Revision 3/P07 wieder her; Health und Set/Audio/Kommentar/Freigabe funktionieren |
+| Fehlerreaktion | Nach Wiederherstellung von P13 (Revision 7) absichtlicher Datenpfadfehler: Revision 8 failed/Timeout, Atomic-Rückfall zu gesunder Revision 9; neue Health-/Funktionsprüfung bestanden |
+| Quell-CI-Sperre | Fehlgeschlagener P07-Quelllauf verweigert: gehosteter Gate rot, lokaler Deployment-Job skipped, kein lokaler Runner zugewiesen |
+| Daten und Endstand | Offline-Sicherung vor Schemawechsel verifiziert; additive Migration mit Altschema-Sicherung; Set/Genres/Kommentar/Freigabe/Audio erhalten; gleicher PVC, final P13 bereit, Runner entfernt |
+
+Tabelle 10: Tatsächliche P10-Ergebnisse vom 22.12.2026.
+
+```mermaid
+flowchart LR
+  R3["3 · P07<br/>Health OK"] --> R4["4 · P13<br/>Health OK"]
+  R4 --> R5["5 · P13<br/>Health OK"]
+  R5 -->|Rollback auf 3| R6["6 · P07<br/>Health OK"]
+  R6 --> R7["7 · P13<br/>Health OK"]
+  R7 --> R8["8 · Fehlerprobe<br/>Timeout"]
+  R8 -->|atomic| R9["9 · P13<br/>Health OK"]
+  style R8 fill:#7f1d1d,color:#fff
+  style R9 fill:#14532d,color:#fff
+```
+
+Abbildung 02: Tatsächlicher Revisionsverlauf aus der [Helm-Historie](../../../Fachlich/Nachweise/2026-12-22-P10-status.json), eigene Darstellung; keine Bildschirmaufnahme.
+
+[P10-Abschlussprotokoll mit Commit-, Digest- und Lauf-Links](../../../Fachlich/Nachweise/2026-12-22-P10-deployments-rollback.md).
+Es wurde kein Datenrestore ausgeführt; der vollständige Pod-/Restore-Nachweis bleibt P11.
 
 ### Burndown Chart
 
@@ -315,6 +353,7 @@ im Projekt. Produktiver Compose-Betrieb und Helm-App-Revision bleiben unverände
 ## Abbildungsverzeichnis
 
 - Abbildung 01: Geplante CI/CD-Kette und Prüfungen in Sprint 3.
+- Abbildung 02: Tatsächlicher P10-Revisionsverlauf aus der Helm-Historie.
 
 ## Tabellenverzeichnis
 
@@ -327,3 +366,4 @@ im Projekt. Produktiver Compose-Betrieb und Helm-App-Revision bleiben unverände
 - Tabelle 07: Arbeitsfolge ohne zusätzliche Sprintgrenzen.
 - Tabelle 08: Priorisierung und Abgrenzung.
 - Tabelle 09: P09-Ergebnisse vom 18.12.2026.
+- Tabelle 10: P10-Ergebnisse vom 22.12.2026.

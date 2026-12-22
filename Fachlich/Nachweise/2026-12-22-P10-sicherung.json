@@ -1,0 +1,16 @@
+{
+  "track_id": 1,
+  "audio_sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
+  "db_integrity": "ok",
+  "bpm_end_before": false,
+  "backup_counts": {
+    "tracks": 1,
+    "comments": 1,
+    "shares": 1,
+    "admin_sessions": 0
+  },
+  "backup_verified": true,
+  "backup_sha256": "9c381ef3e7f8c18533255750ac5a946f559eaaf6b4f46d0002995928c0978bc4",
+  "backup_location": "outside repository, private LOCALAPPDATA/SetFlow/p10-backups",
+  "source_image": "ghcr.io/lusaegesser/semesterarbeit-4sem@sha256:808356800158441198f5c4b939a19064e9c338973fd05d638db27b143dd75293"
+}

@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-12-22T19:40:32.165032+00:00",
+  "run_url": "https://github.com/lusaegesser/setflow-deploy-control/actions/runs/51151579298",
+  "control_commit": "b37a4608358dc028be7bee3598045bacde728a6e",
+  "workflow_sha256": "ebe857b39b97e1b9a5978778ff62920957b0552b29defb8b4fb365527b21e772",
+  "runner_image": "sha256:a75ba58c59906cd056e876e76ac4b7f1bd2414b3d891e9bed3a0e04f863cebaa",
+  "runner_name": "setflow-p09-run-51151579298",
+  "job_id": 157973376701,
+  "job_result": "success",
+  "container_user": "runner",
+  "host_mounts": [],
+  "docker_socket": false,
+  "privileged": false,
+  "private_api": true,
+  "credential_minutes": 20,
+  "cleanup": "container and runner registration removed",
+  "deployment": {
+    "checked_at_utc": "2026-12-22T19:40:26.150009+00:00",
+    "operation": "deploy",
+    "source_run_id": "50359613928",
+    "chart_run_id": "50359613928",
+    "app_commit": "3115907dda6e3c6f40dca382e5e7109cbb88bcae",
+    "chart_commit": "3115907dda6e3c6f40dca382e5e7109cbb88bcae",
+    "image": "ghcr.io/lusaegesser/semesterarbeit-4sem@sha256:d22fce7d5898002c83038a51f819bc9d1a9f129ac447a7eefe73b7836a89fec5",
+    "previous_revision": 3,
+    "helm_revision": 4,
+    "rollback_target": "",
+    "release_status": "deployed",
+    "automatic_health": "HTTP 200, status=ok",
+    "pvc_uid": "2644f31e-f952-4b9b-aaed-a69b7b922fae",
+    "expected_failure_observed": false
+  }
+}

@@ -16,6 +16,7 @@ RUN cd /tmp \
 COPY job-started.py /opt/setflow/job-started.py
 COPY job-started.sh /opt/setflow/job-started.sh
 COPY access-probe.py /opt/setflow/access-probe.py
+COPY deployment.py /opt/setflow/deployment.py
 RUN chmod -R 0555 /opt/setflow && usermod -G runner runner
 ENV ACTIONS_RUNNER_HOOK_JOB_STARTED="/opt/setflow/job-started.sh"
 ENV KUBECONFIG="/home/runner/.kube/config"

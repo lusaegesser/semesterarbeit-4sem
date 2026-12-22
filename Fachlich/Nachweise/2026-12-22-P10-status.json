@@ -1,0 +1,107 @@
+{
+  "history": [
+    {
+      "revision": 1,
+      "updated": "2026-12-09T17:37:22.7213001+01:00",
+      "status": "superseded",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Install complete"
+    },
+    {
+      "revision": 2,
+      "updated": "2026-12-09T17:39:26.9486011+01:00",
+      "status": "superseded",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Upgrade complete"
+    },
+    {
+      "revision": 3,
+      "updated": "2026-12-22T19:38:10.862287389Z",
+      "status": "superseded",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Upgrade complete"
+    },
+    {
+      "revision": 4,
+      "updated": "2026-12-22T19:40:10.006812553Z",
+      "status": "superseded",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Upgrade complete"
+    },
+    {
+      "revision": 5,
+      "updated": "2026-12-22T19:41:54.854237105Z",
+      "status": "superseded",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Upgrade complete"
+    },
+    {
+      "revision": 6,
+      "updated": "2026-12-22T19:44:20.715902639Z",
+      "status": "superseded",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Rollback to 3"
+    },
+    {
+      "revision": 7,
+      "updated": "2026-12-22T19:45:54.592007529Z",
+      "status": "superseded",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Upgrade complete"
+    },
+    {
+      "revision": 8,
+      "updated": "2026-12-22T19:47:27.713859483Z",
+      "status": "failed",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Upgrade \"setflow-p08\" failed: context deadline exceeded"
+    },
+    {
+      "revision": 9,
+      "updated": "2026-12-22T19:48:13.020043237Z",
+      "status": "deployed",
+      "chart": "setflow-0.1.0",
+      "app_version": "",
+      "description": "Rollback to 7"
+    }
+  ],
+  "final_image": "ghcr.io/lusaegesser/semesterarbeit-4sem@sha256:d22fce7d5898002c83038a51f819bc9d1a9f129ac447a7eefe73b7836a89fec5",
+  "runtime_image_id": "ghcr.io/lusaegesser/semesterarbeit-4sem@sha256:d22fce7d5898002c83038a51f819bc9d1a9f129ac447a7eefe73b7836a89fec5",
+  "ready_replicas": 1,
+  "pvc_uid": "2644f31e-f952-4b9b-aaed-a69b7b922fae",
+  "remaining_runners": 0,
+  "negative_source_gate": {
+    "id": 51153528668,
+    "url": "https://github.com/lusaegesser/setflow-deploy-control/actions/runs/51153528668",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "control-policy",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000000398
+      },
+      {
+        "name": "environment-probe",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runner_id": null
+      },
+      {
+        "name": "deployment-access",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runner_id": null
+      }
+    ]
+  },
+  "runtime_digest_verified": true
+}

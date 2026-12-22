@@ -30,3 +30,6 @@ Chart-Parametern und Wiederaufbau.
 eigene Namespace-Identität und Rechteprüfung.
 [Einmaliger Deployment-Runner](runner-betrieb.md): P09-Abschluss mit
 Zulassung, Start, Stopp und Bereinigung.
+
+[Geprüfte Deployments und Helm-Rollback](deployment-rollback.md): CI-/Digest-
+Bindung, Vorabcheck, Health-Test, Rückfall und Schema-Grenzen aus P10.
