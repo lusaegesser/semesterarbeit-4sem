@@ -1,4 +1,4 @@
-# Projektstand – 18.12.2026
+# Projektstand – 22.12.2026
 
 ## Erledigt
 
@@ -104,6 +104,17 @@
   Repositories geschützt; erforderliche private Funktionen praktisch bestätigt.
   Kein App-Deployment oder Eingriff in produktive Daten.
 
+- P10 / SEM4-13 vollständig umgesetzt und fachlich geprüft: CI-/Publish-Beleg,
+  Image-Digest und Chart-Commit an den geschützten Einmal-Runner gebunden.
+  Drei aufeinanderfolgende Helm-Upgrades (Revisionen 3–5) mit automatischem
+  Health-Test bestanden; Versionsrückfall auf P07 (Revision 6) und Rückkehr zu
+  P13 (Revision 7) geprüft. Kontrollierter Upgrade-Timeout (Revision 8) durch
+  Atomic-Rückfall zu gesunder Revision 9 aufgefangen; fehlerhafte Quell-CI
+  verhindert lokalen Job. Synthetische Daten und PVC erhalten, Runner bereinigt.
+  [Nachweis](../Fachlich/Nachweise/2026-12-22-P10-deployments-rollback.md),
+  [Betrieb](../Fachlich/Betrieb/deployment-rollback.md).
+  Kein produktives Deployment; vollständiger Restore-/Pod-Nachweis bleibt P11.
+
 ## Offen
 
 - Direkte technische Durchsicht von Helm, GHCR und Pipeline mit Armin Dörzbach abstimmen.
@@ -125,5 +136,6 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-P10: geschützten Zugang mit erfolgreichem App-Publish und exaktem Digest
-verbinden; Deployment-Vorabcheck, drei Deployments und Rollback nachweisen.
+P11: synthetischen Bestand nach Pod-Ersatz vergleichen und Backup in getrenntem
+Namespace/Volume wiederherstellen. P10-Sicherung und Rückfall ersetzen diesen
+vollständigen Restore-Nachweis nicht.

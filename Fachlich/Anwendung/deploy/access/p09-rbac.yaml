@@ -8,7 +8,7 @@ rules:
   - apiGroups: [apps]
     resources: [deployments]
     resourceNames: [setflow-p08-setflow]
-    verbs: [get, update, patch]
+    verbs: [get, watch, update, patch]
   - apiGroups: [apps]
     resources: [replicasets]
     verbs: [get, list, watch]

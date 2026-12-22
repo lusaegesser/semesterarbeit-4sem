@@ -107,3 +107,18 @@ gemeinsamer Kernel und fehlende vollständige Egress-Firewall bleiben Grenzen.
 Keine Host-Mounts, Docker-Sockets oder produktiven Daten. Namespace-Rechte,
 Pod Security und Lauf-/Commit-gebundener Start-Hook ergänzen die Trennung.
 [Nachweis und verbleibende Grenzen](Nachweise/2026-12-18-P09-runner-abschluss.md).
+
+## 22.12.2026 – Publish-Beleg und Chart getrennt an die Auslieferung binden
+
+Image- und Chart-Herkunft werden durch erfolgreiche main-CI-Läufe belegt.
+Der Image-Digest stammt aus dem tatsächlichen Publish-Artefakt; das Chart aus
+dem expliziten Git-Commit. Dadurch kann der alte geprüfte P07-Digest mit dem
+bereits geprüften Helm-Chart ausgerollt und als gesunde Rückfallrevision genutzt
+werden. Tags werden nicht erneut aufgelöst. Eine gemeinsame Concurrency-Gruppe
+und die konkrete lokale Lauf-Freigabe begrenzen parallele Änderungen.
+
+Der bestehende PVC wird als vorhandener Claim referenziert; Runner dürfen ihn
+nicht verwalten. Vor dem P13-Schemawechsel wurde synthetisch gesichert.
+Image-Rückfall und Datenrestore bleiben getrennt. Die kontrollierte Fehlerprobe
+nutzt nur den Test-Namespace; der produktive Compose-Betrieb bleibt ausgenommen.
+[Tatsächliche Ergebnisse](Nachweise/2026-12-22-P10-deployments-rollback.md).

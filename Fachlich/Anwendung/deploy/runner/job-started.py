@@ -17,4 +17,10 @@ expected = {
 if any(os.environ.get(key) != value for key, value in expected.items()):
     print("DENY: Job passt nicht zur lokalen main-Freigabe", file=sys.stderr)
     sys.exit(1)
+if approval.get("operation", "access") != "access":
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    inputs = event.get("inputs", {})
+    for key in ("operation", "source_run_id", "chart_run_id", "rollback_revision"):
+        if str(inputs.get(key) or "") != str(approval.get(key) or ""):
+            sys.exit("DENY: Deployment-Eingaben stimmen nicht mit lokaler Freigabe überein")
 print("PASS: Job entspricht der lokalen Freigabe für den geschützten Hauptbranch")

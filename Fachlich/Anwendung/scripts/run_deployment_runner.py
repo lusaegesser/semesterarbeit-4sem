@@ -1,26 +1,75 @@
-"""P09: genau einen zuvor geprüften main-Job in einem wegwerfbaren Runner ausführen.
+"""P09/P10: genau einen freigegebenen main-Job im Einmal-Runner ausführen.
 
 GitHub-Anmeldung über den lokalen Credential Helper; keine GitHub-Credentials
-im Runner. Keine automatische Deployment-Auslösung und keine Cluster-Adminrechte im Job.
+im Runner. Operationen erfordern einen manuellen Dispatch; keine Cluster-Adminrechte im Job.
 """
 import argparse
 import base64
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import subprocess
 import time
-from urllib.request import Request, urlopen
+import zipfile
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
 
 REPOSITORY = "lusaegesser/setflow-deploy-control"
 WORKFLOW = ".github/workflows/access-check.yml"
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def verified_release(run_id):
+    """CI-Beleg lesen: kein veränderlicher Registry-Tag wird neu aufgelöst."""
+    base = "repos/lusaegesser/semesterarbeit-4sem"
+    ci = github(f"{base}/actions/runs/{run_id}")
+    assert ci["repository"]["full_name"] == "lusaegesser/semesterarbeit-4sem"
+    assert ci["path"] == ".github/workflows/tests.yml"
+    assert ci["head_branch"] == "main" and ci["conclusion"] == "success"
+    assert ci["event"] in {"push", "workflow_dispatch"}
+    assert github(f"{base}/compare/{ci['head_sha']}...main")["status"] in {"ahead", "identical"}
+    jobs = github(f"{base}/actions/runs/{run_id}/jobs?per_page=100")["jobs"]
+    assert all(any(j["name"] == name and j["conclusion"] == "success" for j in jobs)
+               for name in ("test", "container", "publish"))
+    artifacts = github(f"{base}/actions/runs/{run_id}/artifacts")["artifacts"]
+    artifact = next(a for a in artifacts if a["name"] == f"publish-evidence-{run_id}-{ci['run_attempt']}" and not a["expired"])
+    # Download-Weiterleitung niemals mit Authorization-Header verfolgen.
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="Never")
+    credentials = subprocess.run(["git", "credential", "fill"], input="protocol=https\nhost=github.com\n\n",
+                                 capture_output=True, text=True, check=True, env=env)
+    token = dict(line.split("=", 1) for line in credentials.stdout.splitlines() if "=" in line)["password"]
+    req = Request(f"https://api.github.com/{base}/actions/artifacts/{artifact['id']}/zip",
+                  headers={"Authorization": "Bearer " + token, "User-Agent": "SetFlow-P10"})
+    try:
+        with build_opener(NoRedirect).open(req, timeout=60) as response:
+            data = response.read()
+    except HTTPError as error:
+        if error.code != 302:
+            raise
+        location = error.headers["Location"]
+        assert location.startswith("https://")
+        with urlopen(location, timeout=60) as response:
+            data = response.read()
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        name = next(n for n in archive.namelist() if n.endswith("publish-evidence.json"))
+        assert archive.getinfo(name).file_size < 10000
+        receipt = json.loads(archive.read(name))
+    assert receipt["commit"] == ci["head_sha"] and receipt["run_url"] == ci["html_url"]
+    assert receipt["image"] == "ghcr.io/lusaegesser/semesterarbeit-4sem"
+    assert receipt["run_attempt"] == str(ci["run_attempt"])
+    return receipt
+
+
 def execute(args, data=None, check=True):
-    r = subprocess.run(args, input=data, text=True, capture_output=True, timeout=120)
+    r = subprocess.run(args, input=data, text=True, encoding="utf-8", capture_output=True, timeout=120)
     if check and r.returncode:
         # Tokens dürfen weder aus Kommandozeilen noch aus Tool-Ausgaben erscheinen.
         raise RuntimeError("Lokaler Runner-Prüfschritt fehlgeschlagen: " + args[0])
@@ -47,7 +96,13 @@ def main():
     p.add_argument("--run-id", type=int, required=True)
     p.add_argument("--admin-kubeconfig", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--operation", choices=["access", "deploy", "rollback", "failure-probe"], default="access")
+    p.add_argument("--source-run-id", type=int)
+    p.add_argument("--chart-run-id", type=int)
+    p.add_argument("--rollback-revision", type=int)
     args = p.parse_args()
+    if args.operation == "rollback":
+        assert args.rollback_revision and args.rollback_revision > 0, "Explizite positive Rückfallrevision erforderlich"
     base = "repos/" + REPOSITORY
     run = github(f"{base}/actions/runs/{args.run_id}")
     assert run["event"] == "workflow_dispatch" and run["head_branch"] == "main"
@@ -68,6 +123,22 @@ def main():
     jobs = github(f"{base}/actions/runs/{args.run_id}/jobs")["jobs"]
     assert any(j["name"] == "control-policy" and j["conclusion"] == "success" for j in jobs)
     assert any(j["name"] == "deployment-access" and j["status"] == "queued" for j in jobs)
+    approval = {"run_id": args.run_id, "sha": run["head_sha"], "operation": args.operation}
+    chart = {}
+    if args.operation != "access":
+        assert args.source_run_id and args.chart_run_id
+        receipt = verified_release(args.source_run_id)
+        chart_receipt = verified_release(args.chart_run_id)
+        approval.update({"release": receipt, "source_run_id": str(args.source_run_id),
+                         "chart_run_id": str(args.chart_run_id), "chart_commit": chart_receipt["commit"],
+                         "rollback_revision": str(args.rollback_revision or "")})
+        files = execute(["git", "ls-tree", "-r", "--name-only", chart_receipt["commit"],
+                         "Fachlich/Anwendung/deploy/helm/setflow"], check=True).stdout.splitlines()
+        assert files
+        for file in files:
+            name = file.removeprefix("Fachlich/Anwendung/deploy/helm/setflow/")
+            assert ".." not in Path(name).parts and not Path(name).is_absolute()
+            chart[name] = execute(["git", "show", chart_receipt["commit"] + ":" + file]).stdout
     name = f"setflow-p09-run-{args.run_id}"
     admin = ["kubectl", "--kubeconfig", str(args.admin_kubeconfig.resolve())]
     config = json.loads(execute(admin + ["config", "view", "--raw", "--minify", "-o", "json"]).stdout)
@@ -94,7 +165,12 @@ def main():
         execute(["docker", "exec", "-u", "root", name, "chmod", "755", "/run", "/run/setflow"])
         execute(["docker", "exec", "-i", "-u", "root", name, "sh", "-c",
                  "cat > /run/setflow/approval.json; chmod 444 /run/setflow/approval.json"],
-                json.dumps({"run_id": args.run_id, "sha": run["head_sha"]}))
+                json.dumps(approval))
+        if chart:
+            writer = "import json,pathlib,sys; root=pathlib.Path('/run/setflow/chart'); root.mkdir(); " \
+                     "[( (root/n).parent.mkdir(parents=True,exist_ok=True), (root/n).write_text(v)) for n,v in json.load(sys.stdin).items()]"
+            execute(["docker", "exec", "-i", "-u", "root", name, "python3", "-c", writer], json.dumps(chart))
+            execute(["docker", "exec", "-u", "root", name, "chmod", "-R", "a-w", "/run/setflow/chart"])
         execute(["docker", "exec", "-i", name, "sh", "-c",
                  "umask 077; mkdir -p /home/runner/.kube && cat > /home/runner/.kube/config && chmod 400 /home/runner/.kube/config"],
                 json.dumps(kubeconfig))
@@ -114,7 +190,7 @@ def main():
         assert state["Config"]["User"] == "runner" and not state["HostConfig"]["Privileged"]
         assert not state["Mounts"] or all(m["Type"] == "tmpfs" for m in state["Mounts"])
         execute(["docker", "exec", "-d", name, "bash", "-c", "./run.sh > /home/runner/job.log 2>&1"])
-        deadline = time.monotonic() + 420
+        deadline = time.monotonic() + 600
         while time.monotonic() < deadline:
             current = github(f"{base}/actions/runs/{args.run_id}")
             if current["status"] == "completed":
@@ -132,12 +208,14 @@ def main():
                     "job_result": local["conclusion"], "container_user": "runner", "host_mounts": [],
                     "docker_socket": False, "privileged": False, "private_api": True,
                     "credential_minutes": 20, "cleanup": "pending"}
+        if args.operation != "access":
+            evidence["deployment"] = json.loads(execute(["docker", "exec", name, "cat", "/home/runner/deployment-evidence.json"]).stdout)
     finally:
         if created:
             execute(["docker", "rm", "-f", name], check=False)
-        for runner in github(base + "/actions/runners")["runners"]:
-            if runner["name"] == name:
-                github(base + "/actions/runners/" + str(runner["id"]), "DELETE")
+            for runner in github(base + "/actions/runners")["runners"]:
+                if runner["name"] == name:
+                    github(base + "/actions/runners/" + str(runner["id"]), "DELETE")
     evidence["cleanup"] = "container and runner registration removed"
     args.output.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print("PASS: freigegebener main-Job auf isoliertem lokalen Runner erfolgreich; Runner bereinigt")

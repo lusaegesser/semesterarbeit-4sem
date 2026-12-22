@@ -60,7 +60,7 @@ ServiceAccounts sind an den jeweiligen Pod-Namespace gebunden.
 
 | Ressource | Rechte und Zweck |
 | --- | --- |
-| Bestehendes Deployment und Service setflow-p08-setflow | get/update/patch; keine Erstellung oder Löschung weiterer Deployments/Services |
+| Bestehendes Deployment und Service setflow-p08-setflow | get/update/patch; Deployment zusätzlich watch seit P10; keine Erstellung oder Löschung weiterer Deployments/Services |
 | ReplicaSets | get/list/watch für den Rollout-Status |
 | Bestehender PVC setflow-p08-setflow | Nur get; kein Löschen, Ändern oder neuer Claim |
 | Secrets im App-Namespace | CRUD/list/watch für Helm-3-Revisionsspeicher; keine clusterweiten oder fremden Secrets |
@@ -81,7 +81,8 @@ Ein Helm-Erstinstallieren, Uninstallieren oder Chart mit zusätzlichen Ressource
 ist mit dieser Rolle absichtlich nicht abgedeckt. Vor P10 prüfen, dass das
 gerenderte Upgrade den bestehenden Claim nutzt (`persistence.existingClaim`)
 und nur die freigegebenen Ressourcen benötigt. Die tatsächliche Helm-Upgrade-
-Verträglichkeit gehört zu P10; es wurde dafür noch kein Upgrade ausgeführt.
+Verträglichkeit ist im [P10-Nachweis](../Nachweise/2026-12-22-P10-deployments-rollback.md)
+für die geprüften Images und den vorhandenen Claim belegt.
 
 ## Administrative Einrichtung und Prüfung
 

@@ -1,7 +1,7 @@
 # Einmaliger Deployment-Runner
 
-Stand 18.12.2026. P09 schützt den Zugang zur isolierten P08-Umgebung;
-App-Upgrades und automatische Auslieferung folgen in P10.
+Stand 22.12.2026. P09 schützt den Zugang zur isolierten P08-Umgebung;
+P10 ergänzt [digestgebundene Deployments und Rollback](deployment-rollback.md).
 [Abschlussnachweis](../Nachweise/2026-12-18-P09-runner-abschluss.md).
 
 ## Vertrauensgrenze
@@ -87,7 +87,7 @@ erzeugt. Die private API muss bereits vor Registrierung erreichbar sein.
 Der Runner ist `--ephemeral`; nach einem Job oder Fehler entfernt der Launcher
 Container und gegebenenfalls verbliebene GitHub-Registrierung. Damit verschwinden
 Arbeitsverzeichnis und Container-Kubeconfig. Tokens können bis Ablauf gültig bleiben.
-Der Launcher wartet höchstens sieben Minuten; Strg+C führt ebenfalls durch den
+Der Launcher wartet höchstens zehn Minuten; Strg+C führt ebenfalls durch den
 Bereinigungsblock. Nach einem Host-Absturz die benannte Instanz
 `setflow-p09-run-<Lauf-ID>` und deren Registrierung ausdrücklich prüfen und entfernen.
 
@@ -104,5 +104,5 @@ Namespace-Rechte: [Zugangsverwaltung](deployment-zugang.md#namespace-rechte).
 
 Der Ablauf wurde mit dem eigenen kontrollierten PR getestet, nicht mit fremdem
 Code. Schutz gegen böswillige Betreiber oder kompromittierte Host-Administratoren
-ist keine zugesicherte Eigenschaft. P10 muss Tests/Publish und den exakten
-App-Digest anbinden, bevor Helm-Upgrades über diesen Zugang ausgeführt werden.
+ist keine zugesicherte Eigenschaft. Helm-Operationen erfordern zusätzlich die
+P10-Freigabe von Quell-CI, Chart-CI und gegebenenfalls Rückfallrevision.

@@ -1,0 +1,16 @@
+{
+  "integrity": "ok",
+  "bpm_end_present": true,
+  "counts": {
+    "tracks": 1,
+    "comments": 1,
+    "shares": 1
+  },
+  "schema_backups": [
+    {
+      "integrity": "ok",
+      "bpm_end_present": false,
+      "tracks": 1
+    }
+  ]
+}

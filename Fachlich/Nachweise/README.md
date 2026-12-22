@@ -13,6 +13,7 @@ abgelegt.
 - [P13: Orange-Schwarz-Design und BPM-Bereiche vom 10.12.2026](2026-12-10-P13-design-bpm.md)
 - [P09.1/P09.2: Runner-Grenzen und Namespace-Zugang vom 17.12.2026](2026-12-17-P09-grenzen-rechte.md)
 - [P09-Abschluss: geschützter Runner und Negativnachweise vom 18.12.2026](2026-12-18-P09-runner-abschluss.md)
+- [P10: Deploymentkette, drei Health-Nachweise und Rückfall vom 22.12.2026](2026-12-22-P10-deployments-rollback.md)
 
 Tabelle 01: Geplante Nachweisgruppen.
 

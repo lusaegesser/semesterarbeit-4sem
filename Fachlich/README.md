@@ -85,7 +85,10 @@ erfolgreich. Commit, Lauf und bestätigter Registry-Digest stehen im Nachweis.
 [P09-Abschluss vom 18.12.2026](Nachweise/2026-12-18-P09-runner-abschluss.md):
 geschütztes privates Steuerrepository und einmaliger lokaler Runner eingerichtet.
 Positiver main-Lauf, PR-/Branch-Sperren, Rechte und Bereinigung nachgewiesen.
-Die eigentlichen App-Deployments folgen in P10.
+Die App-Deployments sind im [P10-Nachweis vom 22.12.2026](Nachweise/2026-12-22-P10-deployments-rollback.md)
+belegt: drei erfolgreiche Helm-Upgrades, expliziter Versionsrückfall und
+automatische Fehlerreaktion. Die isolierte Zielumgebung steht gesund auf P13;
+die produktive Compose-Domain bleibt unverändert.
 
 [P08-Prüfung vom 09.12.2026](Nachweise/2026-12-09-P08-kubernetes-helm.md):
 eigener kind-Cluster und Namespace, parametrisiertes Helm-Chart, eigener PVC
