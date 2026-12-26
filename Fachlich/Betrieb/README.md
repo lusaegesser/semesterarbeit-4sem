@@ -33,3 +33,6 @@ Zulassung, Start, Stopp und Bereinigung.
 
 [Geprüfte Deployments und Helm-Rollback](deployment-rollback.md): CI-/Digest-
 Bindung, Vorabcheck, Health-Test, Rückfall und Schema-Grenzen aus P10.
+
+[Pod-Datenerhalt und isolierter Restore](pod-restore.md): P11-Prüftreiber,
+Offline-Sicherung, Vergleich, getrennte Wiederherstellung und sichere Bereinigung.

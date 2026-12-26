@@ -122,7 +122,14 @@ def restore(archive, target, uid=None, gid=None):
         staging = Path(temporary)
         manifest = unpack_verified(archive, staging)
         target.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(staging, target, dirs_exist_ok=True)
+        # The mount root may belong to root while fsGroup permits data writes.
+        # Preserve metadata of restored entries, not of the existing PVC root.
+        for entry in staging.iterdir():
+            destination = target / entry.name
+            if entry.is_dir():
+                shutil.copytree(entry, destination)
+            else:
+                shutil.copy2(entry, destination)
         (target / 'uploads').mkdir(exist_ok=True)
         if uid is not None and gid is not None:
             for path in [target, *target.rglob('*')]:

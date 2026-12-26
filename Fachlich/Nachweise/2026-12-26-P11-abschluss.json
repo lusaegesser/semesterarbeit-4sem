@@ -1,0 +1,35 @@
+{
+  "source_namespace": "setflow-p08",
+  "source_namespace_uid": "b2c4cfee-18f4-4c95-9def-485f1d8d834f",
+  "source_pvc_uid": "2644f31e-f952-4b9b-aaed-a69b7b922fae",
+  "source_preserved": true,
+  "restore_namespace_removed": true,
+  "private_archive_retained": true,
+  "final_function": {
+    "namespace": "setflow-p08",
+    "health": "ok",
+    "sets": [
+      {
+        "id": 1,
+        "bpm": 128,
+        "bpm_end": null,
+        "comma_genres": "pass",
+        "share": "valid",
+        "comment": "pass",
+        "audio_sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
+        "range_http": 206
+      },
+      {
+        "id": 2,
+        "bpm": 127,
+        "bpm_end": 150,
+        "comma_genres": "pass",
+        "share": "valid",
+        "comment": "pass",
+        "audio_sha256": "4e9cc5bbce2136140462d11c5fec6e6c1ed10602c2bca874dbb58e7b9be21092",
+        "range_http": 206
+      }
+    ],
+    "loopback_closed": true
+  }
+}

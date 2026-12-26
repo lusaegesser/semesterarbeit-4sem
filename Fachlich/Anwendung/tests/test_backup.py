@@ -1,4 +1,5 @@
 import json
+import shutil
 import sqlite3
 import zipfile
 from pathlib import Path
@@ -39,6 +40,29 @@ def test_missing_audio_prevents_backup(tmp_path):
     (original / 'uploads/example.wav').unlink()
     with pytest.raises(ValueError, match='Audiodatei'):
         create(original, tmp_path / 'missing.zip')
+
+
+def test_restore_to_writable_mount_with_protected_root_metadata(tmp_path, monkeypatch):
+    original = source(tmp_path)
+    archive = tmp_path / 'mount.zip'
+    manifest = create(original, archive)
+    target = tmp_path / 'mounted-volume'
+    target.mkdir()
+    copystat = shutil.copystat
+
+    def protected_root(src, dst, **kwargs):
+        # fsGroup permits entries, but a non-owner cannot chmod the PVC root.
+        if Path(dst) == target:
+            raise PermissionError('PVC root metadata belongs to another user')
+        return copystat(src, dst, **kwargs)
+
+    monkeypatch.setattr(shutil, 'copystat', protected_root)
+    assert restore(archive, target) == manifest
+    assert (target / 'uploads/example.wav').read_bytes() == b'RIFF-test-audio'
+    assert (target / 'admin-password.hash').read_text() == 'test-password-hash'
+    with sqlite3.connect(target / 'archive.db') as db:
+        assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+        assert db.execute('SELECT body FROM comments').fetchone()[0] == 'Test feedback'
 
 
 def test_corrupt_content_not_restored(tmp_path):

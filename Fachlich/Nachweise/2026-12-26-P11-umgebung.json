@@ -1,0 +1,45 @@
+{
+  "restore_pv_removed": true,
+  "source_pv_bound": true,
+  "helm_revision": 9,
+  "helm_status": "deployed",
+  "pytest": {
+    "passed": 46,
+    "command": "python -m pytest -q",
+    "duration_seconds": 25.49
+  },
+  "productive_containers": [
+    {
+      "id": "e83c09495c81",
+      "name": "/dj-set-archive-app-1",
+      "running": true,
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eee508f4e78f",
+      "name": "/dj-set-archive-caddy-1",
+      "running": true,
+      "ports": {
+        "443/tcp": [
+          {
+            "HostIp": "192.168.178.47",
+            "HostPort": "443"
+          }
+        ],
+        "80/tcp": [
+          {
+            "HostIp": "192.168.178.47",
+            "HostPort": "80"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -46,8 +46,8 @@ Die Kubernetes-API bleibt privat; der Runner verarbeitet keine PR-Jobs.
 | Epic | Stories | Stand |
 | --- | --- | --- |
 | A – Projektgrundlagen | P02: Ziele und Nachweise | Matrix vorbereitet |
-| B – Tests und Images | P03: Bestandsprüfung; P04: Testergänzung; P07: CI/GHCR | Technische Weiterentwicklung offen |
-| C – Bereitstellung und Daten | P08: Kubernetes/Helm; P09: Runner; P10: Deployment/Rollback; P11: Datenerhalt/Restore | Umsetzung und Nachweise offen |
+| B – Tests und Images | P03: Bestandsprüfung; P04: Testergänzung; P07: CI/GHCR | P03/P04/P07/P13 nachgewiesen |
+| C – Bereitstellung und Daten | P08: Kubernetes/Helm; P09: Runner; P10: Deployment/Rollback; P11: Datenerhalt/Restore | P08–P11 nachgewiesen |
 
 *Tabelle 03: Umsetzungsschwerpunkte.*
 
@@ -119,3 +119,8 @@ Grundlage sind Antrag, Repository und Bestandsprotokolle. Technische Referenzen
 und erforderliche Hilfsmitteldeklarationen werden bei Verwendung ergänzt.
 
 Tabelle 01: Abnahmebereiche. Tabelle 02: Ablage. Tabelle 03: Umsetzungsschwerpunkte.
+
+[P11 vom 26.12.2026](Nachweise/2026-12-26-P11-pod-restore.md): Pod-Ersatz
+bei gleichem PVC sowie Restore auf getrenntem PVC/PV geprüft. Integrität,
+Anzahlen, logische Daten, Audio und Freigaben stimmen; Schreibprobe blieb in der
+Kopie. [Betrieb und Rückfall](Betrieb/pod-restore.md).

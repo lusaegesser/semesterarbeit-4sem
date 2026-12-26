@@ -1,0 +1,43 @@
+{
+  "write_copy": {
+    "namespace": "setflow-p11-restore",
+    "health": "ok",
+    "sets": [
+      {
+        "id": 1,
+        "bpm": 128,
+        "bpm_end": null,
+        "comma_genres": "pass",
+        "share": "valid",
+        "comment": "pass",
+        "audio_sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
+        "range_http": 206
+      },
+      {
+        "id": 2,
+        "bpm": 127,
+        "bpm_end": 150,
+        "comma_genres": "pass",
+        "share": "valid",
+        "comment": "pass",
+        "audio_sha256": "4e9cc5bbce2136140462d11c5fec6e6c1ed10602c2bca874dbb58e7b9be21092",
+        "range_http": 206
+      }
+    ],
+    "isolated_write_http": 201,
+    "loopback_closed": true
+  },
+  "source_unchanged": true,
+  "source_counts": {
+    "tracks": 2,
+    "comments": 2,
+    "shares": 2,
+    "admin_sessions": 0
+  },
+  "copy_counts_after_write": {
+    "tracks": 2,
+    "comments": 3,
+    "shares": 2,
+    "admin_sessions": 0
+  }
+}
