@@ -161,10 +161,10 @@ Als Nutzer möchte ich meine Sets und Freigaben behalten, damit Pod-Wechsel und 
 
 Akzeptanzkriterien:
 
-- [ ] Testset, synthetische Audiodatei, Kommentar und Freigabelink bleiben nach Pod-Ersatz erhalten.
-- [ ] Sicherung wird geprüft und in getrenntem Namespace/Volume wiederhergestellt.
-- [ ] DB-Integrität, Datensatzanzahlen und Audio-SHA-256 stimmen mit der Sicherung überein.
-- [ ] Nachweis und Rückfallplan sind dokumentiert; keine privaten Daten oder Backup-Archive im Git.
+- [x] Testset, synthetische Audiodatei, Kommentar und Freigabelink bleiben nach Pod-Ersatz erhalten.
+- [x] Sicherung wird geprüft und in getrenntem Namespace/Volume wiederhergestellt.
+- [x] DB-Integrität, Datensatzanzahlen und Audio-SHA-256 stimmen mit der Sicherung überein.
+- [x] Nachweis und Rückfallplan sind dokumentiert; keine privaten Daten oder Backup-Archive im Git.
 
 Tabelle 04: Tasks P11.
 
@@ -174,6 +174,12 @@ Tabelle 04: Tasks P11.
 | P11.2 | **Datenerhalt nach Pod-Ersatz prüfen:** App-Pod kontrolliert ersetzen und Wiederanbindung des bestehenden PVC prüfen. Set, Audio, Kommentar und Freigabelink erneut prüfen und mit dem Ausgangsstand vergleichen; PVC und Namespace nicht löschen. | [SEM4-57](https://lukas-saegesser.atlassian.net/browse/SEM4-57) |
 | P11.3 | **Konsistente Sicherung vorbereiten und prüfen:** Datenbank und Uploads konsistent sichern, bei Bedarf Schreibzugriffe stoppen. Inhalt und Lesbarkeit prüfen, Wiederherstellungsschritte dokumentieren und Sicherung ausserhalb des Repositorys ablegen; keine Archive oder Zugangsdaten committen. | [SEM4-58](https://lukas-saegesser.atlassian.net/browse/SEM4-58) |
 | P11.4 | **Restore in separater Umgebung vergleichen:** Sicherung in getrenntem Namespace und eigenem Volume wiederherstellen. SQLite-Integrität, Datensatzanzahlen, Audio-SHA-256 und Funktionsfähigkeit gegen die Sicherung prüfen; Ergebnis, Grenzen und sichere Bereinigung dokumentieren. | [SEM4-59](https://lukas-saegesser.atlassian.net/browse/SEM4-59) |
+
+Ergebnis 26.12.2026: Alle vier P11-Unteraufgaben umgesetzt und geprüft.
+Zwei synthetische Sets, Audio, Kommentare und Freigaben überstehen Pod-Ersatz.
+Sicherung auf neuem PVC/PV wiederhergestellt; Daten und Funktionen identisch,
+Schreibprobe auf die Kopie begrenzt. Restore-Metadatenfehler korrigiert und
+mit Regressionstest abgesichert. [Prüfprotokoll](../../../Fachlich/Nachweise/2026-12-26-P11-pod-restore.md).
 
 ### User Story P12 – MMP und Abschlussunterlagen vorbereiten
 
@@ -284,9 +290,9 @@ Release-Auftrag. Keine Veröffentlichung oder erfolgreiche Prüfung durch das Pl
 
 ### Soll-Ist-Vergleich
 
-Laufender Ergebnisstand vom 22.12.2026, noch kein abgeschlossenes Sprint Review:
-**P09 und P10 sind fachlich abgeschlossen (13 SP)**; deren acht Unteraufgaben
-sind umgesetzt. P11, P12 und P14 werden damit nicht als erledigt ausgewiesen.
+Laufender Ergebnisstand vom 26.12.2026, noch kein abgeschlossenes Sprint Review:
+**P09, P10 und P11 sind fachlich abgeschlossen (21 SP Must)**; deren zwölf
+Unteraufgaben sind umgesetzt. P12 (5 SP Must) und P14 (8 SP Could) bleiben offen.
 
 | P09-Prüfpunkt | Tatsächliches Ergebnis |
 | --- | --- |
@@ -332,7 +338,27 @@ flowchart LR
 Abbildung 02: Tatsächlicher Revisionsverlauf aus der [Helm-Historie](../../../Fachlich/Nachweise/2026-12-22-P10-status.json), eigene Darstellung; keine Bildschirmaufnahme.
 
 [P10-Abschlussprotokoll mit Commit-, Digest- und Lauf-Links](../../../Fachlich/Nachweise/2026-12-22-P10-deployments-rollback.md).
-Es wurde kein Datenrestore ausgeführt; der vollständige Pod-/Restore-Nachweis bleibt P11.
+P10 führte keinen Datenrestore aus. Der ergänzende P11-Nachweis folgt hier:
+
+| P11-Prüfpunkt | Tatsächliches Ergebnis |
+| --- | --- |
+| Synthetischer Ausgangsbestand | 2 Sets (128 und 127–150 BPM), 2 Kommentare, 2 Freigaben, 2 stille WAV-Dateien; SQLite `ok` |
+| Pod-Ersatz | Neue Pod-UID, gleicher Quell-PVC; logische Daten, Audio und beide Freigaben unverändert |
+| Sicherung | Offline erstellt, 3 Dateien verifiziert, Archiv ausserhalb Git behalten |
+| Getrennte Kopie | Eigener Namespace `setflow-p11-restore`, anderer PVC und anderes PV; gleiches geprüftes Image |
+| Restore-Vergleich | SQLite `ok`, Anzahlen und logische Daten identisch, beide Audio-SHA-256 identisch; Helm-Test, Freigaben und HTTP-Range bestanden |
+| Schreibprobe | HTTP 201 nur in Kopie: 3 statt 2 Kommentare; Quelle unverändert |
+| Fehler und Bereinigung | PVC-Metadatenfehler im übernommenen Werkzeug behoben; 46 Tests bestanden; frisches Ziel erneut geprüft und eigener Restore-Namespace entfernt |
+
+Tabelle 11: P11-Ergebnisse vom 26.12.2026; lokale technische Prüfung im selben Cluster.
+
+[Prüfprotokoll mit Grenzen und Fehlversuchen](../../../Fachlich/Nachweise/2026-12-26-P11-pod-restore.md) ·
+[Pod-/PVC-Beleg](../../../Fachlich/Nachweise/2026-12-26-P11-pod-ersatz.json) ·
+[Restore-Vergleich](../../../Fachlich/Nachweise/2026-12-26-P11-restore.json) ·
+[Schreibisolation](../../../Fachlich/Nachweise/2026-12-26-P11-isolation.json).
+Die Quelle bleibt gesund auf Helm-Revision 9; der produktive Compose-Betrieb
+bleibt unberührt. Bildschirmaufnahmen für die abschliessende MMP-Demo und der
+Jira-Burndown folgen im Rahmen von P12; dieses Review bleibt ein laufender Stand.
 
 ### Burndown Chart
 
@@ -367,3 +393,5 @@ Es wurde kein Datenrestore ausgeführt; der vollständige Pod-/Restore-Nachweis 
 - Tabelle 08: Priorisierung und Abgrenzung.
 - Tabelle 09: P09-Ergebnisse vom 18.12.2026.
 - Tabelle 10: P10-Ergebnisse vom 22.12.2026.
+
+- Tabelle 11: P11-Ergebnisse vom 26.12.2026.

@@ -1,7 +1,7 @@
 # Anforderungs- und Nachweismatrix
 
 Grundlage: der abgelegte Antrag unter `Projektmanagement/Antrag/`.
-Stand: 22.12.2026. Nachweise sind geplant, sofern nicht ausdrücklich anders bezeichnet.
+Stand: 26.12.2026. Nachweise sind geplant, sofern nicht ausdrücklich anders bezeichnet.
 Die technischen Ziele werden hier zugeordnet; ihre Umsetzung erfolgt in eigenen Aufgaben.
 
 Tabelle 1: Antragsziele, Vorleistungen und geplante Nachweise.
@@ -13,8 +13,8 @@ Tabelle 1: Antragsziele, Vorleistungen und geplante Nachweise.
 | A03 | Commit-gekennzeichnetes Image nach erfolgreichen Hauptbranch-Tests in GHCR; drei erfolgreiche Läufe; absichtlicher Testfehler verhindert Publish | Test-/Containerworkflow vorhanden; Build-/Publish-Verknüpfung und Registry neu | P07 | Drei Actions-Läufe und Image-Digests; negativer Lauf ohne Veröffentlichung; 13.12.2026 |
 | A04 | Lokaler Kubernetes-Cluster und Helm; lokaler Runner nur für geschützte Hauptbranch-Deployments; Namespace-Rechte; keine öffentliche API | Docker-/Compose-Betrieb vorhanden; Kubernetes, Helm und Runner neu | P08, P09 | Nachgewiesen: [Kubernetes/Helm](Nachweise/2026-12-09-P08-kubernetes-helm.md), [Runner-/Zugriffsschutz](Nachweise/2026-12-18-P09-runner-abschluss.md); 18.12.2026 |
 | A05 | Drei aufeinanderfolgende Deployments mit automatischem Health-Smoke-Test; erfolgreicher Helm-Rollback | Docker-Smoke-Test vorhanden; Helm-Deploy-/Rollback-Nachweise neu | P10 | Nachgewiesen am 22.12.2026: [drei Deployment-Läufe, Digests, Health und Rückfall](Nachweise/2026-12-22-P10-deployments-rollback.md); Revisionen 3–5, geprüfter Versionsrückfall und automatische Fehlerreaktion |
-| A06 | Testset mit Audio, Kommentar und Freigabelink bleibt nach Pod-Ersatz erhalten | Docker-Datenerhalt und Backup-Verfahren vorhanden; Pod-/PVC-Nachweis neu | P11 | Vorher-/Nachher-Datensätze und funktionierender Link; 21.01.2027 |
-| A07 | Restore getrennt; DB-Integrität, Anzahlen und Audio-SHA-256 entsprechen Sicherung | Backup-/Restore-Werkzeuge vorhanden; isolierter Kubernetes-Nachweis neu | P11 | Manifest, Integritätsprüfung, Zähl-/Prüfsummenvergleich; 21.01.2027 |
+| A06 | Testset mit Audio, Kommentar und Freigabelink bleibt nach Pod-Ersatz erhalten | Docker-Datenerhalt und Backup-Verfahren vorhanden; Pod-/PVC-Nachweis neu | P11 | Nachgewiesen am 26.12.2026: [Pod-Ersatz](Nachweise/2026-12-26-P11-pod-ersatz.json), gleicher PVC, identische Daten und funktionierende Freigaben |
+| A07 | Restore getrennt; DB-Integrität, Anzahlen und Audio-SHA-256 entsprechen Sicherung | Backup-/Restore-Werkzeuge vorhanden; isolierter Kubernetes-Nachweis neu | P11 | Nachgewiesen am 26.12.2026: [isolierter Restore](Nachweise/2026-12-26-P11-pod-restore.md), neuer PVC/PV, Integrität/Anzahlen/logische Daten/Audio-SHA-256 identisch; Schreibprobe nur in Kopie |
 
 Keine neuen Erfolgsaussagen aus alten Protokollen ableiten. Testprotokolle enthalten
 Datum, Commit, Umgebung, Testdaten, Schritte, Soll/Ist, Ergebnis und bereinigten

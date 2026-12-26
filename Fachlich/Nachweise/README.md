@@ -29,3 +29,5 @@ Schritte, Soll/Ist, Ergebnis, Grenzen und bereinigte Nachweislinks.
 Für Bilder und optionale Demos steht [Medien](../Medien/README.md) zur Verfügung.
 Die übernommenen [historischen Protokolle](../Betrieb/README.md#vorprojekt-und-historischer-betrieb)
 bleiben als Vorleistung gekennzeichnet.
+
+- [P11: Pod-Datenerhalt und isolierter Restore vom 26.12.2026](2026-12-26-P11-pod-restore.md)

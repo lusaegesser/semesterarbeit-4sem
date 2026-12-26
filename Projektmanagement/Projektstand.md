@@ -1,4 +1,4 @@
-# Projektstand – 22.12.2026
+# Projektstand – 26.12.2026
 
 ## Erledigt
 
@@ -113,7 +113,16 @@
   verhindert lokalen Job. Synthetische Daten und PVC erhalten, Runner bereinigt.
   [Nachweis](../Fachlich/Nachweise/2026-12-22-P10-deployments-rollback.md),
   [Betrieb](../Fachlich/Betrieb/deployment-rollback.md).
-  Kein produktives Deployment; vollständiger Restore-/Pod-Nachweis bleibt P11.
+  Kein produktives Deployment; der ergänzende Restore-/Pod-Nachweis steht unter P11.
+
+- P11 / SEM4-14 umgesetzt: zwei synthetische Sets überstehen Pod-Ersatz mit
+  gleichem PVC; Offline-Sicherung auf getrenntem PVC/PV wiederhergestellt.
+  Integrität, Anzahlen, logische Daten, Audio-Prüfsummen und beide Freigaben
+  stimmen. Schreibprobe nur in der Kopie; Quelle bleibt gesund auf Revision 9.
+  Im übernommenen Restore-Werkzeug einen Fehler bei PVC-Wurzelmetadaten behoben;
+  neuer Regressionstest, insgesamt 46 Tests bestanden. Fehlversuche transparent
+  dokumentiert. [Nachweis](../Fachlich/Nachweise/2026-12-26-P11-pod-restore.md),
+  [Betrieb](../Fachlich/Betrieb/pod-restore.md). Keine produktiven Daten verändert.
 
 ## Offen
 
@@ -136,6 +145,7 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-P11: synthetischen Bestand nach Pod-Ersatz vergleichen und Backup in getrenntem
-Namespace/Volume wiederherstellen. P10-Sicherung und Rückfall ersetzen diesen
-vollständigen Restore-Nachweis nicht.
+P12: Soll/Ist, MMP-Demo und Abschlussunterlagen anhand der P09–P11-Nachweise
+vorbereiten; technische Rückmeldung weiterhin offen ausweisen. Sprint Review,
+Retro und Release erst bei tatsächlicher Durchführung abschliessen. P14 bleibt
+optional und offen.

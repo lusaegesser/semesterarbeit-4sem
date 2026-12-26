@@ -1,0 +1,54 @@
+{
+  "source_namespace": "setflow-p08",
+  "restore_namespace": "setflow-p11-restore",
+  "source_pvc_uid": "2644f31e-f952-4b9b-aaed-a69b7b922fae",
+  "restore_pvc_uid": "18705df0-0b6b-41bd-acfc-3b80209cce05",
+  "source_pv": "pvc-2644f31e-f952-4b9b-aaed-a69b7b922fae",
+  "restore_pv": "pvc-18705df0-0b6b-41bd-acfc-3b80209cce05",
+  "image": "ghcr.io/lusaegesser/semesterarbeit-4sem@sha256:d22fce7d5898002c83038a51f819bc9d1a9f129ac447a7eefe73b7836a89fec5",
+  "data_equal_to_backup": true,
+  "data": {
+    "integrity": "ok",
+    "counts": {
+      "tracks": 2,
+      "comments": 2,
+      "shares": 2,
+      "admin_sessions": 0
+    },
+    "logical_rows_sha256": "a9c23e5bd966b1da07be12910c058910224e0c8041d90fea6eafd7451e0362e2",
+    "audio_sha256": {
+      "uploads/p10-synthetic.wav": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
+      "uploads/p11-synthetic.wav": "4e9cc5bbce2136140462d11c5fec6e6c1ed10602c2bca874dbb58e7b9be21092"
+    },
+    "bpm_end_present": true,
+    "admin_hash_present": false
+  },
+  "helm_test": "pass",
+  "function": {
+    "namespace": "setflow-p11-restore",
+    "health": "ok",
+    "sets": [
+      {
+        "id": 1,
+        "bpm": 128,
+        "bpm_end": null,
+        "comma_genres": "pass",
+        "share": "valid",
+        "comment": "pass",
+        "audio_sha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
+        "range_http": 206
+      },
+      {
+        "id": 2,
+        "bpm": 127,
+        "bpm_end": 150,
+        "comma_genres": "pass",
+        "share": "valid",
+        "comment": "pass",
+        "audio_sha256": "4e9cc5bbce2136140462d11c5fec6e6c1ed10602c2bca874dbb58e7b9be21092",
+        "range_http": 206
+      }
+    ],
+    "loopback_closed": true
+  }
+}

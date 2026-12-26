@@ -1,0 +1,25 @@
+{
+  "namespace": {
+    "apiVersion": "v1",
+    "kind": "Namespace",
+    "metadata": {
+      "name": "setflow-p11-restore",
+      "labels": {
+        "app.kubernetes.io/part-of": "setflow",
+        "purpose": "p11-restore",
+        "pod-security.kubernetes.io/enforce": "restricted",
+        "pod-security.kubernetes.io/enforce-version": "v1.36"
+      }
+    }
+  },
+  "claim": {
+    "apiVersion": "v1",
+    "kind": "PersistentVolumeClaim",
+    "metadata": {"name": "setflow-p11-data", "namespace": "setflow-p11-restore"},
+    "spec": {
+      "accessModes": ["ReadWriteOnce"],
+      "storageClassName": "standard",
+      "resources": {"requests": {"storage": "1Gi"}}
+    }
+  }
+}

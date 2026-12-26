@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-12-26T11:17:47.989012+00:00",
+  "counts": {
+    "tracks": 2,
+    "comments": 2,
+    "shares": 2,
+    "admin_sessions": 0
+  },
+  "files": 3,
+  "verified": true,
+  "archive_sha256": "2f6313b843037c01cc8919ca791fa4c23077bda9723c3983eeccc496de21ba72",
+  "location": "private LOCALAPPDATA/SetFlow/p11-state, outside repository",
+  "reference": {
+    "integrity": "ok",
+    "counts": {
+      "tracks": 2,
+      "comments": 2,
+      "shares": 2,
+      "admin_sessions": 0
+    },
+    "logical_rows_sha256": "a9c23e5bd966b1da07be12910c058910224e0c8041d90fea6eafd7451e0362e2",
+    "audio_sha256": {
+      "uploads/p10-synthetic.wav": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
+      "uploads/p11-synthetic.wav": "4e9cc5bbce2136140462d11c5fec6e6c1ed10602c2bca874dbb58e7b9be21092"
+    },
+    "bpm_end_present": true,
+    "admin_hash_present": false
+  }
+}
