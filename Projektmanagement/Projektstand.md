@@ -123,6 +123,8 @@
   neuer Regressionstest, insgesamt 46 Tests bestanden. Fehlversuche transparent
   dokumentiert. [Nachweis](../Fachlich/Nachweise/2026-12-26-P11-pod-restore.md),
   [Betrieb](../Fachlich/Betrieb/pod-restore.md). Keine produktiven Daten verändert.
+  Umsetzung `8aadcb9`, [PR #25](https://github.com/lusaegesser/semesterarbeit-4sem/pull/25);
+  Branch- und PR-CI dieses Commits erfolgreich.
 
 ## Offen
 

@@ -78,3 +78,14 @@ des aktuellen Backupumfangs. Vor einem Datenrückfall ist das Archiv erneut zu
 prüfen und immer zuerst auf ein leeres getrenntes Ziel wiederherzustellen;
 Quelle und Sicherung bleiben bis zur Abnahme erhalten. Vorgehen und
 Abbruch-/Bereinigungsregeln stehen in der [Betriebsanleitung](../Betrieb/pod-restore.md).
+
+## Versionierung und CI
+
+Umsetzung und bereinigte Clusterbelege: Commit `8aadcb9`,
+[Pull Request #25](https://github.com/lusaegesser/semesterarbeit-4sem/pull/25).
+Die [Branch-CI](https://github.com/lusaegesser/semesterarbeit-4sem/actions/runs/51940279396)
+und die [PR-CI dieses Commits](https://github.com/lusaegesser/semesterarbeit-4sem/actions/runs/51940363245)
+sind erfolgreich: pytest und isolierter Container-Smoke-Test bestanden;
+Publish bleibt auf Branch/PR planmässig übersprungen. Der abschliessende
+Integrations- und Hauptbranch-Publish-Status ist am Pull Request und im
+Jira-Abschluss verlinkt. Dieser Nachweis löst kein App-Deployment aus.
