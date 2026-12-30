@@ -132,8 +132,11 @@ beenden. Es gibt weder NodePort noch Ingress oder neue Router-Freigaben.
 Helm-Uninstall. Namespace-, PVC- oder Cluster-Löschung und Laptop-Ausfall bleiben
 Datenverlustrisiken; vor solchen Eingriffen sichern. Wiederaufbau stellt die
 Konfiguration bereit, Daten benötigen eine separat geprüfte Sicherung.
-Pod-Ersatz, Backup/Restore und Rollback folgen in P10/P11. Die P08-Testumgebung
-bleibt für weitere Aufgaben aktiv.
+Pod-Ersatz und isolierter Restore sind unter [P11](pod-restore.md) nachgewiesen,
+Deployment/Rollback unter [P10](deployment-rollback.md). Die Testumgebung
+bleibt aktiv; der P08-Installationsdigest ist ein historischer Ausgangsstand.
+Aktueller Demo-Stand und Wiederaufbaugrenzen stehen in der
+[MMP-Vorbereitung](../../Projektmanagement/00_Sprints/Sprint3/MMP-Demo.md).
 
 ## Quellen
 

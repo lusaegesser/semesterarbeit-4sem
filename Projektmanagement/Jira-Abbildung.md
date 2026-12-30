@@ -52,7 +52,7 @@ Vorgänge bleiben im Backlog mit dem Label `vorarbeit` erhalten.
 | --- | --- | --- | --- |
 | SEM4 Sprint 1 | 332 | 26.10.–15.11.2026 | Inhaltlich abgeschlossen am 10.11.; Jira-Sprint geschlossen |
 | SEM4 Sprint 2 | 333 | 16.11.–13.12.2026 | Abgeschlossen am 13.12.2026 |
-| SEM4 Sprint 3 | 334 | 14.12.2026–10.01.2027 | Planning vorbereitet; nicht gestartet |
+| SEM4 Sprint 3 | 334 | 14.12.2026–10.01.2027 | Aktiv seit 14.12.2026; P09–P11 erledigt, P12 in Arbeit, P14 offen (Stand 30.12.) |
 
 ## Planungsänderung vom 27.10.2026
 
