@@ -112,7 +112,8 @@ Ein Image-Rollback stellt keine Datenbank zurück. Die additive P13-Spalte bleib
 bei Rückkehr zu P07 erhalten; P07 zeigt einen Bereich nur als Startwert an.
 Vor anderen Migrationen Kompatibilität erneut prüfen. Ein DB-Restore würde spätere
 Änderungen verlieren und benötigt gestoppte Schreibzugriffe, eigene Sicherung
-und gesonderte Freigabe. Der isolierte Restore und Pod-Datenerhalt bleiben P11.
+und gesonderte Freigabe. Isolierter Restore und Pod-Datenerhalt sind inzwischen
+in [P11](pod-restore.md) nachgewiesen; das produktive Volume bleibt ausgenommen.
 
 Nachweise für bestehendes Set, Freigabe, Kommentar, Audio/Teilabruf und UI können
 mit `scripts/check_deployment_function.py` und der privaten synthetischen Fixture

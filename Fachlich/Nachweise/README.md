@@ -31,3 +31,6 @@ Die übernommenen [historischen Protokolle](../Betrieb/README.md#vorprojekt-und-
 bleiben als Vorleistung gekennzeichnet.
 
 - [P11: Pod-Datenerhalt und isolierter Restore vom 26.12.2026](2026-12-26-P11-pod-restore.md)
+
+- [P12.1: Soll/Ist, Risiken und offene Rückmeldungen vom 30.12.2026](2026-12-30-P12-soll-ist.md)
+- [P12: lesender Demo-Vorabcheck vom 30.12.2026](2026-12-30-P12-vorabcheck.json)

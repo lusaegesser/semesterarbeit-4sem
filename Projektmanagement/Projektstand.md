@@ -1,4 +1,4 @@
-# Projektstand – 26.12.2026
+# Projektstand – 30.12.2026
 
 ## Erledigt
 
@@ -126,12 +126,22 @@
   Umsetzung `8aadcb9`, [PR #25](https://github.com/lusaegesser/semesterarbeit-4sem/pull/25);
   Branch- und PR-CI dieses Commits erfolgreich.
 
+- P12.1 / SEM4-60: Soll/Ist A01–A07, Risiken und Betriebsanleitungen abgeglichen.
+  [Ergebnis](../Fachlich/Nachweise/2026-12-30-P12-soll-ist.md): technische
+  Nachweise verlinkt; technische Rückmeldung, Upload-Testausprägung und externer
+  Backup-Speicher transparent offen. Veraltete Sprintstatus-Übersichten korrigiert.
+
 ## Offen
 
 - Direkte technische Durchsicht von Helm, GHCR und Pipeline mit Armin Dörzbach abstimmen.
 
 - Offizielle Form- und Bewertungsvorgaben vollständig abgleichen.
-- Weitere technische Stories umsetzen und Ergebnisse nachweisen.
+- P12 / SEM4-15 bleibt in Arbeit. Bearbeitungsumfang dieser Etappe: P12.1 und
+  P12.2; P12.3/P12.4 bleiben unbegonnen. P12.2 ist vorbereitet, aber noch in
+  Arbeit: [Demo und Übergabe](00_Sprints/Sprint3/MMP-Demo.md) sowie lesender
+  Vorabcheck vorhanden; neue Ergebnis-Screenshots fehlen wegen nicht aktivierbarer
+  Fenstersteuerung. Kein separater Browserzugang verbunden, keine Bilder simuliert.
+- P14 bleibt optional und offen; kein Sprintabschluss oder MMP-Release erfolgt.
 
 ## Prüfungen
 
@@ -147,7 +157,8 @@ kein Deployment aus. Die tatsächlichen Ergebnisse stehen im P13-Nachweis.
 
 ## Nächster Schritt
 
-P12: Soll/Ist, MMP-Demo und Abschlussunterlagen anhand der P09–P11-Nachweise
-vorbereiten; technische Rückmeldung weiterhin offen ausweisen. Sprint Review,
-Retro und Release erst bei tatsächlicher Durchführung abschliessen. P14 bleibt
-optional und offen.
+P12.2: echte Ergebnis-Screenshots bei funktionierendem Browserzugang aufnehmen,
+sichten und direkt im Sprint Review einbinden. Danach die zweite P12-Hälfte
+(P12.3/P12.4) separat bearbeiten. Review, Retro und Release erst nach tatsächlicher
+Durchführung abschliessen; technische Rückmeldung und externer Backup-Speicher
+bleiben bis zum Nachweis offen.

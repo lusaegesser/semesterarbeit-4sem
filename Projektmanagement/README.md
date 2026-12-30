@@ -80,9 +80,12 @@ und folgen den Must-Zielen.
 
 Die Sprintübersicht führt zu Planning, Review und Retrospektive.
 Sprint 1 und Sprint 2 einschliesslich Review und Retrospektive sind abgeschlossen.
-Sprint 3 ist für 14.12.2026–10.01.2027 geplant; 26 SP Must und 8 SP Could sind
-bei 20–24 Stunden Kapazität vorbereitet. Der Jira-Sprint ist nicht gestartet.
-Ergebnisse und Rückmeldungen werden nach Durchführung ergänzt.
+Sprint 3 ist seit 14.12.2026 aktiv und läuft bis 10.01.2027; geplant sind 26 SP
+Must und 8 SP Could bei 20–24 Stunden Kapazität. P09–P11 mit 21 SP Must sind
+abgeschlossen. P12 wird teilweise bearbeitet; P14 bleibt offen und optional.
+[Soll/Ist](../Fachlich/Nachweise/2026-12-30-P12-soll-ist.md) und
+[Demo-Vorbereitung](00_Sprints/Sprint3/MMP-Demo.md) unterscheiden erreichte
+Nachweise von ausstehendem Sprintabschluss und technischer Rückmeldung.
 
 ## Kommunikation und Projektverlauf
 

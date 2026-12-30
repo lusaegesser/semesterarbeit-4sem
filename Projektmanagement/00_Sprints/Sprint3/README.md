@@ -203,6 +203,13 @@ Tabelle 05: Tasks P12.
 | P12.3 | **Sprint-3-Abschluss und MMP-Release dokumentieren:** Am tatsächlichen Sprintende Soll/Ist, Jira-Burndown, Review und Retro mit realen Ergebnissen abschliessen. MMP-Release v0.3.0 nach erfüllter DoD und ausdrücklichem Release-Auftrag vorbereiten; keine geplanten Prüfungen als bestanden ausweisen. | [SEM4-62](https://lukas-saegesser.atlassian.net/browse/SEM4-62) |
 | P12.4 | **Abschlussunterlagen für Januar bereitstellen:** Bis 10.01. vollständigen Dokumentationsentwurf und Präsentationsgliederung vorbereiten; Quellen, Hilfsmitteldeklaration, Abgabeform und aktuellen öffentlichen Release-Dateistand prüfen. Endredaktion und endgültige Abgabe bis 27.01. liegen ausserhalb des Sprints. | [SEM4-63](https://lukas-saegesser.atlassian.net/browse/SEM4-63) |
 
+Teilstand 30.12.2026: P12 bleibt **in Arbeit**. Diese Etappe umfasst P12.1 und
+die Vorbereitung von P12.2, keine Vorwegnahme des Sprintabschlusses.
+P12.1 ist abgeglichen; P12.2 bleibt wegen fehlender echter Ergebnis-Screenshots
+in Arbeit. P12.3 und P12.4 bleiben offen und unbegonnen.
+[Soll/Ist und Rückmeldungen](../../../Fachlich/Nachweise/2026-12-30-P12-soll-ist.md) ·
+[MMP-Demo und Übergabe](MMP-Demo.md).
+
 ### User Story P14 – App weiterentwickeln: Mitwirkendenkonten über die vollständige CI/CD-Pipeline ausliefern
 
 **Jira:** SEM4-35 · **Story Points:** 8 · **MoSCoW:** Could.
@@ -290,9 +297,11 @@ Release-Auftrag. Keine Veröffentlichung oder erfolgreiche Prüfung durch das Pl
 
 ### Soll-Ist-Vergleich
 
-Laufender Ergebnisstand vom 26.12.2026, noch kein abgeschlossenes Sprint Review:
+Laufender Ergebnisstand vom 30.12.2026, noch kein abgeschlossenes Sprint Review:
 **P09, P10 und P11 sind fachlich abgeschlossen (21 SP Must)**; deren zwölf
-Unteraufgaben sind umgesetzt. P12 (5 SP Must) und P14 (8 SP Could) bleiben offen.
+Unteraufgaben sind umgesetzt. P12 (5 SP Must) ist teilweise bearbeitet und in
+Arbeit; P14 (8 SP Could) bleibt offen. Teilaufgaben ergeben keine anteilig
+erledigten Story Points.
 
 | P09-Prüfpunkt | Tatsächliches Ergebnis |
 | --- | --- |
@@ -360,6 +369,30 @@ Die Quelle bleibt gesund auf Helm-Revision 9; der produktive Compose-Betrieb
 bleibt unberührt. Bildschirmaufnahmen für die abschliessende MMP-Demo und der
 Jira-Burndown folgen im Rahmen von P12; dieses Review bleibt ein laufender Stand.
 
+### P12 – laufende Abschlussvorbereitung
+
+| Teilaufgabe | Ergebnis vom 30.12.2026 | Status |
+| --- | --- | --- |
+| P12.1 / SEM4-60 | A01–A07 mit Originalbelegen abgeglichen; Betriebs-/Risikogrenzen aktualisiert; technische Rückmeldung weiterhin offen ausgewiesen | Erledigt |
+| P12.2 / SEM4-61 | Demo, Versionen, Voraussetzungen und Wiederaufbau zusammengestellt; Quelle/Fixture/Archiv lesend geprüft; neue Screenshots ausstehend | In Arbeit |
+| P12.3 / SEM4-62 | Kein Sprintabschluss, Burndown-Abschluss, Retro oder MMP-Release durchgeführt | Offen |
+| P12.4 / SEM4-63 | Schlussunterlagen, Präsentationsgliederung und abschliessende Form-/Release-Dateiprüfung noch nicht bearbeitet | Offen |
+
+Tabelle 12: P12-Teilstand; keine abgeschlossene Story und kein abgeschlossenes Sprint Review.
+
+[Lesender Vorabcheck](../../../Fachlich/Nachweise/2026-12-30-P12-vorabcheck.json):
+Revision 9 bereit, gleicher PVC, Daten wie nach P11, beide Freigaben und Audio
+funktionsfähig, aufbewahrtes Archiv erneut verifiziert; keine neuen Deployments,
+Pod-Ersatz- oder Restore-Läufe. [Soll/Ist](../../../Fachlich/Nachweise/2026-12-30-P12-soll-ist.md)
+und [Demoablauf](MMP-Demo.md) sind vorbereitet. Die Uploadgrenzen sind API-basiert
+geprüft; die fachliche Bestätigung dieser Ausprägung bleibt offen.
+
+Die neuen P09–P11-Bildschirmaufnahmen fehlen noch: Fenstersteuerung am 30.12.
+zweimal mit `failed to activate captured window` gescheitert, kein separater
+Browserzugang verbunden. Keine nachgestellten Bilder als Screenshots ergänzt.
+P12.2 bleibt deshalb in Arbeit. Originalbelege und bisherige Ergebnisdarstellungen
+oben bleiben zugänglich; sie ersetzen die ausstehenden Aufnahmen nicht.
+
 ### Burndown Chart
 
 ### Reflexion und Learnings
@@ -395,3 +428,5 @@ Jira-Burndown folgen im Rahmen von P12; dieses Review bleibt ein laufender Stand
 - Tabelle 10: P10-Ergebnisse vom 22.12.2026.
 
 - Tabelle 11: P11-Ergebnisse vom 26.12.2026.
+
+- Tabelle 12: P12-Teilstand vom 30.12.2026.
